@@ -20,7 +20,7 @@ export default function WorkPage() {
   return (
     <section className="wrap work-page">
       <h1 className="display" data-in="press">
-        All projects
+        <span>All</span> <span>projects</span>
       </h1>
       <p className="work-intro">
         All {projects.length} of them: the ones people use every day, the experiments, and one that

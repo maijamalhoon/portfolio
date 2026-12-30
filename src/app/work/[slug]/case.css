@@ -11,6 +11,7 @@
   font-size: min(calc(100cqw / var(--line)), 15vw, 25svh, 220px);
   margin: clamp(8px, 1.4vw, 24px) 0 clamp(20px, 2.6vw, 46px);
   line-height: 0.86;
+  min-height: calc(var(--rows) * 0.86em);
 }
 .case-intro {
   display: grid;
@@ -669,6 +670,7 @@ html.motion [data-in='flow']:not([data-seen])::after {
   .case-head h1 {
     font-size: min(calc(100cqw / var(--word)), 24vw);
     line-height: 0.95;
+    min-height: calc(var(--phone-rows) * 0.95em);
   }
   .case-next strong {
     font-size: min(calc(100cqw / var(--word)), 19vw);

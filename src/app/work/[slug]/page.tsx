@@ -50,12 +50,29 @@ const breadth = (text: string) =>
     0,
   )
 
+/** How many lines the words take in a line this wide. */
+function rows(name: string, room: number) {
+  let count = 1
+  let used = 0
+  for (const width of name.split(' ').map(breadth)) {
+    if (used && used + 0.32 + width > room) {
+      count++
+      used = 0
+    }
+    used += (used && 0.32) + width
+  }
+  return count
+}
+
 function fit(name: string) {
   const whole = breadth(name)
   const word = Math.max(...name.split(' ').map(breadth))
+  const line = whole < 14 ? whole : Math.max(word, whole / 2 + 1.5)
   return {
-    '--line': whole < 14 ? whole : Math.max(word, whole / 2 + 1.5),
+    '--line': line,
     '--word': word,
+    '--rows': rows(name, line + 0.01),
+    '--phone-rows': rows(name, Math.max(word + 0.01, 100 / 24)),
   } as object
 }
 

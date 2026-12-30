@@ -192,6 +192,9 @@
   .work-page h1 {
     font-size: 17vw;
   }
+  .work-page h1 span {
+    display: block;
+  }
   .filters {
     gap: 7px;
   }
