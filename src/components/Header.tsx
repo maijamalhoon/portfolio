@@ -68,7 +68,8 @@ export function Header() {
       const threshold = Math.max(135, innerHeight * 0.34)
       const current = ids.findLast((id) => {
         const node = document.getElementById(id)
-        return node && node.getBoundingClientRect().top <= threshold
+        // A section that is still streaming in has no boxes, and would read as top: 0.
+        return node?.getClientRects().length && node.getBoundingClientRect().top <= threshold
       })
       const atBottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
       setSection(atBottom ? 'contact' : (current ?? 'home'))
@@ -80,8 +81,12 @@ export function Header() {
     update()
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
+    // The page grows as content arrives, which moves the sections without a scroll event.
+    const growth = new ResizeObserver(schedule)
+    growth.observe(document.body)
     return () => {
       cancelAnimationFrame(frame)
+      growth.disconnect()
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
     }

@@ -82,7 +82,7 @@ export const projects: Project[] = [
     kind: 'product',
     tagline: 'From attendance sheets to monthly payroll',
     overview:
-      'PayPulse brings attendance, salary calculations, approvals and payslips into one monthly process for an automotive dealership.',
+      'PayPulse brings attendance, salary calculations, approvals and payslips into one monthly process for a company of about a hundred people.',
     problem:
       'A half day, a salary increase and a loan repayment can all affect the same payslip. The payroll team needs to trace each adjustment before approving a bank payment.',
     audience: 'Payroll staff, HR teams and managers',
@@ -390,6 +390,7 @@ export const projects: Project[] = [
       'Vercel',
     ],
     repo: `${business}/Yaqoob-Enterprises`,
+    live: 'https://yaqoob-enterprises.vercel.app/',
   },
   {
     slug: 'jalvoro-os',
@@ -509,8 +510,7 @@ export const projects: Project[] = [
       'Staff permissions across businesses and offline transaction handling',
     ],
     stack: ['React', 'TypeScript', 'Vite', 'Supabase', 'PostgreSQL', 'Cloudflare', 'PWA'],
-    repo: `${business}/Nexora`,
-    note: 'The repository is empty. All features and technology choices are proposals.',
+    note: 'Nothing is built yet. Every feature and technology here is a proposal.',
   },
   {
     slug: 'paypulse-db-review',

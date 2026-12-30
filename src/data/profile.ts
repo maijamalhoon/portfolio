@@ -26,7 +26,7 @@ export const profile = {
         'I design, build and test software across the web, desktop and mobile, from the first sketch to the database.',
     },
     {
-      role: 'Cashier',
+      role: 'Accountant',
       place: 'Toyota Society Motors Pvt. Ltd.',
       description:
         'At the cash desk, I see how a small recording mistake can create work for everyone down the line. It shapes how I think about validation and clear, traceable records.',
