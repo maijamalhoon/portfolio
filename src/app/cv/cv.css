@@ -1,0 +1,172 @@
+@page {
+  size: A4;
+  margin: 11mm 13mm;
+}
+.cv-page {
+  padding-block: 14px clamp(50px, 6vw, 100px);
+}
+.cv-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 900px;
+}
+/* The sheet stays white in the dark theme, because paper is. */
+.cv {
+  --rule-ink: 2.5px solid #121212;
+  container-type: inline-size;
+  width: min(100% - 20px, 900px);
+  margin: 18px auto 0;
+  padding: clamp(20px, 5vw, 56px);
+  border: var(--rule-ink);
+  border-radius: 12px;
+  background: #fff;
+  color: #121212;
+  font-size: 15.5px;
+}
+.cv h1 {
+  font: 900 calc(100cqw / 8.4) / 0.8 var(--display);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.cv-role {
+  margin-top: 18px;
+  font-size: 1.36em;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.cv address {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  margin-top: 8px;
+  font-style: normal;
+  letter-spacing: -0.012em;
+}
+.cv a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cv-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
+  gap: 0 38px;
+  margin-top: 22px;
+}
+.cv section {
+  padding-block: 11px 15px;
+  border-top: var(--rule-ink);
+}
+.cv h2 {
+  margin-bottom: 7px;
+  font: 900 1.12em / 1.1 var(--display);
+  letter-spacing: 0;
+}
+.cv p {
+  line-height: 1.46;
+  letter-spacing: -0.008em;
+}
+.cv-item {
+  break-inside: avoid;
+}
+.cv-item + :is(.cv-item, p) {
+  margin-top: 11px;
+}
+.cv h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 14px;
+  font-size: 1.07em;
+  font-weight: 720;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+.cv h3 a {
+  text-decoration-thickness: 2px;
+}
+.cv h3 span,
+.cv-side li span {
+  font-size: 14px;
+  font-weight: 480;
+  letter-spacing: -0.008em;
+}
+.cv ul {
+  list-style: none;
+  padding: 0;
+}
+.cv-side li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding-block: 1.5px;
+  font-weight: 620;
+}
+@media (max-width: 680px) {
+  .cv-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cv-bar .btn {
+    min-height: 48px;
+    padding-inline: 18px;
+    font-size: 15px;
+  }
+}
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    background: #fff;
+  }
+  .site-header,
+  #contact,
+  .skip,
+  .cv-bar {
+    display: none !important;
+  }
+  .cv-page {
+    padding: 0;
+  }
+  .cv {
+    --rule-ink: 1.6pt solid #121212;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 9.3pt;
+  }
+  .cv-role {
+    margin-top: 10pt;
+  }
+  .cv address {
+    margin-top: 5pt;
+    gap: 1pt 12pt;
+  }
+  .cv-columns {
+    grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
+    gap: 0 20pt;
+    margin-top: 11pt;
+  }
+  .cv section {
+    padding-block: 6pt 8pt;
+  }
+  .cv p {
+    line-height: 1.38;
+  }
+  .cv-item + :is(.cv-item, p) {
+    margin-top: 6pt;
+  }
+  .cv h3 span,
+  .cv-side li span {
+    font-size: 8.4pt;
+  }
+  .cv a {
+    text-decoration: none;
+  }
+}

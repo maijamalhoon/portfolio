@@ -1,6 +1,7 @@
 'use client'
 
-import { ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
+import Link from 'next/link'
 import { useId, useState, type FormEvent } from 'react'
 import { profile } from '@/data/profile'
 
@@ -117,6 +118,9 @@ export function Hire() {
               <a className="btn" href={mail('Job opportunity')}>
                 Email about a role <Mail size={18} />
               </a>
+              <Link className="text-link" href="/cv">
+                Read or print my CV <ArrowRight size={18} />
+              </Link>
               <a className="text-link" href={profile.links.LinkedIn}>
                 LinkedIn <ArrowUpRight size={18} />
               </a>

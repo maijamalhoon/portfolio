@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Gamepad2, Menu, Moon, Sun, X } from 'lucide-react'
 import { navigation } from '@/data/profile'
-import { Signature } from './SectionTitle'
+import { Signature } from './Signature'
 
 function ThemeButton() {
   const path = usePathname()
@@ -150,7 +150,9 @@ export function Header() {
               key={id}
               href={id === 'work' && path !== '/' ? '/work' : '/#' + id}
               aria-current={
-                (path === '/' || section === 'contact' ? section : 'work') === id
+                (path === '/' || section === 'contact'
+                  ? section
+                  : path.startsWith('/work') && 'work') === id
                   ? 'location'
                   : undefined
               }

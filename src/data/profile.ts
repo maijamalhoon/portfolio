@@ -8,8 +8,6 @@ export const profile = {
   location: 'Karachi, Pakistan',
   timezone: 'Asia/Karachi',
   role: 'Accountant and full-stack developer',
-  intro: 'building finance apps, business software and the occasional 3D racing game.',
-  motto: 'Work Hard. Take Action. Believe. Fail. Repeat.',
   philosophy: 'Make it useful first, make it clear, then make it excellent.',
   links: {
     GitHub: 'https://github.com/maijamalhoon',
@@ -47,76 +45,3 @@ export const navigation = [
   ['hire', 'Hire me'],
   ['playground', 'Play'],
 ] as const
-export const inquiries = {
-  'Hire me': 'Job opportunity',
-  'Start a project': 'Project inquiry',
-  Collaborate: 'Collaboration idea',
-  'Say hello': 'Hello Jamal',
-}
-export const skills = [
-  {
-    label: 'Frontend',
-    skills:
-      'React, Next.js, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Vite, Responsive design, Component architecture',
-    project: 'precision-studio',
-  },
-  {
-    label: 'Backend & data',
-    skills:
-      'Node.js, Express.js, Supabase, PostgreSQL, SQLite, REST APIs, Row Level Security, Authentication, Database migrations, Financial domain logic',
-    project: 'shop-pro',
-  },
-  {
-    label: 'Mobile & desktop',
-    skills: 'Flutter, Dart, React Native, Expo, Python, PySide6, Qt, Progressive Web Apps',
-    project: 'hisaab',
-  },
-  {
-    label: 'AI & computer vision',
-    skills: 'OpenCV, ONNX Runtime, Image processing, Offline AI, AI-assisted workflows',
-    project: 'photopro',
-  },
-  {
-    label: 'Graphics & data visualization',
-    skills: 'Babylon.js, WebGL, Apache ECharts, Recharts, Interactive charts',
-    project: 'nexrush',
-  },
-  {
-    label: 'Engineering & deployment',
-    skills:
-      'Git, GitHub, GitHub Actions, CI/CD, Vercel, Docker, Automated testing, Vitest, Playwright, Database validation, Application architecture',
-    project: 'hisaab-v2',
-  },
-]
-export const services = [
-  {
-    name: 'Websites & web apps',
-    copy: 'Custom websites, full-stack web apps, content management and database-backed tools.',
-    project: 'yaqoob-enterprises',
-  },
-  {
-    name: 'Business software',
-    copy: 'Employee records, payroll, inventory and sales systems built around the way your team works.',
-    project: 'paypulse',
-  },
-  {
-    name: 'Finance & analytics',
-    copy: 'Accounting workflows, financial tracking, interactive dashboards and reports you can act on.',
-    project: 'shop-pro',
-  },
-  {
-    name: 'Mobile apps',
-    copy: 'Mobile-first products with local storage, reminders and thoughtful privacy controls.',
-    project: 'hisaab',
-  },
-  {
-    name: 'AI & automation',
-    copy: 'Desktop applications, offline image processing and AI-assisted tools for repetitive work.',
-    project: 'photopro',
-  },
-  {
-    name: 'Product design & iteration',
-    copy: 'Interactive prototypes, interface implementation and usability improvements to existing applications.',
-    project: 'hisaab-v2',
-  },
-]
