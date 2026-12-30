@@ -1,0 +1,118 @@
+.cover-paypulse {
+  --tint: #e2ddff;
+  --cover-ink: #272044;
+}
+.pulse-diagram {
+  display: block;
+  container-type: inline-size;
+  background: #fff;
+  color: #252039;
+  border-radius: 1.6cqw;
+  box-shadow:
+    0 2cqw 6cqw #27196e26,
+    0 0 0 0.75cqw #ffffff6b;
+  font-size: 2.3cqw;
+  padding: 4cqw;
+}
+.pulse-title,
+.pulse-title span,
+.pay-detail p {
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+}
+.pulse-title {
+  font-size: 4.7cqw;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.pulse-title svg {
+  width: 6cqw;
+  background: #6456dd;
+  color: white;
+  padding: 1cqw;
+  border-radius: 1.5cqw;
+}
+.pulse-title span {
+  background: #dcf8ed;
+  color: #0d6048;
+  border-radius: 4cqw;
+  padding: 0.6cqw 2.2cqw;
+  margin-left: auto;
+  font-size: 2.4cqw;
+  font-weight: 580;
+  letter-spacing: 0;
+}
+.pay-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 4cqw;
+  gap: 2cqw;
+}
+.pay-detail > div {
+  border: 1px solid #e2e1e8;
+  border-radius: 1.8cqw;
+  padding: 3cqw;
+  font-size: 2.9cqw;
+}
+.pay-detail p {
+  margin-top: 2cqw;
+  font-size: 2.5cqw;
+  color: #454154;
+}
+.pay-detail svg {
+  background: #6253dd;
+  color: #fff;
+  border-radius: 50%;
+  padding: 0.6cqw;
+  width: 3.4cqw;
+}
+.pay-bars {
+  height: 22cqw;
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  margin-top: 2cqw;
+  background: repeating-linear-gradient(0deg, #eeeff3 0 1px, transparent 1px 20%);
+}
+.pay-bars i {
+  width: 7.4%;
+  background: #7164df;
+  border-radius: 0.6cqw 0.6cqw 0 0;
+}
+.pay-bars i:nth-child(2n) {
+  background: #a39bf8;
+}
+.cover-photopro {
+  --tint: #ffdcc5;
+  --cover-ink: #4f2315;
+}
+.print-sheet {
+  background: white;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3%;
+  padding: 4%;
+  box-shadow: 0 1.3cqw 4.5cqw #49221227;
+  position: relative;
+  transform: rotate(-4deg);
+}
+.print-A4 {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1%;
+  padding: 2.3%;
+}
+.print-sheet img {
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  width: 100%;
+}
+.pay-detail .pending svg {
+  color: transparent;
+  background: #e1def1;
+}
+.pay-detail svg {
+  transition:
+    background 0.2s,
+    color 0.2s;
+}

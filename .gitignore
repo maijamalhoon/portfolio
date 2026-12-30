@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
+playwright-report/
+test-results/
+.DS_Store
+desktop.ini
+Thumbs.db
+.vercel/
+.taste-skill/

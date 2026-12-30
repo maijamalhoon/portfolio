@@ -1,0 +1,38 @@
+import { expect, test } from '@playwright/test'
+
+test('screen thumbnails follow keyboard focus and preserve the selection after zooming', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto('/work/shop-pro')
+  const strip = page.getByRole('group', { name: 'Choose a screen' })
+  const options = strip.getByRole('button')
+  await expect(options).toHaveCount(6)
+  await options.nth(2).click()
+  const preview = page.getByRole('button', { name: /Enlarge screen/ })
+  await expect(preview).toHaveAccessibleName(/receivables/)
+  await options.nth(2).press('ArrowRight')
+  await expect(options.nth(3)).toBeFocused()
+  await expect(options.nth(3)).toHaveAttribute('aria-pressed', 'true')
+  await page.keyboard.press('End')
+  await expect(options.last()).toBeFocused()
+  await preview.click()
+
+  const dialog = page.getByRole('dialog')
+  const detail = dialog.getByRole('region', { name: 'Screen detail' })
+  const overflow = () => detail.evaluate((el) => el.scrollWidth - el.clientWidth)
+  await expect(dialog).toContainText('6 / 6')
+  await expect.poll(overflow).toBe(0)
+  await dialog.getByRole('button', { name: 'Zoom in' }).click()
+  await expect(detail).toBeFocused()
+  await expect.poll(overflow).toBeGreaterThan(0)
+  await page.keyboard.press('ArrowRight')
+  await expect.poll(() => detail.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0)
+  await expect(dialog).toContainText('6 / 6')
+  await dialog.getByRole('button', { name: 'Fit to window' }).click()
+  await expect.poll(overflow).toBe(0)
+  await page.keyboard.press('Escape')
+  await expect(preview).toBeFocused()
+  await expect(options.last()).toHaveAttribute('aria-pressed', 'true')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+})
