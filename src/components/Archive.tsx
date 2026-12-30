@@ -16,6 +16,7 @@ import {
   NotebookPen,
   PanelsTopLeft,
   Printer,
+  ReceiptText,
   RotateCcw,
   Search,
   ShoppingBag,
@@ -33,6 +34,7 @@ import { filters, projects } from '@/data/projects'
 const marks: Record<string, [LucideIcon, string]> = {
   'shop-pro': [WalletCards, 'mint'],
   paypulse: [Activity, 'iris'],
+  'paypulse-staff': [ReceiptText, 'mint'],
   jalvoro: [Layers, 'navy'],
   photopro: [Camera, 'apricot'],
   nexrush: [Flag, 'night'],

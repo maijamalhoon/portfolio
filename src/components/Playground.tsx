@@ -4,7 +4,6 @@ import { useEffect, useId, useRef, useState } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { ArrowRight, ArrowUpRight, Flag, Keyboard, RotateCcw } from 'lucide-react'
-import { SectionTitle } from './SectionTitle'
 import styles from './Playground.module.css'
 
 const RaceStart = dynamic(() => import('./RaceStart'), {
@@ -37,39 +36,43 @@ export default function Playground() {
   const [racing, setRacing] = useState(false)
 
   return (
-    <section id="playground" className="wrap section">
-      <div className={styles.head}>
-        <SectionTitle>Playground</SectionTitle>
-        <div className={styles.switcher} role="group" aria-label="Playground demo">
-          <button type="button" aria-pressed={!racing} onClick={() => setRacing(false)}>
-            <Keyboard size={19} aria-hidden="true" /> Typing
-          </button>
-          <button type="button" aria-pressed={racing} onClick={() => setRacing(true)}>
-            <Flag size={17} aria-hidden="true" /> Reaction
-          </button>
+    <section id="playground" className="field-blue">
+      <div className="wrap">
+        <div className={styles.head}>
+          <h2 className="display" data-in="press">
+            Play
+          </h2>
+          <div className={styles.switcher} role="group" aria-label="Playground demo">
+            <button type="button" aria-pressed={!racing} onClick={() => setRacing(false)}>
+              <Keyboard size={19} aria-hidden="true" /> Typing
+            </button>
+            <button type="button" aria-pressed={racing} onClick={() => setRacing(true)}>
+              <Flag size={17} aria-hidden="true" /> Reaction
+            </button>
+          </div>
         </div>
+        <div className={styles.intro}>
+          {racing ? (
+            <>
+              <p>How quickly can you get off the starting line?</p>
+              <Link href="/work/nexrush">
+                About NEXRUSH <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+            </>
+          ) : (
+            <>
+              <p>How fast can you type? The clock starts with your first letter.</p>
+              <Link href="/work/typenow">
+                About TypeNow <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+            </>
+          )}
+        </div>
+        <div hidden={racing}>
+          <TypingChallenge />
+        </div>
+        {racing && <RaceStart />}
       </div>
-      <div className={styles.intro}>
-        {racing ? (
-          <>
-            <p>How quickly can you get off the starting line?</p>
-            <Link href="/work/nexrush">
-              About NEXRUSH <ArrowUpRight size={17} aria-hidden="true" />
-            </Link>
-          </>
-        ) : (
-          <>
-            <p>How fast can you type? The clock starts with your first letter.</p>
-            <Link href="/work/typenow">
-              About TypeNow <ArrowUpRight size={17} aria-hidden="true" />
-            </Link>
-          </>
-        )}
-      </div>
-      <div hidden={racing}>
-        <TypingChallenge />
-      </div>
-      {racing && <RaceStart />}
     </section>
   )
 }

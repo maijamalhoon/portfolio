@@ -1,9 +1,13 @@
-import { About } from '@/components/About'
-import { Hero } from '@/components/Hero'
-import { Gallery } from '@/components/Gallery'
+import { About } from '@/components/home/About'
+import { Agents } from '@/components/home/Agents'
+import { Hero } from '@/components/home/Hero'
+import { Hire } from '@/components/home/Hire'
+import { Stack } from '@/components/home/Stack'
+import { Work } from '@/components/home/Work'
 import Playground from '@/components/Playground'
 import { profile } from '@/data/profile'
 import { siteUrl } from '@/data/site'
+import './home.css'
 
 export const metadata = { alternates: { canonical: '/' } }
 
@@ -15,6 +19,7 @@ const person = {
   image: new URL(profile.photo, siteUrl).href,
   alternateName: [profile.fullName, profile.nickname, profile.handle],
   description: profile.role,
+  jobTitle: ['Accountant', 'Full-stack developer'],
   sameAs: [
     profile.links.GitHub,
     profile.links.LinkedIn,
@@ -32,8 +37,11 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, '\\u003c') }}
       />
       <Hero />
-      <Gallery />
+      <Work />
+      <Stack />
+      <Agents />
       <About />
+      <Hire />
       <Playground />
     </>
   )

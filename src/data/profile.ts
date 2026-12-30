@@ -7,7 +7,7 @@ export const profile = {
   email: 'jamalarain186@gmail.com',
   location: 'Karachi, Pakistan',
   timezone: 'Asia/Karachi',
-  role: 'Independent developer & digital product builder',
+  role: 'Accountant and full-stack developer',
   intro: 'building finance apps, business software and the occasional 3D racing game.',
   motto: 'Work Hard. Take Action. Believe. Fail. Repeat.',
   philosophy: 'Make it useful first, make it clear, then make it excellent.',
@@ -39,12 +39,13 @@ export const profile = {
     },
   ],
 }
+/** In the order the sections stand on the home page. */
 export const navigation = [
-  ['home', 'Home'],
   ['work', 'Work'],
+  ['stack', 'Stack'],
   ['about', 'About'],
-  ['services', 'Services'],
-  ['playground', 'Playground'],
+  ['hire', 'Hire me'],
+  ['playground', 'Play'],
 ] as const
 export const inquiries = {
   'Hire me': 'Job opportunity',

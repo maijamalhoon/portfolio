@@ -1,10 +1,9 @@
 'use client'
 
-import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react'
-import Link from 'next/link'
-import { useEffect, useState } from 'react'
-import { profile, inquiries, navigation } from '@/data/profile'
-import { Signature } from './SectionTitle'
+import { ArrowUpRight, Check, Copy } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { profile } from '@/data/profile'
+import { Pile } from './pile/Pile'
 import './footer.css'
 
 function CopyEmail() {
@@ -36,64 +35,36 @@ function CopyEmail() {
 }
 
 export function Footer() {
+  const stage = useRef<HTMLElement>(null)
   return (
-    <footer id="contact">
-      <div className="wrap">
-        <section className="contact-top" aria-labelledby="contact-heading">
-          <div>
-            <h2 id="contact-heading">
-              Let’s talk<span className="accent">.</span>
-            </h2>
-            <p>Have a role, a project, or a question in mind?</p>
-            <div className="email-line">
-              <a id="email-address" href={'mailto:' + profile.email}>
-                {profile.email}
-              </a>
-              <CopyEmail />
-            </div>
+    <footer id="contact" ref={stage}>
+      <div className="wrap contact-top">
+        <h2 data-in="press">Let’s talk</h2>
+        <div className="contact-side">
+          <p>A job, a contract or something you want built. Write to me and tell me about it.</p>
+          <div className="email-line">
+            <a id="email-address" href={'mailto:' + profile.email}>
+              {profile.email}
+            </a>
+            <CopyEmail />
           </div>
-          <div className="inquiry">
-            {Object.entries(inquiries).map(([key, subject]) => (
-              <a
-                href={'mailto:' + profile.email + '?subject=' + encodeURIComponent(subject)}
-                key={key}
-              >
-                {key} <ArrowUpRight size={21} />
-              </a>
-            ))}
-          </div>
-        </section>
-        <div className="footer-links">
-          <div>
-            <Link href="/#home" className="brand" aria-label="Jamal Yaqoob home">
-              <Signature />
-            </Link>
-            <p>{profile.motto}</p>
-          </div>
-          <nav aria-label="Footer">
-            {navigation.slice(1).map(([id, title]) => (
-              <Link key={id} href={'/#' + id}>
-                {title}
-              </Link>
-            ))}
-            <Link href="/work">All projects</Link>
-          </nav>
-          <div className="socials">
+          <nav aria-label="Elsewhere" className="socials">
             {Object.entries(profile.links).map(([label, url]) => (
               <a href={url} key={url}>
-                {label} <ArrowUpRight size={15} />
+                {label} <ArrowUpRight size={16} />
               </a>
             ))}
-          </div>
+          </nav>
         </div>
-        <div className="spread footnote">
-          <span>
-            © {new Date().getFullYear()} {profile.name} · Karachi, Pakistan
-          </span>
-          <a className="text-link" href="#home">
-            Back to top <ArrowUp size={18} />
-          </a>
-        </div>
+      </div>
+      <div className="wrap footnote">
+        <span>
+          © {new Date().getFullYear()} {profile.name}, {profile.location}
+        </span>
+        <a href="#home">Back to top</a>
+      </div>
+      <div className="wrap pile-area">
+        <Pile stage={stage} />
       </div>
     </footer>
   )

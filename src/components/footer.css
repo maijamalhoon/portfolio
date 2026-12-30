@@ -1,50 +1,50 @@
 #contact {
-  background: #1c1c19;
-  color: #faf9f4;
-  --line: #42423d;
-  --surface: #393932;
-  --accent: #ff6236;
-  --accent-text: #ff8057;
-  --rule: 1px solid var(--line);
+  --paper: #ff4b1f;
+  --ink: #121212;
+  --muted: #2e0d05;
+  --line: #c5320c;
+  --surface: #ff6a45;
+  --accent: #fff;
+  --accent-text: #121212;
+  position: relative;
+  /* The floor for the blocks is the bottom edge of the page. */
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(48px, 6vw, 96px);
 }
-[data-theme='dark'] #contact {
-  background: #11110f;
-}
-.contact-top,
-.footer-links {
+.contact-top {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: 7%;
-  align-items: center;
-  padding: clamp(52px, 6vw, 90px) 0;
-  border-bottom: var(--rule);
+  grid-template-columns: 1.35fr 1fr;
+  gap: 32px 6%;
+  align-items: end;
 }
 .contact-top h2 {
-  letter-spacing: -0.076em;
-  font-size: clamp(65px, 9vw, 145px);
-  font-weight: 670;
-  line-height: 1;
-  margin-left: -0.045em;
-}
-.contact-top p {
-  font-size: clamp(17px, 1.55vw, 24px);
+  font: 900 clamp(62px, 10.4vw, 190px) / 0.86 var(--display);
+  font-stretch: 100%;
   letter-spacing: -0.02em;
-  margin: 22px 0;
-  color: #cfcec8;
+}
+.contact-side p {
+  font-size: clamp(18px, 1.5vw, 23px);
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  max-width: 24em;
 }
 .email-line {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+  margin-top: 18px;
 }
 .email-line a {
-  font-size: clamp(19px, 2.15vw, 33px);
-  font-weight: 545;
-  letter-spacing: -0.036em;
+  font-size: clamp(20px, 1.95vw, 32px);
+  font-weight: 680;
+  letter-spacing: -0.03em;
   text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-underline-offset: 7px;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
 }
 .copy {
   position: relative;
@@ -52,12 +52,11 @@
 .copy svg {
   width: 21px;
 }
-.copy span:not(:empty),
-.copy:hover span:empty::after {
+.copy span:not(:empty) {
   padding: 7px 12px;
   border-radius: 9px;
-  background: #faf9f4;
-  color: #171714;
+  background: #121212;
+  color: #fff;
   font-size: 14px;
   position: absolute;
   bottom: 98%;
@@ -65,92 +64,71 @@
   width: max-content;
   max-width: 235px;
 }
-.copy:hover span:empty::after {
-  content: 'Copy email';
-}
-.inquiry a {
+.socials {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 0;
-  letter-spacing: -0.03em;
-  font-size: clamp(20px, 1.7vw, 28px);
-  font-weight: 545;
-  border-bottom: var(--rule);
-  transition: color 0.2s;
-}
-.inquiry svg {
-  transition: transform var(--duration);
-}
-.inquiry a:hover svg {
-  transform: translate(2px, -3px);
-}
-#contact a:hover:not(.brand) {
-  color: var(--accent-text);
-}
-#contact :focus-visible {
-  outline-color: var(--accent-text);
-}
-.footer-links {
-  grid-template-columns: 1.6fr 0.4fr 0.6fr;
-  gap: 3.5%;
-  align-items: start;
-  padding-block: 56px;
-}
-.footer-links p {
-  font: 700 clamp(23px, 2vw, 34px) var(--hand);
+  flex-wrap: wrap;
+  gap: 2px 22px;
   margin-top: 14px;
 }
-.footer-links nav,
-.socials {
-  display: grid;
-  gap: 3px;
-  justify-items: start;
-}
-.footer-links a {
+.socials a {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 38px;
+  min-height: 44px;
+  font-weight: 620;
+}
+.socials a:hover,
+.footnote a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
 }
 .footnote {
-  color: #cccac2;
-  padding-block: 18px;
-  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-top: clamp(22px, 2.6vw, 40px);
+  font-size: 15px;
+  font-weight: 540;
 }
 .footnote a {
-  color: #faf9f4;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.pile-area {
+  margin-top: clamp(10px, 1.4vw, 22px);
+}
+html.motion .pile-area {
+  min-height: clamp(400px, 56svh, 620px);
+}
+/* Contact links stay above the blocks, so a stray one never covers them. */
+.contact-side a,
+.contact-side button,
+.footnote a {
+  position: relative;
+  z-index: 3;
 }
 @media (max-width: 760px) {
   .contact-top {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 22px;
   }
-  .contact-top p {
-    margin: 15px 0;
-  }
-  .email-line {
-    gap: 4px;
+  .contact-top h2 {
+    font-size: 17.6vw;
   }
   .email-line a {
-    font-size: clamp(18px, 5.6vw, 30px);
+    font-size: clamp(18px, 5.5vw, 28px);
   }
-  .footer-links {
-    grid-template-columns: 0.85fr 1fr;
-    gap: 24px 16px;
-    font-size: 15px;
-    padding-block: 44px;
-  }
-  .footer-links > div:first-child {
-    grid-column: 1/-1;
-  }
-  .footer-links a {
-    min-height: 39px;
+  .socials {
+    gap: 0 18px;
   }
   .footnote {
-    font-size: 12px;
+    margin-top: 12px;
+    font-size: 14px;
   }
-  .footnote .text-link {
-    font-size: 13px;
+  html.motion .pile-area {
+    min-height: 430px;
   }
 }

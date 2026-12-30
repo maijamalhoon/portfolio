@@ -82,7 +82,7 @@ export const projects: Project[] = [
     kind: 'product',
     tagline: 'From attendance sheets to monthly payroll',
     overview:
-      'PayPulse brings attendance, salary calculations, approvals and payslips into one monthly process for a company of about a hundred people.',
+      'PayPulse brings attendance, salary calculations, approvals and payslips into one monthly process that a whole company runs on.',
     problem:
       'A half day, a salary increase and a loan repayment can all affect the same payslip. The payroll team needs to trace each adjustment before approving a bank payment.',
     audience: 'Payroll staff, HR teams and managers',
@@ -105,7 +105,41 @@ export const projects: Project[] = [
       'React PDF',
       'Vercel',
     ],
-    note: 'This is an internal system. The application, source code and employee records are private.',
+    note: 'This is an internal system. The code and the employee records are private. The screens here use made-up people and amounts.',
+  },
+  {
+    slug: 'paypulse-staff',
+    name: 'PayPulse Staff',
+    category: 'Employee phone app',
+    filters: ['Business', 'Finance', 'Mobile', 'Web'],
+    status: 'Live · Private',
+    kind: 'product',
+    tagline: 'Your payslip, on your own phone',
+    overview:
+      'PayPulse Staff gives each employee their own salary slip, attendance, leave and loan balance. The salary sits inside a ring of the month’s days, so a late or a leave is visible at once.',
+    problem:
+      'Someone who has just been paid wants to know three things: how much came, what was cut and why, and how much of a loan is left. Each answer is one tap away.',
+    audience: 'Employees who want to check their own record',
+    architecture:
+      'A small Preact app reads one person’s record through Supabase Edge Functions. It has no way to change a record, and every login is made and closed from PayPulse.',
+    features: [
+      'Monthly salary slips with every addition and deduction explained',
+      'A calendar of lates, half days, leave and extra days',
+      'Loan and advance balances with each repayment',
+      'Phone notifications that never show an amount',
+      'A Hide button for amounts, and light and dark themes',
+    ],
+    stack: [
+      'Preact',
+      'TypeScript',
+      'Vite',
+      'Supabase',
+      'PostgreSQL',
+      'Edge Functions',
+      'Web Push',
+      'PWA',
+    ],
+    note: 'The app is private. Its screens here use made-up people and amounts.',
   },
   {
     slug: 'jalvoro',
