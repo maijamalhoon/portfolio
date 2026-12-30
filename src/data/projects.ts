@@ -42,7 +42,7 @@ export const projects: Project[] = [
     name: 'Shop Pro',
     category: 'Small business accounting',
     filters: ['Finance', 'Business', 'Web', 'AI'],
-    status: 'In production',
+    status: 'Live',
     kind: 'product',
     tagline: 'A cash book with double-entry accounting underneath',
     overview:
@@ -76,7 +76,7 @@ export const projects: Project[] = [
   {
     slug: 'paypulse',
     name: 'PayPulse',
-    category: 'Enterprise payroll',
+    category: 'Company payroll',
     filters: ['Business', 'Finance', 'Web'],
     status: 'In use at a company',
     kind: 'product',
@@ -146,11 +146,11 @@ export const projects: Project[] = [
     name: 'JALVORO',
     category: 'Personal finance',
     filters: ['Finance', 'Web'],
-    status: 'Active development',
+    status: 'Being built',
     kind: 'product',
     tagline: 'Cash flow, commitments and savings in one view',
     overview:
-      'JALVORO connects everyday transactions to longer-term plans. Someone reviewing a month of spending can see how it fits alongside savings goals, investments and upcoming payments.',
+      'JALVORO puts this month’s spending next to the bigger plans: savings goals, investments and the payments still to come.',
     problem:
       'A bank balance alone says little about how much is already committed. I wanted to show where the money went, what is still due and how much has been set aside.',
     audience: 'People managing money across multiple accounts',
@@ -182,11 +182,11 @@ export const projects: Project[] = [
     name: 'PhotoPro',
     category: 'Desktop computer vision',
     filters: ['AI', 'Desktop', 'Business'],
-    status: 'Implemented',
+    status: 'Built and working',
     kind: 'product',
     tagline: 'An offline ID photo studio for Windows',
     overview:
-      'PhotoPro takes a portrait from the camera to a sheet of correctly sized ID photos. The operator can adjust the crop, background and lighting while the image stays on the studio computer.',
+      'PhotoPro takes a portrait from the camera to a sheet of ID photos in the right size. Crop, background and light are all adjusted on the shop’s own computer, and the picture never leaves it.',
     problem:
       'A portrait that looks right on screen can still print at the wrong size. I wanted the operator to control the face position and the final paper layout in one place.',
     audience: 'Photo studios, print shops and documentation centers',
@@ -217,7 +217,7 @@ export const projects: Project[] = [
     name: 'NEXRUSH',
     category: '3D racing game',
     filters: ['Games', 'Web'],
-    status: 'In development',
+    status: 'Being built',
     kind: 'product',
     tagline: 'Drift through the corner. Boost down the straight.',
     overview:
@@ -271,13 +271,13 @@ export const projects: Project[] = [
     name: 'VEYRON',
     category: 'Workforce operations',
     filters: ['Business', 'Finance', 'Web'],
-    status: 'Private application',
+    status: 'Built, private',
     kind: 'product',
     tagline: 'Payroll from the department to the final payment',
     overview:
-      'VEYRON connects a person’s employment history to attendance, salary changes and payment reconciliation. It gives each department a way to account for its share of the monthly payroll.',
+      'VEYRON follows a person from the day they join: attendance, raises, loans and every payment. Each department answers for its own share of the month’s payroll.',
     problem:
-      'Recording attendance, changing a salary and reconciling a payment carry different responsibilities. One broad level of access would give each person more control than they need.',
+      'The person who marks attendance should not be able to change a salary, and the person who changes a salary should not be the one who pays it. One login for everybody gives everybody too much.',
     audience: 'HR, departmental administrators and finance teams',
     architecture:
       'The React interface supports a hosted Supabase and PostgreSQL setup or an independent local installation with Node.js, Express and SQLite. Permissions apply to individual modules and actions.',
@@ -307,7 +307,7 @@ export const projects: Project[] = [
     name: 'Hisaab V2',
     category: 'Mobile-first web app',
     filters: ['Finance', 'Mobile', 'Web'],
-    status: 'Active development',
+    status: 'Being built',
     kind: 'product',
     tagline: 'A web edition of Hisaab with a safer way to restore data',
     overview:
@@ -332,13 +332,13 @@ export const projects: Project[] = [
     name: 'Precision Studio',
     category: 'Document design',
     filters: ['Web'],
-    status: 'Active development',
+    status: 'Being built',
     kind: 'product',
     tagline: 'A CV editor built around the printed page',
     overview:
-      'Precision Studio separates the information in a CV from the template that presents it. A job seeker can preview a design, create a document and refine the layout as the content changes.',
+      'In Precision Studio you write your CV once and try it on in any template. The page on the screen is the page that comes out of the printer.',
     problem:
-      'Adding a line of work experience can push a heading onto the next page. A preview has to account for paper size and page breaks before someone exports a document.',
+      'Add one more line of experience and a heading can end up alone at the bottom of a page. The preview has to know the paper size and the page breaks before anyone exports a file.',
     audience: 'Job seekers preparing several versions of a CV',
     architecture:
       'The Next.js editor passes structured content to a layout engine that calculates pagination for A4 and US Letter. Document revisions and autosave coordination form the basis for Supabase persistence.',
@@ -365,7 +365,7 @@ export const projects: Project[] = [
     name: 'TypeNow',
     category: 'Typing education',
     filters: ['Web'],
-    status: 'Implemented',
+    status: 'Built and working',
     kind: 'product',
     tagline: 'Touch-typing practice that adapts to each key',
     overview:
@@ -388,7 +388,7 @@ export const projects: Project[] = [
     name: 'Yaqoob Enterprises',
     category: 'Business website & CMS',
     filters: ['Business', 'Web'],
-    status: 'Business website',
+    status: 'Live',
     kind: 'product',
     tagline: 'A digital storefront for my printing business',
     overview:
@@ -426,7 +426,7 @@ export const projects: Project[] = [
     kind: 'prototype',
     tagline: 'Three experiments in a privacy-conscious Android interface',
     overview:
-      'I’m exploring how much of the Android experience can be customized through three focused prototypes. A launcher, settings hub and control center share a visual language and work within Android permissions.',
+      'How much of Android can you make your own without breaking its rules? I’m finding out with three small apps that share one look: a launcher, a settings hub and a control center.',
     problem:
       'A launcher needs to find apps to open, but broad access to installed packages can reveal more than it needs. This prototype limits discovery to launchable apps.',
     audience: 'Android developers exploring custom system experiences',
@@ -448,13 +448,13 @@ export const projects: Project[] = [
     name: 'AQVORA Plus',
     category: 'Accounting systems',
     filters: ['Business', 'Finance', 'Systems', 'Research'],
-    status: 'Engineering prototype',
+    status: 'Working prototype',
     kind: 'prototype',
     tagline: 'Testing the accounting rules behind a dealership',
     overview:
-      'I started an independent dealership management project with the journal engine. This small prototype checks whether sample entries balance and shows the resulting trial balance.',
+      'A dealership system starts with its books, so I built that part first. This small engine checks that every entry balances and works out the trial balance.',
     problem:
-      'A correction should preserve the original transaction. The engine appends a reversing entry so both the mistake and its correction remain visible.',
+      'You may not rub out a mistake in the books. The engine adds a reversing entry instead, so the mistake and its correction both stay readable.',
     audience: 'Developers modeling dealership accounting workflows',
     architecture:
       'A standalone JavaScript module treats money as integer paisa. Node.js tests exercise the double-entry rules without a web interface or database.',
@@ -474,7 +474,7 @@ export const projects: Project[] = [
     name: 'My Shop',
     category: 'Retail point of sale',
     filters: ['Business', 'Finance', 'Web'],
-    status: 'Early application',
+    status: 'Early version',
     kind: 'product',
     tagline: 'One sale updates the till, stock and ledger',
     overview:
@@ -497,13 +497,13 @@ export const projects: Project[] = [
     name: 'Jalvoro Mobile',
     category: 'Cross-platform mobile',
     filters: ['Mobile', 'Finance'],
-    status: 'Application foundation',
+    status: 'Foundation only',
     kind: 'prototype',
     tagline: 'The native foundation for JALVORO on iOS and Android',
     overview:
-      'This companion project lays the groundwork for bringing JALVORO to phones. The current scope covers navigation, authentication and how the app remembers a session.',
+      'The first stones of JALVORO on a phone. So far it covers moving around the app, signing in and staying signed in.',
     problem:
-      'Someone returning to a finance app needs a predictable sign-in state. A phone can suspend the app long enough for a session to expire.',
+      'A phone can put an app to sleep for hours. When you come back to a finance app it should know whether you are still signed in, and never guess.',
     audience: 'Future JALVORO users on Android and iOS',
     architecture:
       'React Native and Expo Router provide shared navigation across both platforms. Supabase handles authentication and session refresh, while TanStack Query coordinates cached data.',
@@ -519,11 +519,11 @@ export const projects: Project[] = [
     name: 'Nexora',
     category: 'Retail software',
     filters: ['Business', 'Finance', 'Web', 'Research'],
-    status: 'Upcoming concept',
+    status: 'An idea, not built yet',
     kind: 'concept',
     tagline: 'A proposed point of sale for print and stationery shops',
     overview:
-      'Nexora is an idea for a shared retail platform. The aim is to let a small team handle checkout, supplies and accounts across several businesses.',
+      'Nexora is an idea for one checkout that a small team could use across several shops, with supplies and accounts in the same place.',
     problem:
       'Selling a notebook changes stock by one item. Printing a booklet can consume several supplies. I want to explore how both transactions could fit into the same checkout.',
     audience: 'Print shops, stationery stores and small retailers',
@@ -542,11 +542,11 @@ export const projects: Project[] = [
     name: 'PayPulse Database Engineering & Review',
     category: 'Database testing',
     filters: ['Systems', 'Research', 'Other'],
-    status: 'Private engineering support',
+    status: 'Private, supports PayPulse',
     kind: 'support',
     tagline: 'An isolated environment for reviewing database changes',
     overview:
-      'This private engineering repository supports PayPulse. It gives database changes a separate place for testing and review.',
+      'A payroll database is no place to experiment. This private project gives every PayPulse database change somewhere safe to be tried and reviewed first.',
     problem:
       'A payroll migration can affect both the structure of a record and who can read it. Both questions need an answer before a change reaches a live system.',
     audience: 'Engineers reviewing payroll database changes',
@@ -563,11 +563,11 @@ export const projects: Project[] = [
     name: 'Personal GitHub Profile',
     category: 'Developer profile',
     filters: ['Other'],
-    status: 'Profile README',
+    status: 'Live',
     kind: 'profile',
     tagline: 'A starting point for exploring my repositories',
     overview:
-      'My GitHub profile introduces the business problems I enjoy working on and points readers to a selection of my projects.',
+      'My GitHub front page: the kind of problems I like, and which projects to open first.',
     problem:
       'A list of repository names gives little context about the person behind them. A short introduction lets visitors choose where to start.',
     audience: 'Developers, collaborators and hiring teams',
@@ -585,19 +585,19 @@ export const projects: Project[] = [
     name: 'Personal Portfolio',
     category: 'Developer portfolio',
     filters: ['Web', 'Other'],
-    status: 'Public repository',
+    status: 'You are looking at it',
     kind: 'product',
-    tagline: 'An illustrated portfolio with interactive demos',
+    tagline: 'The site you are on, with things to try',
     overview:
-      'I built this site so you can try a small part of a project before reading about the code. Record a payment, check a payroll step or test your reaction time at the starting line.',
+      'This site. I wanted you to try a small piece of each project before reading about it: collect a payment, fix a mistake in the books, or test your reaction at the starting line.',
     problem:
       'Source code alone can be difficult to assess, especially for private work. A case study can explain what I built and why while keeping sensitive records private.',
     audience: 'Hiring teams, prospective clients and fellow developers',
     architecture:
       'Next.js builds each project page from a shared TypeScript catalog. Interactive React components run in the browser, so demo data and scores stay on your device.',
     features: [
-      'Search and filters across both GitHub accounts',
-      'Case studies that distinguish products, prototypes and planned work',
+      'Search and filters across every project',
+      'Pages that say plainly what is live, what is a prototype and what is only an idea',
       'Keyboard navigation, light and dark themes and reduced motion support',
       'Automated browser and accessibility checks with Playwright and axe',
     ],

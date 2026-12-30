@@ -4,13 +4,18 @@ import { ArrowRight } from 'lucide-react'
 export default function NotFound() {
   return (
     <section className="wrap empty-page">
-      <h1>
-        Page missing<span className="accent">.</span>
+      <h1 className="display" data-in="press">
+        Not here
       </h1>
-      <p>That page isn’t here. You can find all my projects in the archive.</p>
-      <Link className="btn" href="/work">
-        All projects <ArrowRight size={19} />
-      </Link>
+      <p>This page doesn’t exist, or it has moved. The projects are all still in their place.</p>
+      <div className="cta-row">
+        <Link className="btn" href="/work">
+          All projects <ArrowRight size={19} />
+        </Link>
+        <Link className="btn secondary" href="/">
+          Front page
+        </Link>
+      </div>
     </section>
   )
 }

@@ -29,30 +29,31 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import Link from 'next/link'
+import { cases } from '@/data/cases'
 import { filters, projects } from '@/data/projects'
 import { languages, tools } from '@/data/stack'
 
-const marks: Record<string, [LucideIcon, string]> = {
-  'shop-pro': [WalletCards, 'mint'],
-  paypulse: [Activity, 'iris'],
-  'paypulse-staff': [ReceiptText, 'mint'],
-  jalvoro: [Layers, 'navy'],
-  photopro: [Camera, 'apricot'],
-  nexrush: [Flag, 'night'],
-  hisaab: [Wallet, 'lemon'],
-  veyron: [UsersRound, 'navy'],
-  'hisaab-v2': [PanelsTopLeft, 'lemon'],
-  'precision-studio': [FilePenLine, 'mint'],
-  typenow: [Keyboard, 'apricot'],
-  'yaqoob-enterprises': [Printer, 'iris'],
-  'jalvoro-os': [Smartphone, 'navy'],
-  'aqvora-plus': [Calculator, 'mint'],
-  'my-shop': [ShoppingBag, 'lemon'],
-  'jalvoro-mobile': [TabletSmartphone, 'navy'],
-  nexora: [NotebookPen, 'apricot'],
-  'paypulse-db-review': [DatabaseZap, 'iris'],
-  'github-profile': [BookUser, 'night'],
-  portfolio: [CodeXml, 'apricot'],
+const marks: Record<string, LucideIcon> = {
+  'shop-pro': WalletCards,
+  paypulse: Activity,
+  'paypulse-staff': ReceiptText,
+  jalvoro: Layers,
+  photopro: Camera,
+  nexrush: Flag,
+  hisaab: Wallet,
+  veyron: UsersRound,
+  'hisaab-v2': PanelsTopLeft,
+  'precision-studio': FilePenLine,
+  typenow: Keyboard,
+  'yaqoob-enterprises': Printer,
+  'jalvoro-os': Smartphone,
+  'aqvora-plus': Calculator,
+  'my-shop': ShoppingBag,
+  'jalvoro-mobile': TabletSmartphone,
+  nexora: NotebookPen,
+  'paypulse-db-review': DatabaseZap,
+  'github-profile': BookUser,
+  portfolio: CodeXml,
 }
 
 const labels = ['All', ...filters]
@@ -129,7 +130,7 @@ export function Archive() {
           type="search"
           ref={input}
           aria-label="Search projects"
-          placeholder="Search by name or technology"
+          placeholder="Try React, salary or game"
           value={query}
           onChange={(e) => setOptions(e.target.value, filter)}
         />
@@ -164,7 +165,7 @@ export function Archive() {
       {result.length ? (
         <ul className="results">
           {result.map(({ project }) => {
-            const [Icon, tone] = marks[project.slug] ?? [CodeXml, 'apricot']
+            const Icon = marks[project.slug] ?? CodeXml
             const matches =
               phrase && !byTitle
                 ? project.stack.filter((tool) =>
@@ -173,8 +174,12 @@ export function Archive() {
                 : []
             return (
               <li key={project.slug}>
-                <Link prefetch={false} href={'/work/' + project.slug}>
-                  <span className="result-mark" data-tone={tone} aria-hidden="true">
+                <Link
+                  prefetch={false}
+                  href={'/work/' + project.slug}
+                  className={'tint-' + cases[project.slug].tint}
+                >
+                  <span className="result-mark" aria-hidden="true">
                     <Icon />
                   </span>
                   <div>
@@ -183,11 +188,10 @@ export function Archive() {
                     {matches.length > 0 && (
                       <p className="matched-tools">
                         <span className="sr-only">Matching tools </span>
-                        {matches.join(' · ')}
+                        {matches.join(', ')}
                       </p>
                     )}
                   </div>
-                  <span className="result-category">{project.category}</span>
                   <span className="result-state">{project.status}</span>
                   <ArrowUpRight size={22} aria-hidden="true" />
                 </Link>
@@ -197,8 +201,8 @@ export function Archive() {
         </ul>
       ) : (
         <div className="empty">
-          <h2>No matches</h2>
-          <p>Try another technology or a different category.</p>
+          <h2 className="display">Nothing here</h2>
+          <p>No project matches that. Try a tool, a language or a different category.</p>
           <button className="btn" onClick={() => clear('All')}>
             Clear all filters
           </button>

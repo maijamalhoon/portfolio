@@ -517,6 +517,41 @@ p {
   --paper: #000;
 }
 
+/* The colour that belongs to a project. */
+[class*='tint-'] {
+  --tint: var(--yellow);
+  --ink: #121212;
+  --muted: #121212;
+  --line: #121212;
+  --accent: #121212;
+  --accent-text: #121212;
+  --miss: #b32700;
+}
+.tint-pink {
+  --tint: var(--pink);
+}
+.tint-orange {
+  --tint: var(--orange);
+}
+.tint-sky {
+  --tint: var(--sky);
+}
+.tint-night,
+.tint-ink {
+  --tint: var(--night);
+  --ink: #fff;
+  --muted: #fff;
+  --line: #fff;
+  --accent: var(--yellow);
+  --accent-text: var(--yellow);
+}
+.tint-ink {
+  --tint: #121212;
+}
+[data-theme='dark'] .tint-ink {
+  --tint: #242422;
+}
+
 /* Things that arrive as you scroll. Motion.tsx adds data-seen. */
 html.motion [data-in='press'] {
   transition: font-stretch 0.95s cubic-bezier(0.16, 1.1, 0.3, 1);
@@ -550,12 +585,13 @@ html.motion [data-in='rise']:not([data-seen]) {
 }
 
 .empty-page {
-  padding-block: 12vh;
+  padding-block: clamp(40px, 10svh, 130px) clamp(70px, 14svh, 180px);
 }
 .empty-page p {
-  margin: 25px 0;
-  font-size: 18px;
+  margin: 22px 0 28px;
+  font-size: clamp(19px, 1.6vw, 25px);
+  letter-spacing: -0.02em;
 }
 .empty-page h1 {
-  font-size: clamp(38px, 7vw, 108px);
+  font-size: clamp(56px, 15vw, 260px);
 }

@@ -52,7 +52,7 @@ export const presentations: Record<string, GalleryInfo> = {
   },
   veyron: {
     kind: 'wide',
-    caption: 'VEYRON with made-up records. The company name is covered.',
+    caption: 'VEYRON with made-up people and amounts.',
     screens: set('veyron', 1440, 1000, [
       ['overview-light.webp', 'The month’s payroll and where it goes'],
       ['payroll.webp', 'Payroll by department'],
@@ -81,17 +81,5 @@ export const presentations: Record<string, GalleryInfo> = {
     kind: 'wide',
     caption: 'The live website of my print shop.',
     screens: set('yaqoob', 1430, 813, [['home.webp', 'The front page of Yaqoob Enterprises']]),
-  },
-  jalvoro: {
-    kind: 'wide',
-    caption: 'A drawing of the idea, not a screenshot.',
-    screens: [
-      {
-        src: '/media/jalvoro.svg',
-        description: 'Accounts, savings goals and spending in one view',
-        width: 1600,
-        height: 720,
-      },
-    ],
   },
 }
