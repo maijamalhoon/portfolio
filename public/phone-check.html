@@ -162,7 +162,7 @@
       const view = frame.contentWindow
       const got = { lcp: 0, cls: 0, long: 0, what: '' }
       new view.PerformanceObserver((list) => list.getEntries().forEach((e) => { got.lcp = Math.round(e.startTime); got.what = (e.element?.tagName || '') + ' ' + (e.url || '').slice(-40) })).observe({ type: 'largest-contentful-paint', buffered: true })
-      new view.PerformanceObserver((list) => list.getEntries().forEach((e) => { if (!e.hadRecentInput) got.cls += e.value })).observe({ type: 'layout-shift', buffered: true })
+      new view.PerformanceObserver((list) => list.getEntries().forEach((e) => { if (!e.hadRecentInput) { got.cls += e.value; if (e.value > 0.004) say(`   shift ${e.value.toFixed(3)} at ${Math.round(e.startTime)}: ` + e.sources.map((x) => `${x.node?.nodeName}.${x.node?.className || x.node?.parentElement?.className} ${Math.round(x.previousRect.top)}+${Math.round(x.previousRect.height)} to ${Math.round(x.currentRect.top)}+${Math.round(x.currentRect.height)}`).join(' | ')) } })).observe({ type: 'layout-shift', buffered: true })
       new view.PerformanceObserver((list) => list.getEntries().forEach((e) => { got.long += e.duration - 50 })).observe({ type: 'longtask', buffered: true })
       await wait(1800)
       const files = view.performance.getEntriesByType('resource').filter((e) => e.name.startsWith(location.origin))
