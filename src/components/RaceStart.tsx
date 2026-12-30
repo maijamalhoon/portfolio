@@ -71,9 +71,7 @@ export default function RaceStart() {
           </button>
         </div>
       </div>
-      <figcaption>
-        Racing Division · Original concept art and a reaction game for this portfolio.
-      </figcaption>
+      <figcaption>The picture is concept art. The reaction game was made for this site.</figcaption>
     </figure>
   )
 }

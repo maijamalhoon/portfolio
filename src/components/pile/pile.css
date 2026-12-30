@@ -32,6 +32,7 @@
   padding: 0 20px;
   border: 2px solid var(--ink);
   border-radius: 40px;
+  background: var(--paper);
   font-weight: 640;
   transition:
     background 0.2s,
@@ -131,6 +132,17 @@ html.motion .pile[data-mode='rest'] {
   z-index: 2;
 }
 @media (max-width: 760px) {
+  .pile-note {
+    flex-wrap: nowrap;
+  }
+  .pile-note p {
+    font-size: 16px;
+    text-wrap: balance;
+  }
+  .pile-shake {
+    flex-shrink: 0;
+    padding-inline: 16px;
+  }
   .block-wide-only {
     display: none;
   }

@@ -94,6 +94,7 @@
   font-weight: 540;
 }
 .footnote a {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -128,6 +129,7 @@ html.motion .pile-area {
   .footnote {
     margin-top: 12px;
     font-size: 14px;
+    letter-spacing: -0.015em;
   }
   html.motion .pile-area {
     min-height: 430px;

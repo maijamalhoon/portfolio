@@ -85,6 +85,10 @@ function TypingChallenge() {
   const [focused, setFocused] = useState(false)
   const [pasteWarning, setPasteWarning] = useState(false)
   const phrase = prompts[index]
+  const words = phrase.split(' ').map((word, i, all) => ({
+    word,
+    from: all.slice(0, i).join(' ').length + (i ? 1 : 0),
+  }))
   const done = run.correct === phrase
   const value = run.correct + run.miss
   const position = run.correct.length
@@ -145,50 +149,50 @@ function TypingChallenge() {
   const accuracy = attempts ? Math.round(((attempts - errors) / attempts) * 100) : 100
   const seconds = Math.floor(elapsed / 1000)
   const expected = phrase[position] === ' ' ? 'Space' : `“${phrase[position]}”`
-  let status = focused ? 'Ready to type' : 'Select to type'
-  if (attempts) status = focused ? 'Typing' : 'Paused · Select to continue'
+  let status = focused ? 'Ready when you are' : 'Tap the sentence and type it'
+  if (attempts) status = focused ? 'Typing' : 'Paused. Select to go on'
   if (run.miss) status = `Try ${expected} again`
   if (pasteWarning) status = 'Type instead of pasting'
   if (done) status = 'Nicely typed!'
 
   return (
-    <div className={styles.machine}>
-      <div className={styles.brand}>
-        <Keyboard size={24} aria-hidden="true" />
-        TypeNow
-        <span className={styles.vents} aria-hidden="true" />
-        <span className={styles.counter}>
-          {twoDigits(index + 1)} / {twoDigits(prompts.length)}
+    <div className={styles.typing}>
+      <div className={styles.indicators}>
+        <span role="status" data-error={!!run.miss || pasteWarning}>
+          {status}
+          {done && (
+            <span className={styles.hidden}>
+              {' '}
+              {wpm} words per minute, {accuracy}% accuracy.
+            </span>
+          )}
+        </span>
+        <span>
+          Sentence {index + 1} of {prompts.length}
         </span>
       </div>
-      <div className={styles.screen}>
-        <div className={styles.indicators}>
-          <span role="status" data-error={!!run.miss || pasteWarning}>
-            {status}
-            {done && (
-              <span className={styles.hidden}>
-                {' '}
-                {wpm} words per minute, {accuracy}% accuracy.
-              </span>
-            )}
-          </span>
-          <span>
-            {twoDigits(Math.floor(seconds / 60))}:{twoDigits(seconds % 60)}
-          </span>
-        </div>
-        <p className={styles.phrase} aria-hidden="true">
-          {phrase.split('').map((letter, i) => {
-            const current = i === position
-            return (
-              <span
-                key={i}
-                className={i < position ? styles.typed : current ? styles.caret : undefined}
-                data-miss={current && !!run.miss}
-              >
-                {current && letter === ' ' ? '␣' : letter}
-              </span>
-            )
-          })}
+      <div className={styles.board}>
+        {/* Every letter waits in a slot of its full width, so a line never moves while you type. */}
+        <p key={index} className={styles.phrase} aria-hidden="true">
+          {words.map(({ word, from }) => (
+            <span key={from} className={styles.word}>
+              {(from + word.length < phrase.length ? word + ' ' : word)
+                .split('')
+                .map((letter, i) => (
+                  <span
+                    key={i}
+                    className={letter === ' ' ? styles.space : styles.letter}
+                    data-letter={letter}
+                    data-state={
+                      from + i < position ? 'typed' : from + i === position ? 'next' : undefined
+                    }
+                    data-miss={from + i === position && !!run.miss}
+                  >
+                    <b>{letter}</b>
+                  </span>
+                ))}
+            </span>
+          ))}
         </p>
         <span id={hint} className={styles.hidden}>
           Type this sentence in lowercase. Retry a missed key or use Backspace. {phrase}
@@ -247,21 +251,30 @@ function TypingChallenge() {
       <div className={styles.console}>
         <dl className={styles.stats}>
           <div>
-            <dt>
-              <abbr title="Words per minute">WPM</abbr>
-            </dt>
+            <dt>Words a minute</dt>
             <dd>{elapsed >= 1000 || done ? wpm : '–'}</dd>
           </div>
           <div>
             <dt>Accuracy</dt>
             <dd>{attempts ? `${accuracy}%` : '–'}</dd>
           </div>
+          <div>
+            <dt>Time</dt>
+            <dd>
+              {Math.floor(seconds / 60)}:{twoDigits(seconds % 60)}
+            </dd>
+          </div>
         </dl>
         <div className={styles.keys}>
-          <button type="button" onClick={() => reset(false)}>
+          <button type="button" className="btn secondary" onClick={() => reset(false)}>
             <RotateCcw size={17} aria-hidden="true" /> Restart
           </button>
-          <button type="button" onClick={() => reset(true)} aria-label="Next sentence">
+          <button
+            type="button"
+            className="btn"
+            onClick={() => reset(true)}
+            aria-label="Next sentence"
+          >
             Next <ArrowRight size={18} aria-hidden="true" />
           </button>
         </div>
