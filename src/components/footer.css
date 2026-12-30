@@ -135,3 +135,8 @@ html.motion .pile-area {
     min-height: 430px;
   }
 }
+@media (max-width: 350px) {
+  html.motion .pile-area {
+    min-height: 530px;
+  }
+}

@@ -70,7 +70,7 @@ html.motion .name i {
   margin-bottom: 14px;
 }
 .hero-side {
-  width: min(24vw, 380px);
+  width: max(208px, min(24vw, 380px));
   display: grid;
   justify-items: end;
   gap: 20px;
@@ -207,7 +207,7 @@ html:not(.motion) .steam path {
     opacity: 0;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1000px) and (orientation: portrait) {
   .hero {
     min-height: 0;
   }
@@ -276,6 +276,36 @@ html:not(.motion) .steam path {
     width: 126vw;
     max-width: none;
     margin: 14px 0 0 calc(-13vw - var(--edge));
+  }
+}
+
+/* An upright tablet: two big lines, then the words beside the buttons. */
+@media (min-width: 640px) and (max-width: 1000px) and (orientation: portrait) {
+  .hero-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 208px;
+    gap: 0 48px;
+    padding-top: 28px;
+  }
+  .hero-copy {
+    font-size: 19px;
+  }
+  .hero-side {
+    margin-top: 0;
+    gap: 14px;
+  }
+  .hero-side .cta-row {
+    flex-direction: column;
+    width: 208px;
+  }
+  .hero-place {
+    display: grid;
+  }
+  .face {
+    order: 3;
+    grid-column: 1 / -1;
+    width: 100vw;
+    margin: 10px 0 0 calc(-1 * var(--edge));
   }
 }
 

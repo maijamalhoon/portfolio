@@ -114,7 +114,7 @@ export function Face() {
         width={1536}
         height={1024}
         quality={90}
-        sizes="(max-width: 760px) 128vw, 62vw"
+        sizes="(max-width: 639px) 128vw, (max-width: 1000px) 100vw, 62vw"
       />
       <svg viewBox="0 0 1536 1024" aria-hidden="true">
         <defs>
