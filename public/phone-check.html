@@ -9,7 +9,7 @@
   iframe { border: 0; background: #fff; flex: none; }
   pre { margin: 0; padding: 6px 12px; background: #fff; white-space: pre-wrap; }
 </style>
-<main></main>
+<main aria-hidden="true"></main>
 <pre id="report"></pre>
 <script>
   // ?p=/path&dark=1&s=390x800@#hire|390x800@1200!button.some|...
@@ -39,7 +39,7 @@
         await wait(350)
       }
       if (press) doc.querySelector(press).click()
-      await wait(400)
+      await wait(+query.get("t") || 400)
       const wide = [...doc.querySelectorAll('body *')].filter((node) => {
         const box = node.getBoundingClientRect()
         if (!box.width || box.right <= view.innerWidth + 1) return false
