@@ -78,7 +78,7 @@ export const projects: Project[] = [
     name: 'PayPulse',
     category: 'Enterprise payroll',
     filters: ['Business', 'Finance', 'Web'],
-    status: 'In business use · Private',
+    status: 'In use at a company',
     kind: 'product',
     tagline: 'From attendance sheets to monthly payroll',
     overview:
@@ -112,7 +112,7 @@ export const projects: Project[] = [
     name: 'PayPulse Staff',
     category: 'Employee phone app',
     filters: ['Business', 'Finance', 'Mobile', 'Web'],
-    status: 'Live · Private',
+    status: 'Live, for employees only',
     kind: 'product',
     tagline: 'Your payslip, on your own phone',
     overview:

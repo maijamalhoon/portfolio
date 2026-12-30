@@ -29,7 +29,7 @@ export const cases: Record<string, { tint: Tint; flow: string[] }> = {
     ],
   },
   jalvoro: {
-    tint: 'orange',
+    tint: 'pink',
     flow: [
       'Accounts, bills and goals',
       'The database checks who is asking',
@@ -90,7 +90,7 @@ export const cases: Record<string, { tint: Tint; flow: string[] }> = {
     ],
   },
   typenow: {
-    tint: 'orange',
+    tint: 'pink',
     flow: ['You type', 'Every key gets its own score', 'The weak ones come back for practice'],
   },
   'yaqoob-enterprises': {
@@ -128,7 +128,7 @@ export const cases: Record<string, { tint: Tint; flow: string[] }> = {
     ],
   },
   'jalvoro-mobile': {
-    tint: 'orange',
+    tint: 'pink',
     flow: [
       'Sign in once',
       'The phone keeps the session safe',
