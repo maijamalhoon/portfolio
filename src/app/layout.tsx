@@ -1,7 +1,6 @@
 import { Footer } from '@/components/Footer'
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
-import '@fontsource-variable/dm-sans/wght.css'
 import '@fontsource/caveat/latin-700.css'
 import './globals.css'
 import { Header } from '@/components/Header'
@@ -15,7 +14,15 @@ const display = localFont({
   variable: '--font-display',
   weight: '100 900',
   display: 'swap',
+  // The stand-in is in globals.css, because the automatic one is made for thin letters.
+  adjustFontFallback: false,
   declarations: [{ prop: 'font-stretch', value: '50% 150%' }],
+})
+const sans = localFont({
+  src: '../fonts/DMSans.woff2',
+  variable: '--font-sans',
+  weight: '100 1000',
+  display: 'swap',
 })
 
 const title = profile.name + ', accountant and full-stack developer'
@@ -49,7 +56,7 @@ const theme = `(() => {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={display.variable} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: theme }} />
       </head>

@@ -764,7 +764,7 @@ html:not(.motion) .steam path {
 .steps blockquote {
   margin: 0;
   font:
-    500 clamp(16px, 1.25vw, 20px) / 1.62 'DM Sans Variable',
+    500 clamp(16px, 1.25vw, 20px) / 1.62 var(--font-sans),
     sans-serif;
   color: #fff;
 }

@@ -1,3 +1,14 @@
+/* Takes the same room as the headline font, so nothing jumps when that arrives. */
+@font-face {
+  font-family: 'Anybody stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold'),
+    local('Liberation Sans Bold'), local('LiberationSans-Bold');
+  font-weight: 100 900;
+  size-adjust: 129%;
+  ascent-override: 61.6%;
+  descent-override: 18.6%;
+  line-gap-override: 0%;
+}
 :root {
   --paper: #f4f4f2;
   --ink: #121212;
@@ -8,7 +19,7 @@
   --accent: #ff4b1f;
   --accent-text: #b9340f;
   --hand: Caveat, cursive;
-  --display: var(--font-display), 'Arial Black', sans-serif;
+  --display: var(--font-display), 'Anybody stand-in', 'Arial Black', sans-serif;
   --blue: #2438e0;
   --sky: #cfd8ff;
   --night: #0a1730;
@@ -63,7 +74,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font:
-    450 16px/1.5 'DM Sans Variable',
+    450 16px/1.5 var(--font-sans),
     sans-serif;
   -webkit-font-smoothing: antialiased;
 }
