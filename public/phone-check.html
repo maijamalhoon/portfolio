@@ -155,6 +155,24 @@
       say(`${w} wide: ${paths.length} pages\n` + bad.join('\n'))
     }))
   }
+  async function speed() {
+    for (const w of [390, 1440]) for (const path of query.get('speed').split(',')) {
+      const frame = add(w, w === 390 ? 844 : 900, path)
+      await loaded(frame)
+      const view = frame.contentWindow
+      const got = { lcp: 0, cls: 0, long: 0, what: '' }
+      new view.PerformanceObserver((list) => list.getEntries().forEach((e) => { got.lcp = Math.round(e.startTime); got.what = (e.element?.tagName || '') + ' ' + (e.url || '').slice(-40) })).observe({ type: 'largest-contentful-paint', buffered: true })
+      new view.PerformanceObserver((list) => list.getEntries().forEach((e) => { if (!e.hadRecentInput) got.cls += e.value })).observe({ type: 'layout-shift', buffered: true })
+      new view.PerformanceObserver((list) => list.getEntries().forEach((e) => { got.long += e.duration - 50 })).observe({ type: 'longtask', buffered: true })
+      await wait(1800)
+      const files = view.performance.getEntriesByType('resource').filter((e) => e.name.startsWith(location.origin))
+      const sum = (test) => Math.round(files.filter(test).reduce((n, e) => n + e.encodedBodySize, 0) / 1024)
+      const nav = view.performance.getEntriesByType('navigation')[0]
+      say(`${w} ${path}: first byte ${Math.round(nav.responseStart)}, loaded ${Math.round(nav.loadEventEnd)}, lcp ${got.lcp} ${got.what}, cls ${got.cls.toFixed(3)}, busy ${Math.round(got.long)} ms, all ${sum(() => 1)} KB, pictures ${sum((e) => /image|media/.test(e.name))} KB`)
+      frame.remove()
+    }
+    say('done')
+  }
   // The frames come late, so a look at the bare page stays short.
-  setTimeout(query.get('audit') ? audit : look, 2500)
+  setTimeout(query.get('speed') ? speed : query.get('audit') ? audit : look, 500)
 </script>
