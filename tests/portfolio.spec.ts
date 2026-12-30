@@ -367,8 +367,9 @@ test('without motion the footer lists every tool as an ordinary list', async ({ 
   await expect(page.locator('.pile .block')).toHaveCount(tools.length)
 })
 
-test('NEXRUSH has a false start, retry and successful launch', async ({ page }) => {
-  await visit(page, '/work/nexrush')
+test('the reaction test has a false start, retry and successful launch', async ({ page }) => {
+  await visit(page, '/')
+  await page.getByRole('button', { name: 'Reaction' }).click()
   const track = page.locator('.racetrack')
   const trigger = track.getByRole('button')
   await trigger.click()

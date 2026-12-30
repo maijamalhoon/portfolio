@@ -1,0 +1,104 @@
+.game h2 {
+  font-size: clamp(34px, 4.2vw, 68px);
+  font-style: italic;
+  font-weight: 890;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.game-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  margin: 24px 0 0;
+}
+.game-keys dt {
+  font-size: 14px;
+  color: #b9bfce;
+}
+.game-keys dd {
+  display: flex;
+  gap: 5px;
+  margin: 5px 0 0;
+}
+.game kbd {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding-inline: 9px;
+  border: 1.5px solid #5d6377;
+  border-bottom-width: 4px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+}
+.game-touch {
+  display: none;
+  margin-top: 16px;
+}
+.game .game-no3d {
+  max-width: 34ch;
+  font-size: 16px;
+}
+.game .game-no3d:not(:empty) {
+  margin-top: 18px;
+}
+@media (pointer: coarse) {
+  .game-keys {
+    display: none;
+  }
+  .game-touch {
+    display: block;
+  }
+}
+
+/* The game takes the whole window, so arrow keys and thumbs belong to the car. */
+.game dialog {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0b0d12;
+  color: #fff;
+}
+.game dialog[open] {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+}
+.game-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px max(14px, env(safe-area-inset-right)) 6px max(14px, env(safe-area-inset-left));
+}
+.game-bar button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 16px;
+  border: 2px solid #fff;
+  border-radius: 99px;
+  font-weight: 600;
+}
+.game-bar button:focus-visible {
+  outline-color: #d4ff2a;
+}
+.game iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* The game shows its touch controls on screens up to 767 pixels wide. */
+@media (pointer: coarse) {
+  .game iframe {
+    max-width: 767px;
+    margin-inline: auto;
+  }
+}

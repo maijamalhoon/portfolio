@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import dynamic from 'next/dynamic'
 import { ArrowLeft, ArrowUpRight, LockKeyhole } from 'lucide-react'
 import { Demo } from '@/components/Demo'
+import { Game } from '@/components/Game'
 import { Icon } from '@/components/pile/Icon'
 import { TypingChallenge } from '@/components/Playground'
 import { Screens } from '@/components/Screens'
@@ -13,8 +13,6 @@ import { projects, type Project } from '@/data/projects'
 import { depth, toolHref, tools } from '@/data/stack'
 import '@/components/pile/pile.css'
 import './case.css'
-
-const RaceStart = dynamic(() => import('@/components/RaceStart'))
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -190,7 +188,7 @@ export default async function ProjectPage({ params }: Props) {
 
       {lead === 'race' ? (
         <div className="case-race">
-          <RaceStart />
+          <Game />
         </div>
       ) : (
         <div className={`case-sheet tint-${tint} lead-${lead}`}>

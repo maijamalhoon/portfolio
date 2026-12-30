@@ -23,7 +23,16 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   projects: [
-    { name: 'chromium', use: { browserName: 'chromium', launchOptions: { executablePath } } },
+    {
+      name: 'chromium',
+      use: {
+        browserName: 'chromium',
+        launchOptions: {
+          executablePath,
+          args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
+        },
+      },
+    },
     ...(process.env.CROSS_BROWSER === '1'
       ? [
           { name: 'firefox', use: { browserName: 'firefox' as const } },
