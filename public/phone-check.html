@@ -19,6 +19,13 @@
   // &clean=1 for a picture: no scrollbars, no notes.
   if (query.get('clean')) document.body.style.cssText = 'overflow:hidden;background:' + (query.get('bg') || '#e9e9ee')
   if (dark) localStorage.setItem('theme', dark === '1' ? 'dark' : 'light')
+  // &look=1|2|3 tries other colours on the opening screen.
+  const looks = {
+    1: '--poster:#f4f4f2;--poster-ink:#121212;--poster-button:#121212;--poster-button-ink:#fff;--poster-accent:#2438e0;--poster-live:#2438e0',
+    2: '--poster:#161616;--poster-accent:#ff4b1f',
+    3: '--poster:#1b2b66',
+  }
+  const outline = [[3,0],[-3,0],[0,3],[0,-3]].map(([x, y]) => `drop-shadow(${x}px ${y}px 0 #fff)`).join(' ')
   const wait = (time) => new Promise((done) => setTimeout(done, time))
   const lines = []
   // The frames come late, so a look at the bare page stays short.
@@ -33,7 +40,9 @@
       const doc = frame.contentDocument
       const view = frame.contentWindow
       const style = doc.createElement('style')
-      style.textContent = 'html{scrollbar-width:none;scroll-behavior:auto!important}vercel-live-feedback{display:none}'
+      style.textContent = 'html{scrollbar-width:none;scroll-behavior:auto!important}vercel-live-feedback{display:none}' +
+        (looks[query.get('look')] ? ':root{' + looks[query.get('look')] + '}' : '') +
+        (query.get('look') === '2' ? '.face img{filter:' + outline + '}' : '')
       doc.head.append(style)
       await wait(900)
       for (let i = 0; i < 3; i++) {

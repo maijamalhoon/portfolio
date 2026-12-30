@@ -29,7 +29,7 @@ export const profile = {
       role: 'Accountant',
       place: 'Toyota Society Motors Pvt. Ltd.',
       description:
-        'At the cash desk, I see how a small recording mistake can create work for everyone down the line. It shapes how I think about validation and clear, traceable records.',
+        'A small mistake in the books makes work for everyone after it. That is why I care so much about checks at the moment of entry and records you can trace back.',
     },
     {
       role: 'Business operations',

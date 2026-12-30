@@ -14,7 +14,14 @@
   --orange: #ff4b1f;
   --pink: #ffc4d6;
   --yellow: #ffd633;
+  /* The opening screen. Change these and the header, buttons and portrait follow. */
   --poster: #2438e0;
+  --poster-ink: #ffffff;
+  --poster-button: #ffffff;
+  --poster-button-ink: #121212;
+  --poster-accent: var(--yellow);
+  --poster-live: #7dff9a;
+  --sun: var(--orange);
   /* Full-width sections and the coloured sheets keep this distance from the edge. */
   --edge: clamp(16px, 2.3vw, 40px);
   --ease: cubic-bezier(0.22, 0.72, 0.2, 1);
@@ -37,6 +44,7 @@
   --accent: #ff683e;
   --accent-text: #ff855d;
   --poster: #141f8c;
+  --sun: #ffe9a6;
   color-scheme: dark;
 }
 * {
@@ -296,11 +304,10 @@ p {
 /* On top of the opening poster the header is part of it. */
 .site-header[data-over] {
   --paper: var(--poster);
-  --ink: #fff;
-  --surface: #ffffff26;
-  --accent: var(--yellow);
+  --ink: var(--poster-ink);
+  --surface: color-mix(in srgb, var(--poster-ink) 15%, transparent);
+  --accent: var(--poster-accent);
   --line: transparent;
-  color: #fff;
 }
 .nav-bar {
   height: var(--header);
