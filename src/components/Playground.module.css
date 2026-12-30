@@ -118,7 +118,7 @@
 }
 
 .phrase {
-  min-height: 3lh;
+  min-height: 2lh;
   font: 900 clamp(31px, 5.5vw, 104px) / 1.1 var(--display);
   font-variant-ligatures: none;
 }
@@ -148,7 +148,7 @@
 
 .letter b {
   font-weight: 900;
-  font-stretch: 52%;
+  font-stretch: 64%;
 }
 
 .space {

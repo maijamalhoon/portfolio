@@ -2,15 +2,54 @@
 <meta charset="utf-8" />
 <meta name="robots" content="noindex" />
 <title>Phone check</title>
-<!-- Only for looking at phone sizes in the separate copy. Remove before going live. -->
+<!-- Only for looking at several sizes at once in the separate copy. Remove before going live. -->
 <style>
-  body { margin: 0; display: flex; gap: 24px; justify-content: center; background: #777; }
-  iframe { border: 0; background: #fff; }
+  body { margin: 0; background: #777; font: 14px/1.4 monospace; }
+  main { display: flex; gap: 18px; justify-content: center; align-items: flex-start; }
+  iframe { border: 0; background: #fff; flex: none; }
+  pre { margin: 0; padding: 6px 12px; background: #fff; white-space: pre-wrap; }
 </style>
-<iframe id="a" width="390" height="800"></iframe>
-<iframe id="b" width="360" height="640"></iframe>
+<main></main>
+<pre id="report"></pre>
 <script>
-  const path = new URLSearchParams(location.search).get('p') || '/'
-  a.src = path
-  b.src = path
+  // ?p=/path&dark=1&s=390x800@#hire|390x800@1200!button.some|...
+  // After @ comes a selector or a number of pixels, after ! a selector to press.
+  const query = new URLSearchParams(location.search)
+  const dark = query.get('dark')
+  if (dark) localStorage.setItem('theme', dark === '1' ? 'dark' : 'light')
+  const wait = (time) => new Promise((done) => setTimeout(done, time))
+  const lines = []
+  for (const spec of (query.get('s') || '390x800@0|360x640@0').split('|')) {
+    const [, w, h, at, press] = spec.match(/^(\d+)x(\d+)@([^!]*)!?(.*)$/)
+    const frame = document.createElement('iframe')
+    frame.width = w
+    frame.height = h
+    frame.src = query.get('p') || '/'
+    document.querySelector('main').append(frame)
+    frame.onload = async () => {
+      const doc = frame.contentDocument
+      const view = frame.contentWindow
+      const style = doc.createElement('style')
+      style.textContent = 'html{scrollbar-width:none;scroll-behavior:auto!important}vercel-live-feedback{display:none}'
+      doc.head.append(style)
+      await wait(900)
+      for (let i = 0; i < 3; i++) {
+        const y = /^\d*$/.test(at) ? +at : doc.querySelector(at).getBoundingClientRect().top + view.scrollY
+        view.scrollTo(0, y)
+        await wait(350)
+      }
+      if (press) doc.querySelector(press).click()
+      await wait(400)
+      const wide = [...doc.querySelectorAll('body *')].filter((node) => {
+        const box = node.getBoundingClientRect()
+        if (!box.width || box.right <= view.innerWidth + 1) return false
+        for (let up = node.parentElement; up; up = up.parentElement)
+          if (getComputedStyle(up).overflowX !== 'visible') return false
+        return true
+      })
+      lines.push(`${spec}: page ${doc.documentElement.scrollWidth} of ${view.innerWidth} wide, ${doc.documentElement.scrollHeight} high` +
+        (wide.length ? ', sticking out: ' + wide.slice(0, 4).map((n) => n.tagName + '.' + n.className).join(' ') : ''))
+      report.textContent = lines.join('\n')
+    }
+  }
 </script>
