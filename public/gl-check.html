@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><body style="font:20px sans-serif;margin:20px"><pre id=o></pre><iframe id=f style="width:1000px;height:500px"></iframe><script>
+const o=document.getElementById('o'),c=document.createElement('canvas');const say=t=>o.textContent+=t+'\n';
+const g=c.getContext('webgl2')||c.getContext('webgl');say('webgl: '+(g?g.getParameter(g.VERSION):'none'));
+if(g){const e=g.getExtension('WEBGL_debug_renderer_info');say(e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'')}
+const f=document.getElementById('f');fetch('/play/nexrush/index.html').then(r=>r.text()).then(h=>{f.srcdoc=h.replace('<head>','<head><script>onerror=(m,s,l)=>parent.say(m);addEventListener("unhandledrejection",e=>parent.say(String(e.reason)));const ce=console.error;console.error=(...a)=>{parent.say(a.map(String).join(" ").slice(0,400));ce(...a)}<\/script>')})
+</script>
