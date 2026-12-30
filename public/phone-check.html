@@ -93,7 +93,13 @@
         view.scrollTo(0, y)
         await wait(350)
       }
-      if (press) doc.querySelector(press).click()
+      for (const step of press.split(';').filter(Boolean)) {
+        const node = step.startsWith('t:') ? [...doc.querySelectorAll('button')].find((b) => (b.textContent.trim() || b.ariaLabel) === step.slice(2)) : doc.querySelector(step)
+        if (step.startsWith('k:')) view.dispatchEvent(new KeyboardEvent('keydown', { code: step.slice(2) }))
+        else if (/^w:/.test(step)) await wait(+step.slice(2))
+        else node.click()
+        await wait(400)
+      }
       await wait(+query.get('t') || 400)
       if (!query.get('clean')) say(`${spec}: page ${doc.documentElement.scrollWidth} of ${view.innerWidth} wide, ${doc.documentElement.scrollHeight} high. ${sticking(doc, view)}`)
     })
