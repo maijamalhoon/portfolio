@@ -151,9 +151,9 @@ export function Hire() {
               <a className="btn" href={mail('Contract work')}>
                 Email about a contract <Mail size={18} />
               </a>
-              <a className="text-link" href="/work/paypulse">
+              <Link className="text-link" href="/work/paypulse">
                 See PayPulse <ArrowUpRight size={18} />
-              </a>
+              </Link>
             </div>
           </>
         )}
