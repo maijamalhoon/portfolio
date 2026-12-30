@@ -93,9 +93,20 @@
         view.scrollTo(0, y)
         await wait(350)
       }
+      let inner = doc
       for (const step of press.split(';').filter(Boolean)) {
-        const node = step.startsWith('t:') ? [...doc.querySelectorAll('button')].find((b) => (b.textContent.trim() || b.ariaLabel) === step.slice(2)) : doc.querySelector(step)
-        if (step.startsWith('k:')) view.dispatchEvent(new KeyboardEvent('keydown', { code: step.slice(2) }))
+        if (step === 'g:') {
+          view.HTMLCanvasElement.prototype.getContext = () => ({})
+          ;[...doc.querySelectorAll('button')].find((b) => b.textContent === 'Play the game').click()
+          await wait(300)
+          const game = doc.querySelector('iframe')
+          game.src = '/play/check/index.html'
+          await wait(2500)
+          inner = game.contentDocument
+          continue
+        }
+        const node = /^[kw]:/.test(step) ? 0 : step.startsWith('t:') ? [...inner.querySelectorAll('button')].find((b) => (b.textContent.trim() || b.ariaLabel) === step.slice(2)) : doc.querySelector(step)
+        if (step.startsWith('k:')) inner.defaultView.dispatchEvent(new KeyboardEvent('keydown', { code: step.slice(2) }))
         else if (/^w:/.test(step)) await wait(+step.slice(2))
         else node.click()
         await wait(400)

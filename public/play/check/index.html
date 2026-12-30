@@ -12,8 +12,35 @@
     <title>NEXRUSH</title>
     <script type="module" crossorigin src="/play/check/assets/index-CDF5fpD4.js"></script>
     <link rel="stylesheet" crossorigin href="/play/check/assets/index-ml-rH7rh.css">
+    <meta name="robots" content="noindex">
   </head>
   <body>
     <div id="root"></div>
+    <style>/* The game hides its pedals on screens wider than 767 pixels, sideways phones and tablets included. */
+@media all {
+  html .touch-steer-zone {
+    display: flex !important;
+  }
+  html .touch-pedals-zone {
+    display: grid !important;
+  }
+}
+/* Its race screen has no margin where the device reports no notch. */
+#root [style*='safe-area'] {
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+    max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)) !important;
+}
+/* A sideways phone shows the game smaller, so the thumbs get larger buttons. */
+@media  (max-height: 520px) {
+  html .touch-steer-zone button,
+  html .touch-pedals-zone button {
+    width: 78px !important;
+    height: 78px !important;
+  }
+  html .touch-pedals-zone {
+    grid-template-columns: 78px 78px !important;
+  }
+}
+</style>
   </body>
 </html>

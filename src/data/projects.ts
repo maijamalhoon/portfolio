@@ -217,7 +217,7 @@ export const projects: Project[] = [
     name: 'NEXRUSH',
     category: '3D racing game',
     filters: ['Games', 'Web'],
-    status: 'Being built',
+    status: 'Being built, and already playable',
     kind: 'product',
     tagline: 'Drift through the corner. Boost down the straight.',
     overview:
@@ -228,9 +228,9 @@ export const projects: Project[] = [
     architecture:
       'The TypeScript simulation advances in fixed 1/60-second steps, independently of the Babylon.js renderer. Web Audio synthesizes engine pitch, gear changes and tire slip from the race state.',
     features: [
-      'Five vehicles with distinct handling, from a drift tuner to an electric hypercar',
-      'Three circuits across Neon Metropolis, Sunset Coast and Red Rock',
-      'AI opponents with Rookie, Pro and Legend difficulty levels',
+      'Six cars with distinct handling, from a drift tuner to an electric hypercar',
+      'Four circuits, from the Neon Metropolis at night to the bends of Red Rock',
+      'Rivals that brake for corners and move over to pass',
       'Keyboard, gamepad and touchscreen controls',
       'An installable web app with offline play',
     ],

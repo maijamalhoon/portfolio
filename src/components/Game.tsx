@@ -1,5 +1,5 @@
 'use client'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { X } from 'lucide-react'
 import './race.css'
@@ -17,10 +17,24 @@ function draws3d() {
   return Boolean(canvas.getContext('webgl2') ?? canvas.getContext('webgl'))
 }
 
+/** The menus and the race need about this much room. A smaller window shows them smaller. */
+const room = { width: 480, height: 500 }
+
 /** The real game. Nothing of it is downloaded before someone asks to play. */
 export function Game() {
   const dialog = useRef<HTMLDialogElement>(null)
+  const track = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<'parked' | 'racing' | 'no3d'>('parked')
+  const [scale, setScale] = useState(1)
+
+  useEffect(() => {
+    if (state !== 'racing' || !track.current) return
+    const watch = new ResizeObserver(([{ contentRect: box }]) =>
+      setScale(Math.min(1, box.width / room.width, box.height / room.height) || 1),
+    )
+    watch.observe(track.current)
+    return () => watch.disconnect()
+  }, [state])
 
   function play() {
     if (!draws3d()) return setState('no3d')
@@ -29,7 +43,7 @@ export function Game() {
   }
 
   return (
-    <figure className="race game">
+    <figure id="game" className="race game">
       <div className="racetrack">
         <Image
           src="/media/nexrush.webp"
@@ -76,14 +90,17 @@ export function Game() {
             <X size={20} /> Leave the race
           </button>
         </div>
-        {state === 'racing' && (
-          <iframe
-            src="/play/nexrush/index.html"
-            title="NEXRUSH"
-            allow="autoplay; gamepad; screen-wake-lock"
-            onLoad={(event) => event.currentTarget.contentWindow?.focus()}
-          />
-        )}
+        <div ref={track} className="game-track">
+          {state === 'racing' && (
+            <iframe
+              src="/play/nexrush/index.html"
+              title="NEXRUSH"
+              allow="autoplay; gamepad; screen-wake-lock"
+              style={{ '--scale': scale } as object}
+              onLoad={(event) => event.currentTarget.contentWindow?.focus()}
+            />
+          )}
+        </div>
       </dialog>
     </figure>
   )

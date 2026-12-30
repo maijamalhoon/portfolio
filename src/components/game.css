@@ -90,15 +90,14 @@
 .game-bar button:focus-visible {
   outline-color: #d4ff2a;
 }
-.game iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
+.game-track {
+  overflow: hidden;
 }
-/* The game shows its touch controls on screens up to 767 pixels wide. */
-@media (pointer: coarse) {
-  .game iframe {
-    max-width: 767px;
-    margin-inline: auto;
-  }
+.game iframe {
+  display: block;
+  width: calc(100% / var(--scale));
+  height: calc(100% / var(--scale));
+  border: 0;
+  transform: scale(var(--scale));
+  transform-origin: 0 0;
 }

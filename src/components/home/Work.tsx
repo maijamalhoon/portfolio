@@ -66,8 +66,9 @@ const sheets: Sheet[] = [
   },
   {
     slug: 'nexrush',
-    text: 'A 3D racing game that runs in the browser. Five cars, three tracks, rivals that race back, and an engine sound made entirely from code.',
+    text: 'A 3D racing game that runs in the browser. Six cars, four tracks, rivals that race back, and an engine sound made entirely from code.',
     tags: ['Babylon.js', 'WebGL', 'TypeScript', 'Web Audio', 'React'],
+    action: { label: 'Play it', href: '/work/nexrush#game' },
     art: (
       <Image
         className="scene"
