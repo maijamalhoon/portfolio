@@ -750,7 +750,15 @@ html.motion [data-in='flow']:not([data-seen])::after {
     border-radius: 8px;
     border-width: 2px;
   }
+  .screen-name {
+    order: 1;
+    flex: 1 0 100%;
+  }
+  .dialog-steps {
+    margin-right: auto;
+  }
   .dialog-tools {
+    flex-wrap: wrap;
     gap: 6px;
     padding: 9px;
     font-size: 14px;
