@@ -8,7 +8,7 @@
   container-type: inline-size;
 }
 .case-head h1 {
-  font-size: min(calc(100cqw / var(--line)), 15.5vw, 236px);
+  font-size: min(calc(100cqw / var(--line)), 15vw, 25svh, 220px);
   margin: clamp(8px, 1.4vw, 24px) 0 clamp(20px, 2.6vw, 46px);
   line-height: 0.86;
 }
@@ -321,7 +321,7 @@ html:has(dialog[open]) {
 }
 
 /* ---------- The story ---------- */
-.case .wrap > .display {
+.case .wrap > h2.display {
   font-size: clamp(38px, 5.2vw, 92px);
 }
 .case-problem {
