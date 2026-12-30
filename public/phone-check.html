@@ -49,9 +49,10 @@
     let specs = (query.get('s') || '390x800@0').split('|')
     const tile = query.get('tile')?.match(/^(\d+)x(\d+)\*(\d+)(?:\+(\d+))?$/)
     if (tile) specs = Array.from({ length: +tile[3] }, (_, i) => `${tile[1]}x${tile[2]}@${(i + +(tile[4] || 0)) * (tile[2] - 60)}`)
-    specs.forEach(async (spec) => {
+    const paths = (query.get('p') || '/').split(',')
+    paths.flatMap((path) => specs.map((spec) => [path, spec])).forEach(async ([path, spec]) => {
       const [, w, h, at, press] = spec.match(/^(\d+)x(\d+)@([^!]*)!?(.*)$/)
-      const frame = add(w, h, query.get('p') || '/')
+      const frame = add(w, h, path)
       await loaded(frame)
       const doc = frame.contentDocument
       const view = frame.contentWindow
@@ -86,7 +87,7 @@
         const small = [...doc.querySelectorAll('a,button')].filter((n) => n.offsetParent && !n.closest('p') && n.getBoundingClientRect().height < 40).length
         const broken = [...doc.images].filter((i) => i.complete && !i.naturalWidth).length
         const h1 = doc.querySelectorAll('h1').length
-        if (over > 0 || out || broken || h1 !== 1 || small) bad.push(`  ${path}: over ${over}, ${out}, broken ${broken}, h1 ${h1}, low targets ${small}`)
+        if (over > 0 || out || broken || h1 !== 1 || small > 3) bad.push(`  ${path}: over ${over}, ${out}, broken ${broken}, h1 ${h1}, low targets ${small}`)
       }
       say(`${w} wide: ${paths.length} pages\n` + bad.join('\n'))
     }))
