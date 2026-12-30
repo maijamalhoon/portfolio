@@ -668,6 +668,7 @@ html.motion [data-in='flow']:not([data-seen])::after {
 @media (max-width: 820px) {
   .case-head h1 {
     font-size: min(calc(100cqw / var(--word)), 24vw);
+    line-height: 0.95;
   }
   .case-next strong {
     font-size: min(calc(100cqw / var(--word)), 19vw);
