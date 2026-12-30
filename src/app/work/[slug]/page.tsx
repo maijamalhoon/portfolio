@@ -1,17 +1,20 @@
-import { Ledger } from '@/components/Ledger'
-import '../work.css'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Gamepad2, LockKeyhole } from 'lucide-react'
 import dynamic from 'next/dynamic'
-import { projects, type Project } from '@/data/projects'
-import { presentations } from '@/data/previews'
-import { Burst } from '@/components/SectionTitle'
+import { ArrowLeft, ArrowUpRight, LockKeyhole } from 'lucide-react'
+import { Demo } from '@/components/Demo'
+import { Icon } from '@/components/pile/Icon'
+import { TypingChallenge } from '@/components/Playground'
 import { Screens } from '@/components/Screens'
+import { cases } from '@/data/cases'
+import { demos } from '@/data/demos'
+import { presentations } from '@/data/previews'
+import { projects, type Project } from '@/data/projects'
+import { depth, toolHref, tools } from '@/data/stack'
+import '@/components/pile/pile.css'
 import './case.css'
 
 const RaceStart = dynamic(() => import('@/components/RaceStart'))
-const Workflow = dynamic(() => import('@/components/Workflow').then((mod) => mod.Workflow))
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -27,7 +30,7 @@ export async function generateMetadata({ params }: Props) {
     alternates: { canonical: '/work/' + p.slug },
     description: p.overview,
     openGraph: {
-      title: p.name + ' — Jamal Yaqoob',
+      title: p.name + ', by Jamal Yaqoob',
       description: p.overview,
       type: 'article',
       images: [
@@ -35,11 +38,27 @@ export async function generateMetadata({ params }: Props) {
           url: '/opengraph-image.jpg',
           width: 1200,
           height: 630,
-          alt: 'Jamal Yaqoob, independent developer and digital product builder',
+          alt: 'Jamal Yaqoob, accountant and full-stack developer',
         },
       ],
     },
   }
+}
+
+/** The width of a word in the headline font, in ems and slightly on the safe side. */
+const breadth = (text: string) =>
+  [...text].reduce(
+    (sum, letter) => sum + (letter === ' ' ? 0.32 : /[A-Z0-9&mw]/.test(letter) ? 0.84 : 0.69),
+    0,
+  )
+
+function fit(name: string) {
+  const whole = breadth(name)
+  const word = Math.max(...name.split(' ').map(breadth))
+  return {
+    '--line': whole < 14 ? whole : Math.max(word, whole / 2 + 1.5),
+    '--word': word,
+  } as object
 }
 
 function Actions({ project: p }: { project: Project }) {
@@ -47,7 +66,7 @@ function Actions({ project: p }: { project: Project }) {
     <div className="cta-row">
       {p.live && (
         <a className="btn" href={p.live}>
-          Open live app <ArrowUpRight size={18} />
+          Open it <ArrowUpRight size={18} />
         </a>
       )}
       {p.download && (
@@ -55,22 +74,70 @@ function Actions({ project: p }: { project: Project }) {
           Android releases <ArrowUpRight size={18} />
         </a>
       )}
-      {p.slug === 'typenow' && (
-        <Link className="btn" href="/#playground">
-          Try the typing challenge <Gamepad2 size={18} />
-        </Link>
-      )}
       {p.repo ? (
-        <a className="btn secondary" href={p.repo}>
-          View repository <ArrowUpRight size={18} />
+        <a className={'btn' + (p.live || p.download ? ' secondary' : '')} href={p.repo}>
+          Read the code <ArrowUpRight size={18} />
         </a>
       ) : (
-        <span className="private">
-          <LockKeyhole size={16} />
-          Private repository
-        </span>
+        p.kind !== 'concept' && (
+          <span className="private">
+            <LockKeyhole size={17} />
+            The code is private
+          </span>
+        )
       )}
     </div>
+  )
+}
+
+function Flow({ steps }: { steps: string[] }) {
+  return (
+    <ol className="flow">
+      {steps.map((step, i) => (
+        <li key={step} data-in="flow" style={{ '--i': i } as object}>
+          {step}
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+/** The stack as blocks. Names that other projects share lead to those projects. */
+function Blocks({ project }: { project: Project }) {
+  const names = [
+    ...project.stack,
+    ...(project.kind === 'concept' ? [] : tools)
+      .filter(({ name, slugs }) => {
+        const known = project.stack.some((item) => item.includes(name) || name.includes(item))
+        return slugs.includes(project.slug) && !known
+      })
+      .map(({ name }) => name),
+  ]
+  return (
+    <ul className="blocks">
+      {names.map((name) => {
+        const tool = tools.find((tool) => tool.name === name || name.endsWith(' ' + tool.name))
+        const look = {
+          className: 'block block-pill',
+          'data-tone': tool?.tone ?? 'white',
+        }
+        return (
+          <li key={name}>
+            {tool && tool.slugs.length > 1 ? (
+              <Link {...look} href={toolHref(tool)}>
+                <Icon glyph={tool.glyph} />
+                {name}
+              </Link>
+            ) : (
+              <span {...look}>
+                {tool && <Icon glyph={tool.glyph} />}
+                {name}
+              </span>
+            )}
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
@@ -80,73 +147,134 @@ export default async function ProjectPage({ params }: Props) {
   if (index === -1) notFound()
   const p = projects[index]
   const next = projects[(index + 1) % projects.length]
+  const { tint, flow } = cases[slug]
   const concept = p.kind === 'concept'
   const gallery = presentations[slug]
+  const hard = depth.filter((item) => item.slug === slug)
+  const hasDemo = demos.includes(slug)
+  const lead = gallery
+    ? 'gallery'
+    : slug === 'nexrush'
+      ? 'race'
+      : slug === 'typenow'
+        ? 'typing'
+        : hasDemo
+          ? 'demo'
+          : 'flow'
   return (
-    <article className={'wrap case case-' + slug}>
-      <Link href="/work" className="trail text-link">
-        <ArrowLeft size={18} /> All projects
-      </Link>
-      <div className="case-head">
-        <div>
-          <div className="eyebrow">{p.category}</div>
-          <h1 className={p.name.length > 19 ? 'long-title' : ''}>
-            {p.name}
-            <span className="accent">.</span>
-          </h1>
+    <article className="case">
+      <header className="wrap case-head">
+        <Link href="/work" className="trail text-link">
+          <ArrowLeft size={18} /> All projects
+        </Link>
+        <h1 className="display" data-in="press" style={fit(p.name)}>
+          {p.name}
+        </h1>
+        <div className="case-intro">
           <p>{p.overview}</p>
-          <Actions project={p} />
+          <div>
+            <Actions project={p} />
+            <dl>
+              <div>
+                <dt>Where it stands</dt>
+                <dd>{p.status}</dd>
+              </div>
+              <div>
+                <dt>Made for</dt>
+                <dd>{p.audience}</dd>
+              </div>
+            </dl>
+          </div>
         </div>
-        <dl>
-          <dt>Status</dt>
-          <dd>{p.status}</dd>
-          <dt>Built for</dt>
-          <dd>{p.audience}</dd>
-        </dl>
-      </div>
-      {gallery && <Screens gallery={gallery} />}
-      {slug === 'shop-pro' && <Ledger />}
-      {(slug === 'paypulse' || slug === 'photopro') && <Workflow print={slug === 'photopro'} />}
-      {slug === 'nexrush' && <RaceStart />}
-      <div className="case-notes">
-        <section>
-          <h2>The problem</h2>
-          <p>{p.problem}</p>
-          <h2>
-            {concept
-              ? 'Proposed architecture'
-              : p.kind === 'profile'
-                ? 'How it works'
-                : 'Implementation'}
-          </h2>
-          <p>{p.architecture}</p>
-          {p.planned && (
-            <>
-              <h2>What’s next</h2>
-              <p>{p.planned}</p>
-            </>
-          )}
-        </section>
-        <section>
-          <h2>{concept ? 'Proposed features' : p.kind === 'product' ? 'Key features' : 'Scope'}</h2>
-          <ul>
+      </header>
+
+      {lead === 'race' ? (
+        <div className="case-race">
+          <RaceStart />
+        </div>
+      ) : (
+        <div className={`case-sheet tint-${tint} lead-${lead}`}>
+          {lead === 'gallery' && <Screens gallery={gallery} />}
+          {lead === 'typing' && <TypingChallenge />}
+          {lead === 'demo' && <Demo slug={slug} />}
+          {lead === 'flow' && <Flow steps={flow} />}
+        </div>
+      )}
+
+      <section className="wrap case-problem">
+        <h2 className="display" data-in="press">
+          The problem
+        </h2>
+        <p data-in="rise">{p.problem}</p>
+      </section>
+
+      {hasDemo && lead !== 'demo' && (
+        <div className={`case-sheet tint-${tint}`}>
+          <Demo slug={slug} />
+        </div>
+      )}
+
+      <section className="wrap case-how">
+        <h2 className="display" data-in="press">
+          {concept ? 'The plan' : 'How it works'}
+        </h2>
+        {lead !== 'flow' && <Flow steps={flow} />}
+        <div className="case-columns">
+          <p data-in="rise">{p.architecture}</p>
+          <ul data-in="rise">
             {p.features.map((item) => (
-              <li key={item}>
-                <Burst />
-                {item}
-              </li>
+              <li key={item}>{item}</li>
             ))}
           </ul>
-          <h2>{concept ? 'Planned stack' : 'Tools & technologies'}</h2>
-          <p className="stack">{p.stack.join(' · ')}</p>
-        </section>
-      </div>
-      {p.note && <aside>{p.note}</aside>}
-      <Link className="next-project" href={'/work/' + next.slug}>
-        <span>Next project</span>
-        <div className="spread">
-          {next.name} <ArrowRight />
         </div>
+      </section>
+
+      {hard.length > 0 && (
+        <section className="field-ink">
+          <div className="wrap case-hard">
+            <h2 className="display" data-in="press">
+              {hard.length > 1 ? 'The hard parts' : 'The hard part'}
+            </h2>
+            <ul>
+              {hard.map(({ what, how }) => (
+                <li key={what} data-in="rise">
+                  <h3>{what}</h3>
+                  <p>{how}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      <section className="wrap case-made">
+        <h2 className="display" data-in="press">
+          {concept ? 'Would be built with' : 'Built with'}
+        </h2>
+        <Blocks project={p} />
+        {(p.planned || p.note) && (
+          <div className="case-notes" data-in="rise">
+            {p.planned && (
+              <p>
+                <strong>Next up.</strong> {p.planned}
+              </p>
+            )}
+            {p.note && (
+              <p>
+                <strong>Good to know.</strong> {p.note}
+              </p>
+            )}
+          </div>
+        )}
+      </section>
+
+      <Link
+        className={`case-sheet case-next tint-${cases[next.slug].tint}`}
+        href={'/work/' + next.slug}
+      >
+        <span>Next project</span>
+        <strong style={fit(next.name)}>{next.name}</strong>
+        <span>{next.tagline}</span>
       </Link>
     </article>
   )

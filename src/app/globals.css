@@ -1,26 +1,23 @@
 :root {
-  --paper: #ffffff;
+  --paper: #f4f4f2;
   --ink: #121212;
-  --muted: #565650;
-  --faint: #64645e;
-  --line: #d9d9d6;
-  --surface: #f2f2f0;
+  --muted: #51514b;
+  --faint: #5f5f59;
+  --line: #d2d2ce;
+  --surface: #e7e7e3;
   --accent: #ff4b1f;
   --accent-text: #b9340f;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
   --hand: Caveat, cursive;
   --display: var(--font-display), 'Arial Black', sans-serif;
   --blue: #2438e0;
+  --sky: #cfd8ff;
+  --night: #0a1730;
   --orange: #ff4b1f;
   --pink: #ffc4d6;
   --yellow: #ffd633;
-  /* The opening screen. Change these and the header, buttons and portrait follow. */
-  --poster: #2438e0;
-  --poster-ink: #ffffff;
-  --poster-button: #ffffff;
-  --poster-button-ink: #121212;
-  --poster-accent: var(--yellow);
-  --poster-live: #7dff9a;
+  --live: var(--blue);
+  /* Behind the portrait on the opening screen. */
   --sun: var(--orange);
   /* Full-width sections and the coloured sheets keep this distance from the edge. */
   --edge: clamp(16px, 2.3vw, 40px);
@@ -43,7 +40,7 @@
   --surface: #222221;
   --accent: #ff683e;
   --accent-text: #ff855d;
-  --poster: #141f8c;
+  --live: #7dff9a;
   --sun: #ffe9a6;
   color-scheme: dark;
 }
@@ -298,16 +295,10 @@ p {
   z-index: 20;
   color: var(--ink);
   background: var(--paper);
-  box-shadow: 0 1px var(--line);
-  transition: background 0.3s;
+  transition: box-shadow 0.3s;
 }
-/* On top of the opening poster the header is part of it. */
-.site-header[data-over] {
-  --paper: var(--poster);
-  --ink: var(--poster-ink);
-  --surface: color-mix(in srgb, var(--poster-ink) 15%, transparent);
-  --accent: var(--poster-accent);
-  --line: transparent;
+.site-header[data-scrolled] {
+  box-shadow: 0 1px var(--line);
 }
 .nav-bar {
   height: var(--header);
@@ -488,14 +479,15 @@ p {
   --line: #4a4a48;
   --accent-text: var(--yellow);
 }
-.field-blue {
-  --paper: var(--poster);
-  --ink: #fff;
-  --muted: #e2e6ff;
-  --line: #7d8af5;
-  --surface: #3c4fe8;
-  --accent: var(--yellow);
-  --accent-text: var(--yellow);
+.field-sky {
+  --paper: var(--sky);
+  --ink: #121212;
+  --muted: #333a5c;
+  --line: #121212;
+  --surface: #e6ebff;
+  --accent: var(--blue);
+  --accent-text: #1a2bc4;
+  --miss: #b32700;
 }
 [data-theme='dark'] .field-yellow {
   --paper: #2c2500;
@@ -510,6 +502,16 @@ p {
   --muted: #f0d3dc;
   --line: #83495c;
   --accent-text: var(--pink);
+}
+[data-theme='dark'] .field-sky {
+  --paper: #161d4d;
+  --ink: var(--sky);
+  --muted: #dbe1ff;
+  --line: #5763ab;
+  --surface: #27306b;
+  --accent: var(--yellow);
+  --accent-text: var(--yellow);
+  --miss: #ffc4d6;
 }
 [data-theme='dark'] .field-ink {
   --paper: #000;

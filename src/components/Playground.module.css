@@ -103,7 +103,7 @@
 }
 
 .indicators [data-error='true'] {
-  color: #ffc4d6;
+  color: var(--miss);
 }
 
 .board {
@@ -171,12 +171,12 @@
 }
 
 .letter[data-miss='true'] b {
-  color: #ffc4d6;
+  color: var(--miss);
 }
 
 .letter[data-miss='true']::after,
 .space[data-miss='true']::after {
-  background: #ffc4d6;
+  background: var(--miss);
 }
 
 .board .input {

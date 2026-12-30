@@ -74,9 +74,6 @@ export function Header() {
       const atBottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
       setSection(atBottom ? 'contact' : (current ?? 'home'))
       header.current?.toggleAttribute('data-scrolled', window.scrollY > 18)
-      // Over the opening poster the header takes its colour.
-      const poster = document.querySelector('.hero')?.getBoundingClientRect()
-      header.current?.toggleAttribute('data-over', !!poster && poster.bottom > 80)
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update)
@@ -116,7 +113,7 @@ export function Header() {
   }, [open])
 
   return (
-    <header ref={header} className="site-header" data-over={path === '/' ? '' : undefined}>
+    <header ref={header} className="site-header">
       <div className="wrap nav-bar">
         <Link
           className="brand"

@@ -1,4 +1,4 @@
-/* ---------- Opening poster ---------- */
+/* ---------- Opening screen ---------- */
 @property --w {
   syntax: '<number>';
   inherits: true;
@@ -10,9 +10,6 @@
   flex-direction: column;
   min-height: max(560px, calc(100svh - var(--header)));
   overflow: clip;
-  background: var(--poster);
-  color: var(--poster-ink);
-  transition: background 0.6s;
 }
 .hero h1 {
   container-type: inline-size;
@@ -80,15 +77,6 @@ html.motion .name i {
   align-items: stretch;
   width: 208px;
 }
-.hero .btn {
-  background: var(--poster-button);
-  color: var(--poster-button-ink);
-}
-.hero .btn.secondary {
-  background: transparent;
-  color: inherit;
-  border-color: currentColor;
-}
 .hero-place {
   display: grid;
   gap: 4px;
@@ -108,7 +96,7 @@ html.motion .name i {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--poster-live);
+  background: var(--live);
 }
 .hero-place a:hover {
   text-decoration: underline;
@@ -133,6 +121,11 @@ html.motion .name i {
   inset: 0;
   width: 100%;
   height: 100%;
+}
+/* Ink on a dark page needs an edge of its own. */
+[data-theme='dark'] .face img {
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff)
+    drop-shadow(0 -3px 0 #fff);
 }
 .sun {
   position: absolute;
@@ -435,7 +428,7 @@ html:not(.motion) .steam path {
   --tint: var(--pink);
 }
 .sheet-nexrush {
-  --tint: #0a1730;
+  --tint: var(--night);
   color: #fff;
 }
 .sheet-nexrush .btn {
@@ -474,15 +467,7 @@ html:not(.motion) .steam path {
   width: 106%;
 }
 .sheet-yaqoob-enterprises {
-  --tint: var(--blue);
-  color: #fff;
-}
-.sheet-yaqoob-enterprises .btn {
-  background: #fff;
-  color: #121212;
-}
-.sheet-yaqoob-enterprises .btn:hover {
-  background: var(--yellow);
+  --tint: var(--sky);
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

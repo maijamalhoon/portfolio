@@ -36,7 +36,7 @@ export default function Playground() {
   const [racing, setRacing] = useState(false)
 
   return (
-    <section id="playground" className="field-blue">
+    <section id="playground" className="field-sky">
       <div className="wrap">
         <div className={styles.head}>
           <h2 className="display" data-in="press">
@@ -77,7 +77,7 @@ export default function Playground() {
   )
 }
 
-function TypingChallenge() {
+export function TypingChallenge() {
   const input = useRef<HTMLInputElement>(null)
   const hint = useId()
   const [index, setIndex] = useState(0)

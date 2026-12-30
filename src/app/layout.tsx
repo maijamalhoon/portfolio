@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 }
 export const viewport: Viewport = {
-  themeColor: '#2438e0',
+  themeColor: '#f4f4f2',
 }
 
 // Apply the preference before first paint, including when storage is unavailable.
