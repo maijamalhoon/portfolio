@@ -76,7 +76,7 @@
   background: #76fa48;
 }
 .race figcaption {
-  color: var(--faint);
+  color: var(--muted);
   font-size: 14px;
   margin-top: 16px;
 }

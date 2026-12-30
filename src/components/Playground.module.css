@@ -238,10 +238,6 @@
 }
 
 @media (max-width: 600px) {
-  .phrase {
-    min-height: 4lh;
-  }
-
   .stats,
   .keys {
     flex: 1 0 100%;
