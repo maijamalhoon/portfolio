@@ -100,7 +100,8 @@
   }
   async function audit() {
     const map = await (await fetch('/sitemap.xml')).text()
-    const paths = [...map.matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1] || '/')
+    let paths = [...map.matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1] || '/')
+    if (query.get('p')) paths = query.get('p').split(',')
     await Promise.all(query.get('audit').split(',').map(async (w) => {
       const frame = add(w, 800, 'about:blank')
       const bad = []
@@ -115,6 +116,21 @@
         const small = [...doc.querySelectorAll('a,button')].filter((n) => n.offsetParent && !n.closest('p') && n.getBoundingClientRect().height < 40).length
         const broken = [...doc.images].filter((i) => i.complete && !i.naturalWidth).length
         const h1 = doc.querySelectorAll('h1').length
+        if (query.get('axe')) {
+          await new Promise((done) => {
+            const tag = doc.createElement('script')
+            tag.src = '/axe-check.js'
+            tag.onload = done
+            doc.head.append(tag)
+          })
+          // Bring everything into view once, so nothing is still waiting to appear.
+          for (let y = 0; y < doc.documentElement.scrollHeight; y += 700) { view.scrollTo(0, y); await wait(60) }
+          view.scrollTo(0, 0)
+          await wait(700)
+          const { violations } = await view.axe.run(doc, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] })
+          for (const rule of violations) bad.push(`  ${path}: ${rule.id}: ` + rule.nodes.slice(0, 4).map((n) => n.target.join(' ') + (n.any[0]?.data?.contrastRatio ? ' ' + n.any[0].data.contrastRatio + ' ' + n.any[0].data.fgColor + ' on ' + n.any[0].data.bgColor : '')).join(' ; '))
+          continue
+        }
         const pale = faint(doc, view)
         const noName = nameless(doc)
         if (over > 0 || out || broken || h1 !== 1 || pale || noName) bad.push(`  ${path}: over ${over}, ${out}, broken ${broken}, h1 ${h1}, no name ${noName}, faint: ${pale}`)
