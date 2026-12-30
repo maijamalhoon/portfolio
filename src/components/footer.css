@@ -8,7 +8,7 @@
   --accent-text: #121212;
   position: relative;
   /* The floor for the blocks is the bottom edge of the page. */
-  overflow-x: clip;
+  overflow: clip;
   background: var(--paper);
   color: var(--ink);
   display: flex;
@@ -22,7 +22,8 @@
   align-items: end;
 }
 .contact-top h2 {
-  font: 900 clamp(62px, 10.4vw, 190px) / 0.86 var(--display);
+  font: 900 clamp(62px, 9.5vw, 176px) / 0.86 var(--display);
+  white-space: nowrap;
   font-stretch: 100%;
   letter-spacing: -0.02em;
 }

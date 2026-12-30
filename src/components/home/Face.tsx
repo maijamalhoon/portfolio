@@ -144,7 +144,7 @@ export function Face() {
         <g
           className="steam"
           fill="none"
-          stroke="#141210"
+          stroke="currentColor"
           strokeWidth="5"
           strokeLinecap="round"
           strokeLinejoin="round"

@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
+import { agents } from '@/data/stack'
 
 const rules = 'https://github.com/yaqoobenterprises/Shop-Pro-Launch/blob/main/AGENTS.md'
 
@@ -35,6 +36,8 @@ const steps = [
   },
 ]
 
+const words = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
+
 export function Agents() {
   return (
     <section id="agents" className="field-ink">
@@ -44,8 +47,9 @@ export function Agents() {
             AI agents
           </h2>
           <p data-in="rise">
-            Agents write a lot of code with me. Six of my projects carry a rule file they have to
-            read first. This is how a change gets made, with the actual lines from Shop Pro’s file.
+            Agents write a lot of code with me. {words[agents.length]} of my projects carry a rule
+            file they have to read first. This is how a change gets made, with the actual lines from
+            Shop Pro’s file.
           </p>
         </div>
         <ol className="steps">

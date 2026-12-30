@@ -42,6 +42,9 @@
   color: var(--paper);
 }
 .pile {
+  list-style: none;
+  margin: 0;
+  padding-inline: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;

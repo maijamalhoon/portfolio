@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { alsoUses, depth, languages, projectName } from '@/data/stack'
+import { alsoUses, depth, languages, projectName, toolHref } from '@/data/stack'
 
 /** The width of each word on the font's own axis, from the number of projects behind it. */
 const most = Math.max(...languages.map(({ slugs }) => slugs.length))
@@ -25,7 +25,7 @@ export function Stack() {
               data-in="press"
               style={{ '--stretch': stretch(slugs.length) + '%' } as object}
             >
-              <Link href={slugs.length > 1 ? '/work?q=' + name : '/work/' + slugs[0]}>
+              <Link href={toolHref({ name, slugs })}>
                 <strong>{name}</strong>
                 <span className="count">{slugs.length}</span>
                 <span className="use">{use}</span>

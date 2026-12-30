@@ -67,15 +67,26 @@ const next = [
   'my-shop',
   'portfolio',
 ]
-const supabase = [
+/** Projects with their own PostgreSQL tables and functions. */
+const postgres = [
   'shop-pro',
   'paypulse',
   'jalvoro',
   'hisaab-v2',
   'precision-studio',
   'yaqoob-enterprises',
-  'jalvoro-mobile',
   'veyron',
+]
+
+const javascript = ['shop-pro', 'paypulse', 'yaqoob-enterprises', 'hisaab-v2', 'aqvora-plus']
+/** Projects whose repository holds a rule file written for coding agents. */
+export const agents = [
+  'shop-pro',
+  'paypulse',
+  'veyron',
+  'precision-studio',
+  'hisaab-v2',
+  'jalvoro-mobile',
 ]
 
 export const tools: Tool[] = [
@@ -84,20 +95,34 @@ export const tools: Tool[] = [
     glyph: 'braces',
     tone: 'blue',
     shape: 'tile',
+    slugs: [...web, 'paypulse-staff', 'jalvoro-mobile'],
+    small: true,
+  },
+  {
+    name: 'React',
+    glyph: 'atom',
+    tone: 'white',
+    shape: 'tile',
     slugs: [...web, 'jalvoro-mobile'],
     small: true,
   },
-  { name: 'React', glyph: 'atom', tone: 'white', shape: 'tile', slugs: web, small: true },
   { name: 'Next.js', glyph: 'triangle', tone: 'ink', shape: 'tile', slugs: next, small: true },
   {
     name: 'PostgreSQL',
     glyph: 'database',
     tone: 'pink',
     shape: 'tile',
-    slugs: supabase,
+    slugs: [...postgres, 'paypulse-db-review'],
     small: true,
   },
-  { name: 'Supabase', glyph: 'bolt', tone: 'yellow', shape: 'pill', slugs: supabase, small: true },
+  {
+    name: 'Supabase',
+    glyph: 'bolt',
+    tone: 'yellow',
+    shape: 'pill',
+    slugs: [...postgres, 'hisaab', 'jalvoro-mobile', 'paypulse-staff'],
+    small: true,
+  },
   {
     name: 'Python',
     glyph: 'terminal',
@@ -128,7 +153,7 @@ export const tools: Tool[] = [
     glyph: 'bot',
     tone: 'pink',
     shape: 'pill',
-    slugs: ['shop-pro', 'hisaab-v2', 'veyron', 'paypulse'],
+    slugs: agents,
     small: true,
   },
   { name: 'OpenCV', glyph: 'eye', tone: 'white', shape: 'tile', slugs: ['photopro'], small: true },
@@ -178,7 +203,7 @@ export const tools: Tool[] = [
     glyph: 'table',
     tone: 'yellow',
     shape: 'tile',
-    slugs: [...supabase, 'hisaab', 'my-shop'],
+    slugs: [...postgres, 'hisaab', 'my-shop'],
     small: true,
   },
   { name: 'Dart', glyph: 'feather', tone: 'pink', shape: 'pill', slugs: ['hisaab'] },
@@ -188,14 +213,14 @@ export const tools: Tool[] = [
     glyph: 'braces',
     tone: 'yellow',
     shape: 'pill',
-    slugs: ['aqvora-plus', 'hisaab-v2'],
+    slugs: javascript,
   },
   {
     name: 'Vite',
     glyph: 'bolt',
     tone: 'pink',
     shape: 'tile',
-    slugs: ['shop-pro', 'nexrush', 'veyron', 'hisaab-v2'],
+    slugs: ['shop-pro', 'nexrush', 'veyron', 'hisaab-v2', 'paypulse-staff'],
   },
   { name: 'Preact', glyph: 'atom', tone: 'ink', shape: 'pill', slugs: ['paypulse-staff'] },
   {
@@ -237,6 +262,9 @@ export const tools: Tool[] = [
       'hisaab',
       'typenow',
       'yaqoob-enterprises',
+      'precision-studio',
+      'jalvoro-os',
+      'aqvora-plus',
     ],
   },
   {
@@ -259,23 +287,23 @@ export const languages: { name: string; slugs: string[]; use: string }[] = [
     slugs: [...web, 'paypulse-staff', 'jalvoro-mobile'],
     use: 'Web apps, the racing game, phone apps',
   },
+  { name: 'CSS', slugs: [...web, 'paypulse-staff'], use: 'Design systems, this site included' },
   {
     name: 'SQL',
-    slugs: [...supabase, 'hisaab', 'my-shop'],
+    slugs: [...postgres, 'hisaab', 'my-shop'],
     use: 'Tables, access rules and salary functions',
   },
-  {
-    name: 'JavaScript',
-    slugs: ['aqvora-plus', 'hisaab-v2'],
-    use: 'Accounting engine, build scripts',
-  },
-  { name: 'CSS', slugs: web, use: 'Design systems, this site included' },
+  { name: 'JavaScript', slugs: javascript, use: 'An accounting engine, workers, build scripts' },
   { name: 'Python', slugs: ['photopro'], use: 'Desktop photo studio with AI on the machine' },
   { name: 'Dart', slugs: ['hisaab'], use: 'Android money tracker' },
   { name: 'Kotlin', slugs: ['jalvoro'], use: 'Shared code for Android and iOS' },
   { name: 'Java', slugs: ['jalvoro-os'], use: 'Android launcher and settings' },
   { name: 'Bash', slugs: ['jalvoro-os'], use: 'Android system builds' },
 ]
+
+/** Where a tool leads: its one project, or the list filtered to the projects that use it. */
+export const toolHref = ({ name, slugs }: { name: string; slugs: string[] }) =>
+  slugs.length > 1 ? '/work?tool=' + encodeURIComponent(name) : '/work/' + slugs[0]
 
 /** The harder parts, each one checked in the code of the project it names. */
 export const depth: { what: string; how: string; slug: string }[] = [

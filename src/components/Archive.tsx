@@ -30,6 +30,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { filters, projects } from '@/data/projects'
+import { languages, tools } from '@/data/stack'
 
 const marks: Record<string, [LucideIcon, string]> = {
   'shop-pro': [WalletCards, 'mint'],
@@ -86,6 +87,7 @@ function setOptions(query: string, filter: string) {
   const url = new URL(location.href)
   if (query) url.searchParams.set('q', query)
   else url.searchParams.delete('q')
+  url.searchParams.delete('tool')
   if (filter !== 'All') url.searchParams.set('category', filter)
   else url.searchParams.delete('category')
   window.history.replaceState(null, '', url)
@@ -102,10 +104,12 @@ export function Archive() {
   const params = new URLSearchParams(search)
   const query = params.get('q') ?? ''
   const filter = labels.find((label) => label === params.get('category')) ?? 'All'
+  const tool = [...tools, ...languages].find(({ name }) => name === params.get('tool'))
   const phrase = query.toLowerCase().trim().replace(/\s+/g, ' ')
   const terms = phrase.split(' ')
   const byTitle = terms.length > 1 && index.some(({ title }) => title.includes(phrase))
   const result = index.filter(({ project, title, searchable }) => {
+    if (tool && !tool.slugs.includes(project.slug)) return false
     if (filter !== 'All' && !project.filters.includes(filter)) return false
     // Keep named searches such as "Shop Pro" together. A feature search can span fields.
     if (byTitle) return title.includes(phrase)
@@ -148,10 +152,10 @@ export function Archive() {
       </div>
       <div className="result-summary">
         <p role="status" aria-atomic="true">
-          {phrase || filter !== 'All' ? result.length + ' of ' : ''}
-          {projects.length} projects
+          {tool || phrase || filter !== 'All' ? result.length + ' of ' : ''}
+          {projects.length} projects{tool && ' use ' + tool.name}
         </p>
-        {filter !== 'All' && result.length > 0 && (
+        {(tool || filter !== 'All') && result.length > 0 && (
           <button className="text-link" onClick={() => clear('All')}>
             <RotateCcw size={15} /> Clear all filters
           </button>

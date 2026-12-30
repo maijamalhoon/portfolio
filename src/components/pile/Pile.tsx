@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Shuffle } from 'lucide-react'
-import { projectName, tools } from '@/data/stack'
+import { projectName, toolHref, tools } from '@/data/stack'
 import { Icon } from './Icon'
 import type { World } from './world'
 import './pile.css'
@@ -13,7 +13,7 @@ import './pile.css'
  * Without JavaScript, or with reduced motion, they stand in rows instead.
  */
 export function Pile({ stage }: { stage: RefObject<HTMLElement | null> }) {
-  const field = useRef<HTMLDivElement>(null)
+  const field = useRef<HTMLUListElement>(null)
   const world = useRef<World | null>(null)
   const start = useRef<() => void>(() => {})
   const [picked, setPicked] = useState<number | null>(null)
@@ -166,13 +166,7 @@ export function Pile({ stage }: { stage: RefObject<HTMLElement | null> }) {
             {tool.slugs.length > 2
               ? `is in ${tool.slugs.length} of these projects.`
               : `is in ${tool.slugs.map(projectName).join(' and ')}.`}{' '}
-            <Link
-              href={
-                tool.slugs.length > 1
-                  ? '/work?q=' + encodeURIComponent(tool.name)
-                  : '/work/' + tool.slugs[0]
-              }
-            >
+            <Link href={toolHref(tool)}>
               See {tool.slugs.length > 1 ? 'them' : 'it'} <ArrowRight size={17} />
             </Link>
           </p>
@@ -192,9 +186,9 @@ export function Pile({ stage }: { stage: RefObject<HTMLElement | null> }) {
           </button>
         )}
       </div>
-      <div ref={field} className="pile" data-mode="rest" aria-hidden="true">
+      <ul ref={field} className="pile" data-mode="rest" aria-label="Tools">
         {tools.map(({ name, glyph, tone, shape, small }, i) => (
-          <div
+          <li
             key={name}
             data-block={i}
             data-tone={tone}
@@ -202,9 +196,9 @@ export function Pile({ stage }: { stage: RefObject<HTMLElement | null> }) {
           >
             <Icon glyph={glyph} />
             <span>{name}</span>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </>
   )
 }
