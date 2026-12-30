@@ -298,7 +298,7 @@
 }
 
 @media (forced-colors: active) {
-  [data-state='next'] {
+  .phrase [data-state='next'] {
     outline: 2px solid Highlight;
   }
 
