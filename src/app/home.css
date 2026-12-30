@@ -260,7 +260,13 @@ html:not(.motion) .steam path {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
     gap: 0 18px;
+    justify-self: stretch;
+  }
+  .hero-place span {
+    display: flex;
+    gap: 7px;
   }
   .face {
     position: relative;

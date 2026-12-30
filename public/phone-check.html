@@ -9,7 +9,7 @@
   iframe { border: 0; background: #fff; flex: none; }
   pre { margin: 0; padding: 6px 12px; background: #fff; white-space: pre-wrap; }
 </style>
-<main aria-hidden="true"></main>
+<main></main>
 <pre id="report"></pre>
 <script>
   // ?p=/path&dark=1&s=390x800@#hire|390x800@1200!button.some|...
@@ -19,7 +19,8 @@
   if (dark) localStorage.setItem('theme', dark === '1' ? 'dark' : 'light')
   const wait = (time) => new Promise((done) => setTimeout(done, time))
   const lines = []
-  for (const spec of (query.get('s') || '390x800@0|360x640@0').split('|')) {
+  // The frames come late, so a look at the bare page stays short.
+  setTimeout(() => { for (const spec of (query.get('s') || '390x800@0|360x640@0').split('|')) {
     const [, w, h, at, press] = spec.match(/^(\d+)x(\d+)@([^!]*)!?(.*)$/)
     const frame = document.createElement('iframe')
     frame.width = w
@@ -51,5 +52,5 @@
         (wide.length ? ', sticking out: ' + wide.slice(0, 4).map((n) => n.tagName + '.' + n.className).join(' ') : ''))
       report.textContent = lines.join('\n')
     }
-  }
+  } }, 2500)
 </script>
