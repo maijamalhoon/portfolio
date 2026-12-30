@@ -7,7 +7,7 @@ Every screen on this site comes from one of my own projects and shows made-up pe
 - PayPulse and PayPulse Staff: private apps, photographed on a practice copy with made-up employees. Some pictures are cropped.
 - VEYRON: a private app with fictional records. One label has been covered.
 - Yaqoob Enterprises: the public website of my shop.
-- NEXRUSH: the picture is concept art made for this portfolio, not a recording of the game. The reaction test was built for this site.
+- NEXRUSH: the picture is concept art made for this portfolio, not a recording of the game. The reaction test was built for this site. The game itself is in [public/play/nexrush](public/play/nexrush), built from commit [bb3acf1](https://github.com/maijamalhoon/NEXRUSH/tree/bb3acf1) with [this config](tools/nexrush.vite.mjs) and [a few lines of CSS](tools/nexrush.css) for phones. It downloads only when someone presses Play.
 
 ## Drawings, photo and type
 

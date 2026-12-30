@@ -39,7 +39,7 @@ npx playwright install chromium
 npm test
 ```
 
-The tests visit every page at widths from 320 to 2560 pixels, follow every internal link, work the demos and the games from the keyboard, and run axe for accessibility. Set `BASE_URL` to test another address, or `CROSS_BROWSER=1` to add Firefox and WebKit.
+The tests visit every page at widths from 320 to 2560 pixels, follow every internal link, work the demos and the games from the keyboard, and run axe for accessibility. GitHub runs all of this on every push. Set `BASE_URL` to test another address, or `CROSS_BROWSER=1` to add Firefox and WebKit.
 
 ## Change it
 
@@ -49,6 +49,7 @@ The tests visit every page at widths from 320 to 2560 pixels, follow every inter
 - [previews.ts](src/data/previews.ts): the screens. [MEDIA.md](MEDIA.md) says where they come from.
 - [stack.ts](src/data/stack.ts): the tools, the languages and the hard parts. A tool goes in only when a project shows it.
 - [Demo.tsx](src/components/Demo.tsx): the small working models. All the numbers in them are examples.
+- [tools/nexrush.vite.mjs](tools/nexrush.vite.mjs): builds the copy of NEXRUSH that opens on its page. The command is at the top of the file.
 - [globals.css](src/app/globals.css): colours, type and motion.
 
 ## Deploy it

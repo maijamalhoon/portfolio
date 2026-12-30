@@ -55,8 +55,8 @@ export default function Playground() {
           {racing ? (
             <>
               <p>How quickly can you get off the starting line?</p>
-              <Link href="/work/nexrush">
-                About NEXRUSH <ArrowUpRight size={17} aria-hidden="true" />
+              <Link href="/work/nexrush#game">
+                Play the full game <ArrowUpRight size={17} aria-hidden="true" />
               </Link>
             </>
           ) : (
