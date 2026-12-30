@@ -59,6 +59,9 @@
       const style = doc.createElement('style')
       style.textContent = css
       doc.head.append(style)
+      // &print=1 lays the page out as it goes to paper.
+      if (query.get('print')) for (const sheet of doc.styleSheets) for (const rule of sheet.cssRules)
+        if (rule.media?.mediaText === 'print') rule.media.mediaText = 'all'
       await wait(900)
       for (let i = 0; i < 3; i++) {
         const y = /^\d*$/.test(at) ? +at : doc.querySelector(at).getBoundingClientRect().top + view.scrollY

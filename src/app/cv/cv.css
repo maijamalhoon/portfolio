@@ -26,7 +26,7 @@
   font-size: 15.5px;
 }
 .cv h1 {
-  font: 900 calc(100cqw / 8.4) / 0.8 var(--display);
+  font: 900 calc(100cqw / 8.75) / 0.8 var(--display);
   letter-spacing: 0;
   text-transform: uppercase;
   white-space: nowrap;
