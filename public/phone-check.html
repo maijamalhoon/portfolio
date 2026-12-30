@@ -5,8 +5,9 @@
 <!-- Only for looking at several sizes at once in the separate copy. Remove before going live. -->
 <style>
   body { margin: 0; min-height: 100vh; background: #777; font: 14px/1.4 monospace; }
-  main { display: flex; gap: 18px; justify-content: center; align-items: flex-start; }
-  iframe { border: 0; background: #fff; flex: none; }
+  main { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+  main div { overflow: hidden; flex: none; }
+  iframe { border: 0; background: #fff; display: block; transform-origin: 0 0; }
   pre { margin: 0; padding: 6px 12px; background: #fff; white-space: pre-wrap; }
 </style>
 <main></main>
@@ -14,35 +15,48 @@
 <script>
   // ?p=/path&dark=1&s=390x800@#hire|390x800@1200!button.some|...
   // After @ comes a selector or a number of pixels, after ! a selector to press.
+  // &tile=1440x900*6 shows a page in six steps. &z=0.5 shrinks. &audit=390,820,1440 measures every page.
   const query = new URLSearchParams(location.search)
   const dark = query.get('dark')
-  // &clean=1 for a picture: no scrollbars, no notes.
-  if (query.get('clean')) document.body.style.cssText = 'overflow:hidden;background:' + (query.get('bg') || '#e9e9ee')
+  const zoom = +query.get('z') || 1
+  if (query.get('clean')) document.body.style.cssText = 'overflow:hidden;background:' + (query.get('bg') || '#cfcfd4')
   if (dark) localStorage.setItem('theme', dark === '1' ? 'dark' : 'light')
-  // &look=1|2|3 tries other colours on the opening screen.
-  const looks = {
-    1: '--poster:#f4f4f2;--poster-ink:#121212;--poster-button:#121212;--poster-button-ink:#fff;--poster-accent:#2438e0;--poster-live:#2438e0',
-    2: '--poster:#161616;--poster-accent:#ff4b1f',
-    3: '--poster:#1b2b66',
-  }
-  const outline = [[3,0],[-3,0],[0,3],[0,-3]].map(([x, y]) => `drop-shadow(${x}px ${y}px 0 #fff)`).join(' ')
   const wait = (time) => new Promise((done) => setTimeout(done, time))
   const lines = []
-  // The frames come late, so a look at the bare page stays short.
-  setTimeout(() => { for (const spec of (query.get('s') || '390x800@0|360x640@0').split('|')) {
-    const [, w, h, at, press] = spec.match(/^(\d+)x(\d+)@([^!]*)!?(.*)$/)
+  const say = (line) => { lines.push(line); report.textContent = lines.join('\n') }
+  const css = 'html{scrollbar-width:none;scroll-behavior:auto!important}vercel-live-feedback{display:none}'
+  const sticking = (doc, view) => [...doc.querySelectorAll('body *')].filter((node) => {
+    const box = node.getBoundingClientRect()
+    if (!box.width || box.right <= view.innerWidth + 1) return false
+    for (let up = node.parentElement; up; up = up.parentElement)
+      if (getComputedStyle(up).overflowX !== 'visible') return false
+    return true
+  }).slice(0, 4).map((n) => n.tagName + '.' + n.className).join(' ')
+  function add(w, h, src) {
+    const box = document.createElement('div')
+    box.style.cssText = `width:${w * zoom}px;height:${h * zoom}px`
     const frame = document.createElement('iframe')
     frame.width = w
     frame.height = h
-    frame.src = query.get('p') || '/'
-    document.querySelector('main').append(frame)
-    frame.onload = async () => {
+    frame.style.transform = `scale(${zoom})`
+    frame.src = src
+    box.append(frame)
+    document.querySelector('main').append(box)
+    return frame
+  }
+  const loaded = (frame) => new Promise((done) => (frame.onload = done))
+  async function look() {
+    let specs = (query.get('s') || '390x800@0').split('|')
+    const tile = query.get('tile')?.match(/^(\d+)x(\d+)\*(\d+)(?:\+(\d+))?$/)
+    if (tile) specs = Array.from({ length: +tile[3] }, (_, i) => `${tile[1]}x${tile[2]}@${(i + +(tile[4] || 0)) * (tile[2] - 60)}`)
+    specs.forEach(async (spec) => {
+      const [, w, h, at, press] = spec.match(/^(\d+)x(\d+)@([^!]*)!?(.*)$/)
+      const frame = add(w, h, query.get('p') || '/')
+      await loaded(frame)
       const doc = frame.contentDocument
       const view = frame.contentWindow
       const style = doc.createElement('style')
-      style.textContent = 'html{scrollbar-width:none;scroll-behavior:auto!important}vercel-live-feedback{display:none}' +
-        (looks[query.get('look')] ? ':root{' + looks[query.get('look')] + '}' : '') +
-        (query.get('look') === '2' ? '.face img{filter:' + outline + '}' : '')
+      style.textContent = css
       doc.head.append(style)
       await wait(900)
       for (let i = 0; i < 3; i++) {
@@ -51,17 +65,32 @@
         await wait(350)
       }
       if (press) doc.querySelector(press).click()
-      await wait(+query.get("t") || 400)
-      const wide = [...doc.querySelectorAll('body *')].filter((node) => {
-        const box = node.getBoundingClientRect()
-        if (!box.width || box.right <= view.innerWidth + 1) return false
-        for (let up = node.parentElement; up; up = up.parentElement)
-          if (getComputedStyle(up).overflowX !== 'visible') return false
-        return true
-      })
-      lines.push(`${spec}: page ${doc.documentElement.scrollWidth} of ${view.innerWidth} wide, ${doc.documentElement.scrollHeight} high` +
-        (wide.length ? ', sticking out: ' + wide.slice(0, 4).map((n) => n.tagName + '.' + n.className).join(' ') : ''))
-      report.textContent = lines.join('\n')
-    }
-  } }, 2500)
+      await wait(+query.get('t') || 400)
+      if (!query.get('clean')) say(`${spec}: page ${doc.documentElement.scrollWidth} of ${view.innerWidth} wide, ${doc.documentElement.scrollHeight} high. ${sticking(doc, view)}`)
+    })
+  }
+  async function audit() {
+    const map = await (await fetch('/sitemap.xml')).text()
+    const paths = [...map.matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1] || '/')
+    await Promise.all(query.get('audit').split(',').map(async (w) => {
+      const frame = add(w, 800, 'about:blank')
+      const bad = []
+      for (const path of paths) {
+        frame.src = path
+        await loaded(frame)
+        await wait(500)
+        const doc = frame.contentDocument
+        const view = frame.contentWindow
+        const over = doc.documentElement.scrollWidth - view.innerWidth
+        const out = sticking(doc, view)
+        const small = [...doc.querySelectorAll('a,button')].filter((n) => n.offsetParent && !n.closest('p') && n.getBoundingClientRect().height < 40).length
+        const broken = [...doc.images].filter((i) => i.complete && !i.naturalWidth).length
+        const h1 = doc.querySelectorAll('h1').length
+        if (over > 0 || out || broken || h1 !== 1 || small) bad.push(`  ${path}: over ${over}, ${out}, broken ${broken}, h1 ${h1}, low targets ${small}`)
+      }
+      say(`${w} wide: ${paths.length} pages\n` + bad.join('\n'))
+    }))
+  }
+  // The frames come late, so a look at the bare page stays short.
+  setTimeout(query.get('audit') ? audit : look, 2500)
 </script>
