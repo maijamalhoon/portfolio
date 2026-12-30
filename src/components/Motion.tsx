@@ -35,5 +35,23 @@ export function Motion() {
       pages.disconnect()
     }
   }, [])
+  useEffect(() => {
+    // A link straight to a section lands short while the headline font is still arriving.
+    const target = document.getElementById(location.hash.slice(1))
+    if (!target) return
+    const hands = ['wheel', 'touchstart', 'keydown'] as const
+    let moved = false
+    const stop = () => {
+      moved = true
+    }
+    hands.forEach((event) => addEventListener(event, stop, { passive: true }))
+    document.fonts.ready.then(() => {
+      if (!moved) target.scrollIntoView({ behavior: 'instant' })
+    })
+    return () => {
+      stop()
+      hands.forEach((event) => removeEventListener(event, stop))
+    }
+  }, [])
   return null
 }

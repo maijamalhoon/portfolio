@@ -4,7 +4,7 @@
 <title>Phone check</title>
 <!-- Only for looking at several sizes at once in the separate copy. Remove before going live. -->
 <style>
-  body { margin: 0; background: #777; font: 14px/1.4 monospace; }
+  body { margin: 0; min-height: 100vh; background: #777; font: 14px/1.4 monospace; }
   main { display: flex; gap: 18px; justify-content: center; align-items: flex-start; }
   iframe { border: 0; background: #fff; flex: none; }
   pre { margin: 0; padding: 6px 12px; background: #fff; white-space: pre-wrap; }
@@ -16,6 +16,8 @@
   // After @ comes a selector or a number of pixels, after ! a selector to press.
   const query = new URLSearchParams(location.search)
   const dark = query.get('dark')
+  // &clean=1 for a picture: no scrollbars, no notes.
+  if (query.get('clean')) document.body.style.cssText = 'overflow:hidden;background:' + (query.get('bg') || '#e9e9ee')
   if (dark) localStorage.setItem('theme', dark === '1' ? 'dark' : 'light')
   const wait = (time) => new Promise((done) => setTimeout(done, time))
   const lines = []
