@@ -4,13 +4,13 @@ Every screen on this site comes from one of my own projects and shows made-up pe
 
 - [Shop Pro](https://github.com/yaqoobenterprises/Shop-Pro-Launch/tree/fb8ffe7c6ccaba90a71560a3e409f1f624b8df68/v2/public/landing/img): six screens of version 2 with its demo accounts.
 - [Hisaab](https://github.com/maijamalhoon/Hisaab/tree/1e8a852488930907d83d7e6dbf2af6d00c30a55b/docs/assets): screens rendered by Flutter with demo records. The [MIT license](public/media/hisaab/LICENSE.txt) sits beside them.
-- PayPulse and PayPulse Staff: private apps, photographed on a practice copy that has never held a real record. Some pictures are cropped.
-- VEYRON: a private app with fictional data. The name of the workplace has been covered.
+- PayPulse and PayPulse Staff: private apps, photographed on a practice copy with made-up employees. Some pictures are cropped.
+- VEYRON: a private app with fictional records. One label has been covered.
 - Yaqoob Enterprises: the public website of my shop.
 - NEXRUSH: the picture is concept art made for this portfolio, not a recording of the game. The reaction test was built for this site.
 
 ## Drawings, photo and type
 
 - The photo is my [GitHub avatar](https://avatars.githubusercontent.com/u/150429791?v=4). The ink portrait is an AI-assisted drawing made from it. The eyes, eyelids and steam are drawn on top in SVG so they can move.
-- The headline font is [Anybody](https://github.com/etunni/anybody) by Tyler Finck. Its width axis does the stretching. The text is set in DM Sans, and two handwritten lines in Caveat. All three are served from this site under the SIL Open Font License.
+- The headline font is Anybody by Tyler Finck. Its width axis does the stretching. The text is set in DM Sans, and two handwritten lines in Caveat. All three are served from this site under the SIL Open Font License.
 - Icons are from Lucide. The signature is a custom SVG.
