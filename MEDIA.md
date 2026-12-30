@@ -1,22 +1,16 @@
-# Portfolio media sources
+# Where the pictures come from
 
-All paths below refer to the owner's project repositories. The repository references below describe the original sources for the media in this project.
+Every screen on this site comes from one of my own projects and shows made-up people and amounts.
 
-- [Shop Pro](https://github.com/yaqoobenterprises/Shop-Pro-Launch/tree/fb8ffe7c6ccaba90a71560a3e409f1f624b8df68/v2/public/landing/img) includes six marketing screens for the v2 interface, generated with test data. The [brand icon](https://github.com/yaqoobenterprises/Shop-Pro-Launch/blob/fb8ffe7c6ccaba90a71560a3e409f1f624b8df68/public/assets/shop-pro-mark-v2.svg) appears separately in its assets folder.
-- [Hisaab](https://github.com/maijamalhoon/Hisaab/tree/1e8a852488930907d83d7e6dbf2af6d00c30a55b/docs/assets/alpha-ui) provides Flutter-rendered Android alpha references with fictional data. A copy of the [MIT license](https://github.com/maijamalhoon/Hisaab/blob/1e8a852488930907d83d7e6dbf2af6d00c30a55b/LICENSE) accompanies these images.
-- [JALVORO](https://github.com/maijamalhoon/jalvoro-platform/blob/a144327d95d37079a8955ecf97f5c62e5204c49b/public/readme/jalvoro-platform-hero.svg) provides a concept illustration with example figures. Its alternate [brand assets](https://github.com/maijamalhoon/jalvoro-platform/tree/a144327d95d37079a8955ecf97f5c62e5204c49b/public/brand) are provisional. The owner reserves rights.
-- [NEXRUSH](https://github.com/maijamalhoon/NEXRUSH/blob/bb3acf1ef0f1cd6dee62ca26ba60953328378fa4/public/icon-512.svg) provides an app icon and [design guidelines](https://github.com/maijamalhoon/NEXRUSH/blob/bb3acf1ef0f1cd6dee62ca26ba60953328378fa4/docs/DESIGN.md). No game assets or source code were copied.
+- [Shop Pro](https://github.com/yaqoobenterprises/Shop-Pro-Launch/tree/fb8ffe7c6ccaba90a71560a3e409f1f624b8df68/v2/public/landing/img): six screens of version 2 with its demo accounts.
+- [Hisaab](https://github.com/maijamalhoon/Hisaab/tree/1e8a852488930907d83d7e6dbf2af6d00c30a55b/docs/assets): screens rendered by Flutter with demo records. The [MIT license](public/media/hisaab/LICENSE.txt) sits beside them.
+- PayPulse and PayPulse Staff: private apps, photographed on a practice copy that has never held a real record. Some pictures are cropped.
+- VEYRON: a private app with fictional data. The name of the workplace has been covered.
+- Yaqoob Enterprises: the public website of my shop.
+- NEXRUSH: the picture is concept art made for this portfolio, not a recording of the game. The reaction test was built for this site.
 
-PayPulse is private. No media was taken from it. PhotoPro offered no screenshot in its public repository.
+## Drawings, photo and type
 
-## Portfolio artwork and adaptation
-
-- The professional photo comes from [Jamal’s GitHub avatar](https://avatars.githubusercontent.com/u/150429791?v=4). The hero is a new AI-assisted ink portrait based on that photo. The photo itself appears on the back of the illustration, in About and on the PhotoPro sample sheets.
-- The NEXRUSH illustration is original concept art made for the portfolio. The reaction test is a small portfolio interaction. Neither is a recording of the game. The reference icon and Shop Pro’s alternate mark are not distributed.
-- The PayPulse graphic, ledger example and PhotoPro layouts illustrate workflows. They do not represent confidential screenshots or evidence of client results.
-- The Hisaab demo references retain their [original license](public/media/hisaab/LICENSE.txt).
-- Typography uses locally served DM Sans, IBM Plex Mono and Caveat through Fontsource. UI symbols are Lucide icons. The handwritten wordmark, waving hand, underline, callout and section marks are custom SVGs.
-
-## Design references
-
-The project archive takes a cue from [Brittany Chiang](https://brittanychiang.com/archive). [Pentagram](https://www.pentagram.com/) informed the use of project-specific artwork with a concise caption. [Bruno Simon’s portfolio](https://bruno-simon.com/) inspired the idea of making a developer’s work directly playable. The visual identity and interactive exercises are original to this site.
+- The photo is my [GitHub avatar](https://avatars.githubusercontent.com/u/150429791?v=4). The ink portrait is an AI-assisted drawing made from it. The eyes, eyelids and steam are drawn on top in SVG so they can move.
+- The headline font is [Anybody](https://github.com/etunni/anybody) by Tyler Finck. Its width axis does the stretching. The text is set in DM Sans, and two handwritten lines in Caveat. All three are served from this site under the SIL Open Font License.
+- Icons are from Lucide. The signature is a custom SVG.

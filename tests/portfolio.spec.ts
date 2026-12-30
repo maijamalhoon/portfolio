@@ -1,10 +1,12 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test as base, type Page } from '@playwright/test'
 import { profile } from '../src/data/profile'
+import { demos } from '../src/data/demos'
 import { filters, projects } from '../src/data/projects'
+import { tools } from '../src/data/stack'
 
 const widths = [320, 375, 430, 768, 1024, 1440, 1920, 2560]
-const routes = ['/', '/work', ...projects.map((project) => `/work/${project.slug}`)]
+const routes = ['/', '/work', '/cv', ...projects.map((project) => `/work/${project.slug}`)]
 
 // The portfolio is self-contained. Inspect external hrefs without following them.
 const test = base.extend({
@@ -53,7 +55,7 @@ async function checkAccessibility(page: Page) {
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze()
   const issues = violations.flatMap((rule) =>
-    rule.nodes.map((node) => `${rule.id} · ${node.target.join(' ')} · ${node.failureSummary}`),
+    rule.nodes.map((node) => `${rule.id} | ${node.target.join(' ')} | ${node.failureSummary}`),
   )
   expect.soft(issues, `Accessibility on ${page.url()}`).toEqual([])
 }
@@ -122,16 +124,14 @@ test('every internal link resolves to a real page and fragment', async ({ page }
   expect(broken).toEqual([])
 })
 
-test('hero introduces Jamal and links to the work, background and contact sections', async ({
+test('hero introduces Jamal and leads to the work, the hiring section and the email', async ({
   page,
 }) => {
   await visit(page, '/')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText(profile.name)
-  await expect(page.getByRole('img', { name: /jamal yaqoob/i }).first()).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/jamal\s*yaqoob/i)
   for (const [name, id] of [
-    ['Explore my work', 'work'],
-    ['More about me', 'about'],
-    ['Available for work', 'contact'],
+    ['See the work', 'work'],
+    ['Available for work', 'hire'],
   ]) {
     await page.getByRole('link', { name, exact: true }).first().click()
     await expect(page.locator(`#${id}`)).toBeInViewport()
@@ -222,7 +222,7 @@ test('archive filters, combines search and filters, and recovers from no matches
   await expect.poll(visibleResults).toEqual(['/work/shop-pro'])
   await search.fill('zzzz-no-such-project')
   await expect.poll(visibleResults).toEqual([])
-  await expect(main.getByText(/no (projects|results|matches)|nothing found/i).first()).toBeVisible()
+  await expect(main.getByText(/nothing here/i).first()).toBeVisible()
   await search.clear()
   await main.getByRole('button', { name: /^all\b/i }).click()
   await expect.poll(visibleResults).toEqual(expected())
@@ -273,8 +273,8 @@ test('typing challenge gives feedback, accepts corrections and restarts', async 
 
 for (const [slug, n] of [
   ['shop-pro', 6],
-  ['hisaab', 4],
-  ['jalvoro', 1],
+  ['paypulse', 4],
+  ['veyron', 5],
 ] as const) {
   test(slug + ' screen viewer supports keyboard navigation and returns focus', async ({ page }) => {
     await visit(page, '/work/' + slug)
@@ -282,24 +282,22 @@ for (const [slug, n] of [
     await expand.click()
     const dialog = page.getByRole('dialog')
     await expect(dialog).toBeVisible()
-    if (n > 1) {
-      await page.keyboard.press('ArrowLeft')
-      await expect(dialog).toContainText(n + ' / ' + n)
-      await dialog.getByRole('button', { name: 'Next screen' }).click()
-      await expect(dialog).toContainText('1 / ' + n)
-      for (let i = 2; i <= n; i++) {
-        await page.keyboard.press('ArrowRight')
-        await expect(dialog).toContainText(i + ' / ' + n)
-        await expect
-          .poll(() =>
-            dialog
-              .locator('img')
-              .evaluate(
-                (img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0,
-              ),
-          )
-          .toBe(true)
-      }
+    await page.keyboard.press('ArrowLeft')
+    await expect(dialog).toContainText(n + ' / ' + n)
+    await dialog.getByRole('button', { name: 'Next screen' }).click()
+    await expect(dialog).toContainText('1 / ' + n)
+    for (let i = 2; i <= n; i++) {
+      await page.keyboard.press('ArrowRight')
+      await expect(dialog).toContainText(i + ' / ' + n)
+      await expect
+        .poll(() =>
+          dialog
+            .locator('img')
+            .evaluate(
+              (img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0,
+            ),
+        )
+        .toBe(true)
     }
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
@@ -307,22 +305,66 @@ for (const [slug, n] of [
   })
 }
 
-test('services, skills and work previews respond to choices', async ({ page }) => {
+test('a phone screen opens larger and hands focus back', async ({ page }) => {
+  await visit(page, '/work/hisaab')
+  const people = page.getByRole('button', { name: /Who owes whom/ })
+  await people.click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toContainText('2 / 6')
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(people).toBeFocused()
+})
+
+test('every demo is on its page and the sliders change the sums', async ({ page }) => {
+  for (const slug of demos) {
+    await visit(page, '/work/' + slug)
+    await expect(page.locator('.demo'), slug).toBeVisible()
+  }
+  await visit(page, '/work/shop-pro')
+  const amount = page.getByRole('slider')
+  const slip = page.locator('.slip')
+  await amount.press('End')
+  await expect(slip).toContainText('Paid in full')
+  await amount.press('Home')
+  await expect(slip).toContainText('Nothing paid yet')
+  await expect(slip.locator('dd').first()).toHaveText('Rs 5,000')
+
+  await visit(page, '/work/precision-studio')
+  await page.getByRole('slider').press('Home')
+  await expect(page.locator('.paper-note')).toHaveText('It all fits on one page.')
+  await page.getByRole('slider').press('End')
+  await expect(page.locator('.paper-note')).not.toHaveText('It all fits on one page.')
+
+  await visit(page, '/work/aqvora-plus')
+  await page.getByRole('button', { name: 'Reverse it' }).click()
+  await expect(slip.locator('dd').last()).toHaveText('Rs 0')
+  await page.getByRole('button', { name: 'Post it again' }).click()
+  await expect(slip.locator('dd').last()).toHaveText('Rs 50,000')
+
+  await visit(page, '/work/veyron')
+  await page.getByRole('button', { name: 'Finance' }).click()
+  await expect(slip.locator('dd').last()).toHaveText('Yes')
+})
+
+test('the three ways to hire each lead to an email, and one to the CV', async ({ page }) => {
   await visit(page, '/')
-  await page.locator('summary').filter({ hasText: 'Backend & data' }).click()
-  await page
-    .locator('#skills')
-    .getByRole('link', { name: /See Shop Pro/ })
-    .click()
-  await expect(page).toHaveURL(/work\/shop-pro$/)
-  await visit(page, '/work/paypulse')
-  await page.getByRole('button', { name: 'Approval' }).click()
-  await expect(page.getByText(/Review department totals/)).toBeVisible()
-  await visit(page, '/work/photopro')
-  await page.getByRole('button', { name: 'A4' }).click()
-  await expect(page.locator('.print-sheet img')).toHaveCount(20)
-  await page.getByRole('button', { name: '4R' }).click()
-  await expect(page.locator('.print-sheet img')).toHaveCount(6)
+  const hire = page.locator('#hire')
+  for (const name of ['I’m hiring', 'I have a contract']) {
+    await hire.getByRole('button', { name }).click()
+    await expect(hire.locator('a[href^="mailto:"]').first()).toBeVisible()
+  }
+  await hire.getByRole('button', { name: 'I need something built' }).click()
+  await expect(hire.getByRole('textbox').first()).toBeVisible()
+  await hire.getByRole('button', { name: 'I’m hiring' }).click()
+  await hire.getByRole('link', { name: /CV/ }).click()
+  await expect(page).toHaveURL(/\/cv$/)
+  await expect(page.getByRole('button', { name: /Print or save/ })).toBeVisible()
+})
+
+test('without motion the footer lists every tool as an ordinary list', async ({ page }) => {
+  await visit(page, '/')
+  await expect(page.locator('.pile .block')).toHaveCount(tools.length)
 })
 
 test('NEXRUSH has a false start, retry and successful launch', async ({ page }) => {
@@ -338,44 +380,13 @@ test('NEXRUSH has a false start, retry and successful launch', async ({ page }) 
   await expect(track).toContainText(/\d+ ms/)
 })
 
-test('portrait, email and ledger interactions', async ({ page }) => {
+test('the portrait winks and the email can be copied', async ({ page }) => {
   await visit(page, '/')
-  const portrait = page.getByRole('button', { name: 'Show Jamal’s photo' })
+  const portrait = page.getByRole('button', { name: 'Make the portrait wink' })
   await portrait.click()
-  await expect(page.locator('.photo-print img')).toBeVisible()
-  await page.getByRole('button', { name: 'Show illustration' }).click()
-  await expect(portrait).toBeVisible()
+  await expect(portrait).toHaveClass(/is-winking/)
   await page.getByRole('button', { name: 'Copy email address' }).click()
   await expect(page.locator('.copy [role=status]')).toHaveText(/Copied|Email selected/)
-  await visit(page, '/work/shop-pro')
-  const amount = page.getByRole('slider')
-  await amount.press('End')
-  await expect(page.locator('.receipt')).toContainText('Paid in full')
-  await amount.press('Home')
-  await expect(page.locator('.receipt')).toContainText('Awaiting payment')
-  await expect(page.locator('.receipt dd').first()).toHaveText('Rs 5,000')
-})
-
-test('featured work can be scanned as a list or a grid with the keyboard', async ({ page }) => {
-  await visit(page, '/#work')
-  const group = page.getByRole('group', { name: 'Selected work layout' })
-  const cards = page.locator('#featured-projects a')
-  const paths = () => cards.evaluateAll((links) => links.map((link) => link.getAttribute('href')))
-  const initial = await paths()
-  expect(initial).toHaveLength(6)
-  const list = group.getByRole('button', { name: 'List view' })
-  await list.press('Enter')
-  await expect(list).toHaveAttribute('aria-pressed', 'true')
-  await expect(cards.first()).toContainText('TypeScript')
-  await expect(cards.first().locator('.cover-stack')).toBeVisible()
-  await expect(list).toBeFocused()
-  expect(await paths()).toEqual(initial)
-  await checkWidth(page, 320)
-  await checkAccessibility(page)
-  await group.getByRole('button', { name: 'Grid view' }).press('Space')
-  await expect(list).toHaveAttribute('aria-pressed', 'false')
-  await expect(cards.first().locator('.cover-stack')).toBeHidden()
-  expect(await paths()).toEqual(initial)
 })
 
 test('switching playground demos pauses the typing run and preserves input', async ({ page }) => {
@@ -397,13 +408,6 @@ test('switching playground demos pauses the typing run and preserves input', asy
   await expect(input).toHaveValue('turning')
   await game.getByRole('button', { name: 'Restart' }).click()
   await expect(input).toHaveValue('')
-})
-
-test('the About example opens the payment demo directly', async ({ page }) => {
-  await visit(page, '/#about')
-  await page.getByRole('link', { name: /Try a partial payment/ }).click()
-  await expect(page).toHaveURL(/\/work\/shop-pro#payment$/)
-  await expect(page.getByRole('slider')).toBeInViewport()
 })
 
 test('the sitemap lists all project pages once and the archive has a stable canonical', async ({

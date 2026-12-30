@@ -111,6 +111,9 @@
   .cv-columns {
     grid-template-columns: minmax(0, 1fr);
   }
+  .cv address a {
+    min-height: 34px;
+  }
   .cv-bar .btn {
     min-height: 48px;
     padding-inline: 18px;
@@ -137,7 +140,7 @@
     --rule-ink: 1.6pt solid #121212;
     width: auto;
     margin: 0;
-    padding: 0;
+    padding: 3mm 0 0;
     border: 0;
     font-size: 9.3pt;
   }

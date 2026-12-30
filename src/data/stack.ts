@@ -276,6 +276,19 @@ export const tools: Tool[] = [
   },
   { name: 'Express', glyph: 'server', tone: 'pink', shape: 'pill', slugs: ['veyron'] },
   { name: 'Riverpod', glyph: 'layers', tone: 'yellow', shape: 'pill', slugs: ['hisaab'] },
+  { name: 'Cloudflare', glyph: 'cloud', tone: 'yellow', shape: 'pill', slugs: ['paypulse-staff'] },
+  { name: 'Zod', glyph: 'lock', tone: 'blue', shape: 'tile', slugs: ['shop-pro', 'veyron'] },
+  {
+    name: 'TanStack Query',
+    glyph: 'layers',
+    tone: 'pink',
+    shape: 'pill',
+    slugs: ['shop-pro', 'jalvoro-mobile'],
+  },
+  { name: 'Workbox', glyph: 'box', tone: 'white', shape: 'pill', slugs: ['hisaab-v2', 'nexrush'] },
+  { name: 'Motion', glyph: 'wind', tone: 'ink', shape: 'tile', slugs: ['jalvoro'] },
+  { name: 'Anthropic SDK', glyph: 'spark', tone: 'white', shape: 'pill', slugs: ['jalvoro'] },
+  { name: 'MCP', glyph: 'workflow', tone: 'blue', shape: 'tile', slugs: ['veyron'] },
 ]
 
 export const projectName = (slug: string) => projects.find((p) => p.slug === slug)?.name ?? slug
