@@ -65,7 +65,7 @@ export default function RaceStart() {
           </button>
         </div>
       </div>
-      <figcaption>I made this reaction game for this site.</figcaption>
+      <figcaption>The reaction game was made for this site.</figcaption>
     </figure>
   )
 }

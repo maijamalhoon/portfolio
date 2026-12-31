@@ -40,7 +40,7 @@
     .sheet .drop {
       animation: drop cubic-bezier(0.5, 0, 0.9, 0.6) both;
       animation-timeline: --sheet;
-      animation-range: entry 55% contain 8%;
+      animation-range: entry 40% contain 1%;
     }
   }
 }
