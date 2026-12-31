@@ -132,7 +132,12 @@
         await wait(500)
         const doc = frame.contentDocument
         const view = frame.contentWindow
-        const over = doc.documentElement.scrollWidth - view.innerWidth
+        // &still=1 is the page without movement, everything in its last place.
+        if (query.get('still')) { doc.documentElement.classList.remove('motion'); await wait(1500) }
+        const edge = doc.documentElement.clientWidth
+        const wide = [...doc.querySelectorAll('body *')].filter((n) => n.getBoundingClientRect().right > edge + 1 && n.getBoundingClientRect().width).slice(0, 400).filter((n) => { for (let up = n.parentElement; up; up = up.parentElement) if (view.getComputedStyle(up).overflowX !== 'visible') return false; return true }).slice(0, 5).map((n) => n.tagName + '.' + (n.className.baseVal ?? n.className) + ' ' + Math.round(n.getBoundingClientRect().right)).join(' ; ')
+        if (wide) bad.push(`  ${path}: past ${edge}: ${wide}`)
+        const over = doc.documentElement.scrollWidth - edge
         const out = sticking(doc, view)
         const small = [...doc.querySelectorAll('a,button')].filter((n) => n.offsetParent && !n.closest('p') && n.getBoundingClientRect().height < 40).length
         const broken = [...doc.images].filter((i) => i.complete && !i.naturalWidth).length
