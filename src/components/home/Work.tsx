@@ -49,7 +49,7 @@ const sheets: Sheet[] = [
     slug: 'yaqoob-enterprises',
     text: 'The website of my own print shop. Customers check the rates, work out the price of a job and send it on WhatsApp. Prices are changed once, in an admin page, and update everywhere.',
     tags: ['Next.js', 'Tailwind CSS', 'Supabase', 'PostgreSQL'],
-    action: { label: 'Visit the shop', href: 'https://yaqoob-enterprises.vercel.app/' },
+    action: { label: 'Visit the shop', href: 'https://yaqoobent.com/' },
     art: <YaqoobArt />,
   },
 ]

@@ -415,7 +415,7 @@ export const projects: Project[] = [
       'Vercel',
     ],
     repo: `${business}/Yaqoob-Enterprises`,
-    live: 'https://yaqoob-enterprises.vercel.app/',
+    live: 'https://yaqoobent.com/',
   },
   {
     slug: 'jalvoro-os',
