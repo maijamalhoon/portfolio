@@ -392,6 +392,24 @@ test('with motion the tools stand in rows, then fall and can be shaken', async (
   await shake.click()
 })
 
+test('a tool can be taken out of its row before the fall, and the rest come down', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await visit(page, '/')
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
+  await expect(page.locator('.pile')).toHaveAttribute('data-mode', 'live')
+  const block = page.locator('.pile .block', { hasText: 'React' }).first()
+  const box = (await block.boundingBox())!
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await page.mouse.down()
+  await expect(block).toHaveAttribute('data-held', '')
+  await page.mouse.move(box.x + 240, box.y - 60, { steps: 8 })
+  await page.mouse.up()
+  await expect(page.locator('.pile-note')).toContainText('React')
+  await expect(page.getByRole('button', { name: 'Shake' })).toBeVisible()
+})
+
 test('the reaction test has a false start, retry and successful launch', async ({ page }) => {
   await visit(page, '/')
   await page.getByRole('button', { name: 'Reaction' }).click()
