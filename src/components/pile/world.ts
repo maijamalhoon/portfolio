@@ -76,6 +76,8 @@ export class World {
   free(body: Matter.Body) {
     if (!body.isStatic) return
     Body.setStatic(body, false)
+    // The engine sends whatever hangs still for a while to sleep, and a sleeper would never fall.
+    Sleeping.set(body, false)
     body.collisionFilter.mask = 0xffffffff
     Body.setVelocity(body, { x: (Math.random() - 0.5) * 2.4, y: 0 })
     Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.07)
