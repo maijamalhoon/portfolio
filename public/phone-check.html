@@ -89,7 +89,9 @@
         if (rule.media?.mediaText === 'print') rule.media.mediaText = 'all'
       await wait(900)
       for (let i = 0; i < 3; i++) {
-        const y = /^\d*$/.test(at) ? +at : doc.querySelector(at).getBoundingClientRect().top + view.scrollY
+        // .sheet-hisaab^105 leaves 105 pixels above the element.
+        const [what, above = 0] = at.split('^')
+        const y = /^\d*$/.test(at) ? +at : doc.querySelector(what).getBoundingClientRect().top + view.scrollY - above
         view.scrollTo(0, y)
         await wait(350)
       }
