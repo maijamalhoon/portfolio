@@ -75,7 +75,7 @@
     const tile = query.get('tile')?.match(/^(\d+)x(\d+)\*(\d+)(?:\+(\d+))?$/)
     if (tile) specs = Array.from({ length: +tile[3] }, (_, i) => `${tile[1]}x${tile[2]}@${(i + +(tile[4] || 0)) * (tile[2] - 60)}`)
     const paths = (query.get('p') || '/').split(',')
-    paths.flatMap((path) => specs.map((spec) => [path, spec])).forEach(async ([path, spec]) => {
+    paths.flatMap((path) => specs.map((spec) => [path, spec])).forEach(async ([path, spec], index) => {
       const [, w, h, at, press] = spec.match(/^(\d+)x(\d+)@([^!]*)!?(.*)$/)
       const frame = add(w, h, path)
       await loaded(frame)
@@ -84,6 +84,8 @@
       const style = doc.createElement('style')
       style.textContent = css
       doc.head.append(style)
+      // &hold=2 keeps the blocks in the footer of the first two frames in their rows.
+      if (index < +(query.get('hold') || 0)) view.setTimeout = () => 1
       // &print=1 lays the page out as it goes to paper.
       if (query.get('print')) for (const sheet of doc.styleSheets) for (const rule of sheet.cssRules)
         if (rule.media?.mediaText === 'print') rule.media.mediaText = 'all'
