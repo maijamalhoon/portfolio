@@ -367,6 +367,31 @@ test('without motion the footer lists every tool as an ordinary list', async ({ 
   await expect(page.locator('.pile .block')).toHaveCount(tools.length)
 })
 
+test('with motion the tools stand in rows, then fall and can be shaken', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await visit(page, '/')
+  const pile = page.locator('.pile')
+  const tops = () =>
+    pile.locator('.block').evaluateAll((blocks) =>
+      blocks
+        .map((block) => block.getBoundingClientRect())
+        .filter((box) => box.width)
+        .map((box) => Math.round(box.top + scrollY)),
+    )
+  await pile.scrollIntoViewIfNeeded()
+  const rows = await tops()
+  expect(new Set(rows).size, 'Rows').toBeLessThan(8)
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
+  await expect(pile).toHaveAttribute('data-mode', 'live')
+  const shake = page.getByRole('button', { name: 'Shake' })
+  await expect(shake).toBeVisible({ timeout: 15_000 })
+  await expect(async () => {
+    const now = await tops()
+    expect(now.every((top, i) => top > rows[i] + 20)).toBe(true)
+  }).toPass({ timeout: 30_000 })
+  await shake.click()
+})
+
 test('the reaction test has a false start, retry and successful launch', async ({ page }) => {
   await visit(page, '/')
   await page.getByRole('button', { name: 'Reaction' }).click()

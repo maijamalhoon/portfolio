@@ -604,6 +604,10 @@ html:not(.motion) .steam path {
   letter-spacing: -0.02em;
 }
 @media (max-width: 1000px) {
+  .languages strong {
+    /* The widest name still leaves room for its number on a 320 pixel phone. */
+    font-size: min(8.3vw, max(32px, 5.1vw));
+  }
   .languages a {
     grid-template-columns: 1fr auto;
     gap: 0 12px;
