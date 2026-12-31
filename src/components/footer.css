@@ -13,7 +13,7 @@
   color: var(--ink);
   display: flex;
   flex-direction: column;
-  padding-top: clamp(48px, 6vw, 96px);
+  padding-top: clamp(40px, 4.4vw, 84px);
 }
 .contact-top {
   display: grid;
@@ -68,8 +68,9 @@
 .socials {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 22px;
+  gap: 2px clamp(12px, 1.2vw, 22px);
   margin-top: 14px;
+  font-size: clamp(15px, 1.05vw, 17px);
 }
 .socials a {
   display: inline-flex;
@@ -89,7 +90,7 @@
   justify-content: space-between;
   gap: 16px;
   align-items: center;
-  margin-top: clamp(22px, 2.6vw, 40px);
+  margin-top: clamp(14px, 1.6vw, 30px);
   font-size: 15px;
   font-weight: 540;
 }

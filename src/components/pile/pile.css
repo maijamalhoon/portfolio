@@ -58,7 +58,7 @@
   --columns: 10;
   flex-basis: calc((100% - (var(--columns) - 1) * 10px) / var(--columns) - 0.5px);
   min-width: 0;
-  height: 78px;
+  height: 72px;
   gap: 7px;
   padding: 0 6px;
 }
@@ -67,7 +67,7 @@
   height: 29px;
 }
 .pile .block-pill {
-  height: 50px;
+  height: 46px;
 }
 .pile-break {
   flex-basis: 100%;
@@ -80,9 +80,9 @@
   content: '';
   flex: 100 0 0;
 }
-/* Room below the rows, for the blocks to fall into. */
+/* Room below the rows, for the blocks to fall into. On a low screen the email comes first. */
 html.motion .pile {
-  padding-bottom: clamp(140px, 20svh, 220px);
+  padding-bottom: clamp(96px, 100svh - 760px, 220px);
 }
 .block {
   display: inline-flex;
@@ -154,6 +154,9 @@ html.motion .pile {
   z-index: 3;
 }
 @media (max-width: 760px) {
+  html.motion .pile {
+    padding-bottom: clamp(140px, 20svh, 200px);
+  }
   .pile {
     gap: 7px;
     padding-top: 14px;
