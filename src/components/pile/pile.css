@@ -54,13 +54,35 @@
 .pile .block {
   flex: 1 0 auto;
 }
+.pile .block-tile {
+  --columns: 10;
+  flex-basis: calc((100% - (var(--columns) - 1) * 10px) / var(--columns) - 0.5px);
+  min-width: 0;
+  height: 78px;
+  gap: 7px;
+  padding: 0 6px;
+}
+.pile .block-tile svg {
+  width: 29px;
+  height: 29px;
+}
+.pile .block-pill {
+  height: 50px;
+}
+.pile-break {
+  flex-basis: 100%;
+  margin-top: -10px;
+}
+.pile[data-mode='live'] .pile-break {
+  display: none;
+}
 .pile::after {
   content: '';
   flex: 100 0 0;
 }
 /* Room below the rows, for the blocks to fall into. */
 html.motion .pile {
-  padding-bottom: clamp(150px, 24svh, 250px);
+  padding-bottom: clamp(140px, 20svh, 220px);
 }
 .block {
   display: inline-flex;
@@ -136,6 +158,22 @@ html.motion .pile {
     gap: 7px;
     padding-top: 14px;
   }
+  .pile .block-tile {
+    --columns: 4;
+    height: 64px;
+    gap: 5px;
+    padding: 0 3px;
+  }
+  .pile .block-tile svg {
+    width: 24px;
+    height: 24px;
+  }
+  .pile .block-pill {
+    height: 42px;
+  }
+  .pile-break {
+    margin-top: -7px;
+  }
   .pile-note {
     flex-wrap: nowrap;
   }
@@ -171,6 +209,11 @@ html.motion .pile {
   .block-pill svg {
     width: 19px;
     height: 19px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1040px) {
+  .pile .block-tile {
+    --columns: 7;
   }
 }
 @media (forced-colors: active) {

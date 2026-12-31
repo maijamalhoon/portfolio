@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { Fragment, useEffect, useRef, useState, type RefObject } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Shuffle } from 'lucide-react'
 import { projectName, toolHref, tools } from '@/data/stack'
@@ -248,16 +248,18 @@ export function Pile({ stage }: { stage: RefObject<HTMLElement | null> }) {
         )}
       </div>
       <ul ref={field} className="pile" data-mode="rest" aria-label="Tools">
-        {rows.map(({ name, glyph, tone, shape, small, i }) => (
-          <li
-            key={name}
-            data-block={i}
-            data-tone={tone}
-            className={`block block-${shape}${small ? '' : ' block-wide-only'}`}
-          >
-            <Icon glyph={glyph} />
-            <span>{name}</span>
-          </li>
+        {rows.map(({ name, glyph, tone, shape, small, i }, at) => (
+          <Fragment key={name}>
+            {shape !== rows[at - 1]?.shape && at > 0 && <li className="pile-break" aria-hidden />}
+            <li
+              data-block={i}
+              data-tone={tone}
+              className={`block block-${shape}${small ? '' : ' block-wide-only'}`}
+            >
+              <Icon glyph={glyph} />
+              <span>{name}</span>
+            </li>
+          </Fragment>
         ))}
       </ul>
     </>
