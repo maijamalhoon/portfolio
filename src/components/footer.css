@@ -102,9 +102,6 @@
 .pile-area {
   margin-top: clamp(10px, 1.4vw, 22px);
 }
-html.motion .pile-area {
-  min-height: clamp(400px, 56svh, 620px);
-}
 /* Contact links stay above the blocks, so a stray one never covers them. */
 .contact-side a,
 .contact-side button,
@@ -130,13 +127,5 @@ html.motion .pile-area {
     margin-top: 12px;
     font-size: 14px;
     letter-spacing: -0.015em;
-  }
-  html.motion .pile-area {
-    min-height: 430px;
-  }
-}
-@media (max-width: 350px) {
-  html.motion .pile-area {
-    min-height: 530px;
   }
 }

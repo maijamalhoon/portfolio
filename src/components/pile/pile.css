@@ -45,11 +45,22 @@
 .pile {
   list-style: none;
   margin: 0;
-  padding-inline: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  padding-block: 24px 32px;
+  padding: 22px 0 32px;
+}
+/* Each row fills the line from edge to edge, like bricks. The last one ends where it ends. */
+.pile .block {
+  flex: 1 0 auto;
+}
+.pile::after {
+  content: '';
+  flex: 100 0 0;
+}
+/* Room below the rows, for the blocks to fall into. */
+html.motion .pile {
+  padding-bottom: clamp(150px, 24svh, 250px);
 }
 .block {
   display: inline-flex;
@@ -103,35 +114,28 @@
 .block[data-tone='yellow'] {
   background: #ffd633;
 }
-/* Measured in place, then handed over to the physics. */
-html.motion .pile[data-mode='rest'] {
-  visibility: hidden;
-  position: absolute;
-  inset: auto 0 0;
-  max-height: 100%;
-}
+/* From here on the blocks belong to the physics. The list keeps its height. */
 .pile[data-mode='live'] {
-  position: absolute;
-  inset: 0;
   display: block;
-  padding: 0;
-  z-index: 2;
-  pointer-events: none;
 }
 .pile[data-mode='live'] .block {
   position: absolute;
+  z-index: 2;
   top: 0;
   left: 0;
   will-change: transform;
-  pointer-events: auto;
   cursor: grab;
   touch-action: none;
 }
 .pile[data-mode='live'] .block[data-held] {
   cursor: grabbing;
-  z-index: 2;
+  z-index: 3;
 }
 @media (max-width: 760px) {
+  .pile {
+    gap: 7px;
+    padding-top: 14px;
+  }
   .pile-note {
     flex-wrap: nowrap;
   }

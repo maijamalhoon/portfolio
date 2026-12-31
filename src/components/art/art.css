@@ -1,0 +1,83 @@
+/* The drawings: solid things with an ink outline, sharp at any size. */
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.art text {
+  fill: #121212;
+  font-family: var(--sans);
+  font-weight: 640;
+  letter-spacing: -0.02em;
+}
+.art .art-big {
+  font-family: var(--display);
+  font-weight: 900;
+  letter-spacing: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* The parts come together while the card arrives. */
+    .sheet .part {
+      animation: part-in linear both;
+      animation-timeline: --sheet;
+      animation-range: entry 0% entry 100%;
+    }
+    /* Then the scroll wheel runs the machine. Each step is a move along one axis of the drawing. */
+    .sheet .feed,
+    .sheet .slips,
+    .sheet .copies,
+    .sheet [class^='car-'] {
+      animation: travel linear both;
+      animation-timeline: --sheet;
+      animation-range: entry 70% exit 20%;
+    }
+    .sheet .drop {
+      animation: drop cubic-bezier(0.5, 0, 0.9, 0.6) both;
+      animation-timeline: --sheet;
+      animation-range: entry 80% contain 30%;
+    }
+  }
+}
+.feed {
+  --out: 86px 50px;
+}
+.slips {
+  --in: -108px -62px;
+}
+.copies {
+  --in: 22px -13px;
+  --out: -10px 6px;
+}
+.car-1 {
+  --in: -36px -21px;
+  --out: 16px 9px;
+}
+.car-2 {
+  --in: -10px -20px;
+  --out: 8px 16px;
+}
+.car-3 {
+  --in: -40px 23px;
+  --out: 14px -8px;
+}
+@keyframes part-in {
+  from {
+    translate: 0 var(--from);
+  }
+}
+@keyframes travel {
+  from {
+    translate: var(--in, 0px 0px);
+  }
+  to {
+    translate: var(--out, 0px 0px);
+  }
+}
+@keyframes drop {
+  from {
+    translate: 0 -170px;
+  }
+}

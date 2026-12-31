@@ -1,6 +1,5 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import './race.css'
 import './game.css'
@@ -21,7 +20,7 @@ function draws3d() {
 const room = { width: 480, height: 500 }
 
 /** The real game. Nothing of it is downloaded before someone asks to play. */
-export function Game() {
+export function Game({ art }: { art: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<'parked' | 'racing' | 'no3d'>('parked')
@@ -45,15 +44,7 @@ export function Game() {
   return (
     <figure id="game" className="race game">
       <div className="racetrack">
-        <Image
-          src="/media/nexrush.webp"
-          alt="Concept art of a sports car on a neon-lit circuit"
-          width={1774}
-          height={887}
-          sizes="(max-width:1400px) 90vw, 1200px"
-          quality={85}
-          loading="eager"
-        />
+        <div className="race-art">{art}</div>
         <div className="race-box">
           <h2>Take it for a race</h2>
           <dl className="game-keys">
@@ -81,7 +72,7 @@ export function Game() {
         </div>
       </div>
       <figcaption>
-        The picture is concept art. The button starts the real game, as far as it is built.
+        The picture is a drawing. The button starts the real game, as far as it is built.
       </figcaption>
       <dialog ref={dialog} aria-label="NEXRUSH, the game" onClose={() => setState('parked')}>
         <div className="game-bar">

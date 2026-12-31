@@ -265,7 +265,8 @@ export function TypingChallenge() {
             </dd>
           </div>
         </dl>
-        <div className={styles.keys}>
+        {/* Focus stays in the sentence, so nothing moves or closes under the finger. */}
+        <div className={styles.keys} onMouseDown={(event) => event.preventDefault()}>
           <button type="button" className="btn secondary" onClick={() => reset(false)}>
             <RotateCcw size={17} aria-hidden="true" /> Restart
           </button>

@@ -1,7 +1,7 @@
 'use client'
 
-import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
+import { NexrushArt } from './art/Nexrush'
 import './race.css'
 
 type Phase = 'ready' | 'wait' | 'go' | 'early' | 'finished'
@@ -39,15 +39,9 @@ export default function RaceStart() {
   return (
     <figure className={'race ' + phase}>
       <div className="racetrack">
-        <Image
-          src="/media/nexrush.webp"
-          alt="Concept art of a sports car on a neon-lit circuit"
-          width={1774}
-          height={887}
-          sizes="(max-width:1400px) 90vw, 1200px"
-          quality={85}
-          loading="eager"
-        />
+        <div className="race-art">
+          <NexrushArt />
+        </div>
         <div className="race-box">
           <div className="lights" aria-hidden="true">
             <i />
@@ -71,7 +65,7 @@ export default function RaceStart() {
           </button>
         </div>
       </div>
-      <figcaption>The picture is concept art. The reaction game was made for this site.</figcaption>
+      <figcaption>I made this reaction game for this site.</figcaption>
     </figure>
   )
 }

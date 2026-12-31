@@ -1,7 +1,8 @@
 /* Takes the same room as the headline font, so nothing jumps when that arrives. */
 @font-face {
   font-family: 'Anybody stand-in';
-  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold'),
+  src:
+    local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold'),
     local('Liberation Sans Bold'), local('LiberationSans-Bold');
   font-weight: 100 900;
   size-adjust: 129%;
@@ -193,6 +194,14 @@ p {
     transform var(--duration) var(--ease),
     border-color var(--duration);
   flex-shrink: 0;
+}
+/* Fading both colours at once would make the words fade away halfway. */
+.btn {
+  transition:
+    background 0.16s,
+    color 0s 0.06s,
+    transform var(--duration) var(--ease),
+    border-color 0.16s;
 }
 .btn {
   min-height: 54px;

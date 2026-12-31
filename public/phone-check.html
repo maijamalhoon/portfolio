@@ -1,0 +1,178 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex" />
+<title>Phone check</title>
+<!-- Only for looking at several sizes at once in the separate copy. Remove before going live. -->
+<style>
+  body { margin: 0; min-height: 100vh; background: #777; font: 14px/1.4 monospace; }
+  main { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+  main div { overflow: hidden; flex: none; }
+  iframe { border: 0; background: #fff; display: block; transform-origin: 0 0; }
+  pre { margin: 0; padding: 6px 12px; background: #fff; white-space: pre-wrap; }
+</style>
+<main></main>
+<pre id="report"></pre>
+<script>
+  // ?p=/path&dark=1&s=390x800@#hire|390x800@1200!button.some|...
+  // After @ comes a selector or a number of pixels, after ! a selector to press.
+  // &tile=1440x900*6 shows a page in six steps. &z=0.5 shrinks. &audit=390,820,1440 measures every page.
+  const query = new URLSearchParams(location.search)
+  const dark = query.get('dark')
+  const zoom = +query.get('z') || 1
+  if (query.get('clean')) document.body.style.cssText = 'overflow:hidden;background:' + (query.get('bg') || '#cfcfd4')
+  if (dark) localStorage.setItem('theme', dark === '1' ? 'dark' : 'light')
+  const wait = (time) => new Promise((done) => setTimeout(done, time))
+  const lines = []
+  const say = (line) => { lines.push(line); report.textContent = lines.join('\n') }
+  const css = 'html{scrollbar-width:none;scroll-behavior:auto!important}vercel-live-feedback{display:none}'
+  const sticking = (doc, view) => [...doc.querySelectorAll('body *')].filter((node) => {
+    const box = node.getBoundingClientRect()
+    if (!box.width || box.right <= view.innerWidth + 1) return false
+    for (let up = node.parentElement; up; up = up.parentElement)
+      if (getComputedStyle(up).overflowX !== 'visible') return false
+    return true
+  }).slice(0, 4).map((n) => n.tagName + '.' + n.className).join(' ')
+  function add(w, h, src) {
+    const box = document.createElement('div')
+    box.style.cssText = `width:${w * zoom}px;height:${h * zoom}px`
+    const frame = document.createElement('iframe')
+    frame.width = w
+    frame.height = h
+    frame.style.transform = `scale(${zoom})`
+    frame.src = src
+    box.append(frame)
+    document.querySelector('main').append(box)
+    return frame
+  }
+  // Text that is too faint for its background, measured on flat colours only.
+  function faint(doc, view) {
+    const rgb = (text) => (text.match(/[\d.]+/g) || []).map(Number)
+    const light = (c) => c.slice(0, 3).map((v) => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0)
+    const found = new Set()
+    for (const node of doc.querySelectorAll('body *')) {
+      if (![...node.childNodes].some((n) => n.nodeType === 3 && n.data.trim())) continue
+      const style = view.getComputedStyle(node)
+      const box = node.getBoundingClientRect()
+      if (box.width < 2 || style.visibility === 'hidden' || node.closest('.sr-only,.skip,[hidden],dialog:not([open])')) continue
+      let back = [255, 255, 255]
+      for (let up = node; up; up = up.parentElement) {
+        const c = rgb(view.getComputedStyle(up).backgroundColor)
+        if (c.length === 3 || c[3] === 1) { back = c; break }
+      }
+      const a = light(rgb(style.color)), b = light(back)
+      const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+      const size = parseFloat(style.fontSize)
+      const need = size >= 24 || (size >= 18.6 && style.fontWeight >= 700) ? 3 : 4.5
+      if (ratio < need) found.add(`${node.tagName}.${node.className} "${node.textContent.trim().slice(0, 18)}" ${ratio.toFixed(1)}`)
+    }
+    return [...found].slice(0, 5).join(' ; ')
+  }
+  const nameless = (doc) => [...doc.querySelectorAll('a,button,input,textarea,img')].filter((n) =>
+    n.tagName === 'IMG' ? !n.hasAttribute('alt') : !(n.textContent.trim() || n.getAttribute('aria-label') || n.labels?.length || n.querySelector('img[alt]:not([alt=""])'))).length
+  const loaded = (frame) => new Promise((done) => (frame.onload = done))
+  async function look() {
+    let specs = (query.get('s') || '390x800@0').split('|')
+    const tile = query.get('tile')?.match(/^(\d+)x(\d+)\*(\d+)(?:\+(\d+))?$/)
+    if (tile) specs = Array.from({ length: +tile[3] }, (_, i) => `${tile[1]}x${tile[2]}@${(i + +(tile[4] || 0)) * (tile[2] - 60)}`)
+    const paths = (query.get('p') || '/').split(',')
+    paths.flatMap((path) => specs.map((spec) => [path, spec])).forEach(async ([path, spec]) => {
+      const [, w, h, at, press] = spec.match(/^(\d+)x(\d+)@([^!]*)!?(.*)$/)
+      const frame = add(w, h, path)
+      await loaded(frame)
+      const doc = frame.contentDocument
+      const view = frame.contentWindow
+      const style = doc.createElement('style')
+      style.textContent = css
+      doc.head.append(style)
+      // &print=1 lays the page out as it goes to paper.
+      if (query.get('print')) for (const sheet of doc.styleSheets) for (const rule of sheet.cssRules)
+        if (rule.media?.mediaText === 'print') rule.media.mediaText = 'all'
+      await wait(900)
+      for (let i = 0; i < 3; i++) {
+        const y = /^\d*$/.test(at) ? +at : doc.querySelector(at).getBoundingClientRect().top + view.scrollY
+        view.scrollTo(0, y)
+        await wait(350)
+      }
+      let inner = doc
+      for (const step of press.split(';').filter(Boolean)) {
+        if (step === 'g:') {
+          view.HTMLCanvasElement.prototype.getContext = () => ({})
+          ;[...doc.querySelectorAll('button')].find((b) => b.textContent === 'Play the game').click()
+          await wait(300)
+          const game = doc.querySelector('iframe')
+          game.src = '/play/check/index.html'
+          await wait(2500)
+          inner = game.contentDocument
+          continue
+        }
+        const node = /^[kw]:/.test(step) ? 0 : step.startsWith('t:') ? [...inner.querySelectorAll('button')].find((b) => (b.textContent.trim() || b.ariaLabel) === step.slice(2)) : doc.querySelector(step)
+        if (step.startsWith('k:')) inner.defaultView.dispatchEvent(new KeyboardEvent('keydown', { code: step.slice(2) }))
+        else if (/^w:/.test(step)) await wait(+step.slice(2))
+        else node.click()
+        await wait(400)
+      }
+      await wait(+query.get('t') || 400)
+      if (!query.get('clean')) say(`${spec}: page ${doc.documentElement.scrollWidth} of ${view.innerWidth} wide, ${doc.documentElement.scrollHeight} high. ${sticking(doc, view)}`)
+    })
+  }
+  async function audit() {
+    const map = await (await fetch('/sitemap.xml')).text()
+    let paths = [...map.matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1] || '/')
+    if (query.get('p')) paths = query.get('p').split(',')
+    await Promise.all(query.get('audit').split(',').map(async (w) => {
+      const frame = add(w, 800, 'about:blank')
+      const bad = []
+      for (const path of paths) {
+        frame.src = path
+        await loaded(frame)
+        await wait(500)
+        const doc = frame.contentDocument
+        const view = frame.contentWindow
+        const over = doc.documentElement.scrollWidth - view.innerWidth
+        const out = sticking(doc, view)
+        const small = [...doc.querySelectorAll('a,button')].filter((n) => n.offsetParent && !n.closest('p') && n.getBoundingClientRect().height < 40).length
+        const broken = [...doc.images].filter((i) => i.complete && !i.naturalWidth).length
+        const h1 = doc.querySelectorAll('h1').length
+        if (query.get('axe')) {
+          await new Promise((done) => {
+            const tag = doc.createElement('script')
+            tag.src = '/axe-check.js'
+            tag.onload = done
+            doc.head.append(tag)
+          })
+          // Bring everything into view once, so nothing is still waiting to appear.
+          for (let y = 0; y < doc.documentElement.scrollHeight; y += 700) { view.scrollTo(0, y); await wait(60) }
+          view.scrollTo(0, 0)
+          await wait(700)
+          const { violations } = await view.axe.run(doc, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] })
+          for (const rule of violations) bad.push(`  ${path}: ${rule.id}: ` + rule.nodes.slice(0, 4).map((n) => n.target.join(' ') + (n.any[0]?.data?.contrastRatio ? ' ' + n.any[0].data.contrastRatio + ' ' + n.any[0].data.fgColor + ' on ' + n.any[0].data.bgColor : '')).join(' ; '))
+          continue
+        }
+        const pale = faint(doc, view)
+        const noName = nameless(doc)
+        if (over > 0 || out || broken || h1 !== 1 || pale || noName) bad.push(`  ${path}: over ${over}, ${out}, broken ${broken}, h1 ${h1}, no name ${noName}, faint: ${pale}`)
+      }
+      say(`${w} wide: ${paths.length} pages\n` + bad.join('\n'))
+    }))
+  }
+  async function speed() {
+    for (const w of [390, 1440]) for (const path of query.get('speed').split(',')) {
+      const frame = add(w, w === 390 ? 844 : 900, path)
+      await loaded(frame)
+      const view = frame.contentWindow
+      const got = { lcp: 0, cls: 0, long: 0, what: '' }
+      new view.PerformanceObserver((list) => list.getEntries().forEach((e) => { got.lcp = Math.round(e.startTime); got.what = (e.element?.tagName || '') + ' ' + (e.url || '').slice(-40) })).observe({ type: 'largest-contentful-paint', buffered: true })
+      new view.PerformanceObserver((list) => list.getEntries().forEach((e) => { if (!e.hadRecentInput) { got.cls += e.value; if (e.value > 0.004) say(`   shift ${e.value.toFixed(3)} at ${Math.round(e.startTime)}: ` + e.sources.map((x) => `${x.node?.nodeName}.${x.node?.className || x.node?.parentElement?.className} ${Math.round(x.previousRect.top)}+${Math.round(x.previousRect.height)} to ${Math.round(x.currentRect.top)}+${Math.round(x.currentRect.height)}`).join(' | ')) } })).observe({ type: 'layout-shift', buffered: true })
+      new view.PerformanceObserver((list) => list.getEntries().forEach((e) => { got.long += e.duration - 50 })).observe({ type: 'longtask', buffered: true })
+      await wait(1800)
+      const files = view.performance.getEntriesByType('resource').filter((e) => e.name.startsWith(location.origin))
+      const sum = (test) => Math.round(files.filter(test).reduce((n, e) => n + e.encodedBodySize, 0) / 1024)
+      const nav = view.performance.getEntriesByType('navigation')[0]
+      say(`${w} ${path}: first byte ${Math.round(nav.responseStart)}, loaded ${Math.round(nav.loadEventEnd)}, lcp ${got.lcp} ${got.what}, cls ${got.cls.toFixed(3)}, busy ${Math.round(got.long)} ms, all ${sum(() => 1)} KB, pictures ${sum((e) => /image|media/.test(e.name))} KB`)
+      frame.remove()
+    }
+    say('done')
+  }
+  // The frames come late, so a look at the bare page stays short.
+  setTimeout(query.get('speed') ? speed : query.get('audit') ? audit : look, 500)
+</script>

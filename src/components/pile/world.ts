@@ -9,7 +9,7 @@ const TOP_SPEED = 26
 const WALL = 600
 
 export type Block = { width: number; height: number; round: number }
-export type Pose = { x: number; y: number; angle: number }
+export type Place = { x: number; y: number }
 type Grab = {
   body: Matter.Body
   spring: Matter.Constraint
@@ -53,9 +53,9 @@ export class World {
     Composite.add(this.engine.world, this.walls)
   }
 
-  add({ width, height, round }: Block, pose: Pose) {
-    const body = Bodies.rectangle(pose.x, pose.y, width, height, {
-      angle: pose.angle,
+  /** Every block starts out hanging where it stands. Nothing touches it until it is let go. */
+  add({ width, height, round }: Block, { x, y }: Place) {
+    const body = Bodies.rectangle(x, y, width, height, {
       chamfer: { radius: Math.min(round, height / 2 - 0.5), quality: round * 2 >= height ? 6 : 3 },
       friction: 0.42,
       frictionStatic: 0.7,
@@ -65,9 +65,20 @@ export class World {
       slop: 0.04,
       sleepThreshold: 45,
     })
+    Body.setStatic(body, true)
+    body.collisionFilter.mask = 0
     this.bodies.push(body)
     Composite.add(this.engine.world, body)
     return body
+  }
+
+  /** Let a hanging block go, with a small push so that no two fall alike. */
+  free(body: Matter.Body) {
+    if (!body.isStatic) return
+    Body.setStatic(body, false)
+    body.collisionFilter.mask = 0xffffffff
+    Body.setVelocity(body, { x: (Math.random() - 0.5) * 2.4, y: 0 })
+    Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.07)
   }
 
   /** Move the walls and bring every block back inside them. */
@@ -84,7 +95,7 @@ export class World {
   }
 
   wake() {
-    for (const body of this.bodies) Sleeping.set(body, false)
+    for (const body of this.bodies) if (!body.isStatic) Sleeping.set(body, false)
   }
 
   /** Kick every block upwards, as if the floor had been thumped. */
@@ -164,6 +175,7 @@ export class World {
       this.spare -= STEP
       Engine.update(this.engine, STEP)
       for (const body of this.bodies) {
+        if (body.isStatic) continue
         const speed = Math.hypot(body.velocity.x, body.velocity.y)
         if (speed > TOP_SPEED) {
           const keep = TOP_SPEED / speed
@@ -176,6 +188,6 @@ export class World {
         }
       }
     }
-    return this.holding || this.bodies.some((body) => !body.isSleeping)
+    return this.holding || this.bodies.some((body) => !body.isStatic && !body.isSleeping)
   }
 }

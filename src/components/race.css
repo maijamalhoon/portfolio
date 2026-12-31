@@ -1,22 +1,18 @@
 .racetrack {
   position: relative;
   isolation: isolate;
-  background: #0b0d12;
+  background: #0a1730;
   color: white;
   border-radius: var(--radius);
   overflow: hidden;
 }
-.racetrack img {
+.race-art {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 100% center;
+  inset: 0 0 0 48%;
   z-index: -1;
   transition: transform 0.9s var(--ease);
 }
-.go .racetrack img {
+.go .race-art {
   transform: scale(1.12);
 }
 .race-box {
@@ -87,7 +83,8 @@
     padding: 54px 7% 32px;
     clip-path: polygon(0 34px, 100% 0, 100% 100%, 0 100%);
   }
-  .racetrack img {
+  .race-art {
+    inset: 0 0 auto;
     height: 262px;
   }
   .race-box [role='status'] {

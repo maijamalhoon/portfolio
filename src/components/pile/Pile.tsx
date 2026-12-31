@@ -5,12 +5,23 @@ import Link from 'next/link'
 import { ArrowRight, Shuffle } from 'lucide-react'
 import { projectName, toolHref, tools } from '@/data/stack'
 import { Icon } from './Icon'
+import type Matter from 'matter-js'
 import type { World } from './world'
 import './pile.css'
 
+/** How long the rows can be read before they come down, and the time between two blocks. */
+const READ = 1700
+const BEAT = 42
+
+/** Tiles first, then pills, so that every row has one height. */
+const rows = tools
+  .map((tool, i) => ({ ...tool, i }))
+  .sort((a, b) => Number(b.shape === 'tile') - Number(a.shape === 'tile'))
+
 /**
- * The tools on this site as blocks that fall to the bottom of the page.
- * Without JavaScript, or with reduced motion, they stand in rows instead.
+ * The tools on this site as blocks. They stand in neat rows, and once the visitor
+ * has had a look they fall to the bottom of the page, to be picked up and thrown.
+ * Without JavaScript, or with reduced motion, the rows stay.
  */
 export function Pile({ stage }: { stage: RefObject<HTMLElement | null> }) {
   const field = useRef<HTMLUListElement>(null)
@@ -27,6 +38,11 @@ export function Pile({ stage }: { stage: RefObject<HTMLElement | null> }) {
     let before = 0
     let visible = false
     let gone = false
+    let timer = 0
+    /** Blocks that still hang in their rows, the next one to fall first. */
+    let queue: Matter.Body[] = []
+    let falling = false
+    let due = 0
     let blocks: { node: HTMLElement; width: number; height: number }[] = []
 
     function paint() {
@@ -38,56 +54,90 @@ export function Pile({ stage }: { stage: RefObject<HTMLElement | null> }) {
     }
     function loop(now: number) {
       frame = 0
-      const busy = world.current!.advance(Math.min(50, now - before))
+      while (falling && queue.length && now >= due) {
+        world.current!.free(queue.shift()!)
+        due += BEAT
+      }
+      const busy = world.current!.advance(Math.min(50, now - before)) || (falling && queue.length)
       before = now
       paint()
       if (busy && visible) frame = requestAnimationFrame(loop)
     }
     function run() {
       if (frame || !world.current || !visible) return
-      before = performance.now()
+      before = due = performance.now()
       frame = requestAnimationFrame(loop)
     }
     start.current = run
 
-    async function drop() {
-      const { World } = await import('./world')
+    /** Take over from the page: each block goes on standing exactly where the page put it. */
+    async function hang() {
+      const [{ World }] = await Promise.all([import('./world'), document.fonts.ready])
       if (gone || world.current) return
-      blocks = Array.from(host.querySelectorAll<HTMLElement>('[data-block]'))
-        .filter((node) => node.offsetWidth > 0)
-        .map((node) => ({ node, width: node.offsetWidth, height: node.offsetHeight }))
-      const { clientWidth, clientHeight } = room
-      const next = new World(clientWidth, clientHeight)
-      // Start above what the visitor can see, so the first blocks land within half a second.
-      const roof = Math.max(0, -room.getBoundingClientRect().top)
-      const order = blocks.map((_, i) => i).sort(() => Math.random() - 0.5)
-      const place = new Map(order.map((block, i) => [block, i]))
-      blocks.forEach(({ node, width, height }, i) => {
-        const side = width / 2 + 12
-        next.add(
-          { width, height, round: parseFloat(getComputedStyle(node).borderTopLeftRadius) },
-          {
-            x: side + Math.random() * Math.max(1, clientWidth - side * 2),
-            y: roof - 90 - place.get(i)! * 44,
-            angle: (Math.random() - 0.5) * 1.5,
-          },
-        )
-      })
+      const box = room.getBoundingClientRect()
+      const poses: { x: number; y: number; round: number }[] = []
+      blocks = []
+      for (const node of host.querySelectorAll<HTMLElement>('[data-block]')) {
+        const { left, top, width, height } = node.getBoundingClientRect()
+        if (!width) continue
+        blocks.push({ node, width, height })
+        poses.push({
+          x: left - box.left + width / 2,
+          y: top - box.top + height / 2,
+          round: parseFloat(getComputedStyle(node).borderTopLeftRadius),
+        })
+      }
+      const next = new World(room.clientWidth, room.clientHeight)
+      blocks.forEach(({ width, height }, i) =>
+        next.add({ width, height, round: poses[i].round }, poses[i]),
+      )
+      // The lowest row goes first and clears the way for the one above it.
+      queue = next.bodies
+        .map((body) => ({ body, turn: Math.random() }))
+        .sort((a, b) => b.body.position.y - a.body.position.y || a.turn - b.turn)
+        .map(({ body }) => body)
       world.current = next
-      host.dataset.mode = 'live'
-      setLive(true)
+      host.style.height = host.offsetHeight + 'px'
+      blocks.forEach(({ node, width }) => (node.style.width = width + 'px'))
       paint()
+      host.dataset.mode = 'live'
+    }
+    /** Give the blocks back to the page, which lines them up for the new width. */
+    function unhang() {
+      world.current = null
+      queue = []
+      host.dataset.mode = 'rest'
+      host.style.height = ''
+      for (const { node } of blocks) node.style.transform = node.style.width = ''
+    }
+    function drop() {
+      clearTimeout(timer)
+      timer = 0
+      if (falling || !world.current) return
+      falling = true
+      setLive(true)
       run()
     }
 
     const watch = new IntersectionObserver(
-      ([entry]) => {
+      async ([entry]) => {
         visible = entry.isIntersecting
-        if (!visible) return
-        if (world.current) run()
-        else drop()
+        if (!visible || falling) {
+          clearTimeout(timer)
+          timer = 0
+          run()
+          return
+        }
+        await hang()
+        // Wait until the rows and most of the floor below them are on the screen.
+        const seen = entry.intersectionRect.height
+        const ready = seen > Math.min(entry.boundingClientRect.height * 0.86, innerHeight * 0.72)
+        if (!ready) {
+          clearTimeout(timer)
+          timer = 0
+        } else if (!timer && !gone) timer = window.setTimeout(drop, READ)
       },
-      { threshold: 0 },
+      { threshold: Array.from({ length: 21 }, (_, i) => i / 20) },
     )
     watch.observe(host)
 
@@ -96,6 +146,11 @@ export function Pile({ stage }: { stage: RefObject<HTMLElement | null> }) {
       if (!current) return
       const { clientWidth, clientHeight } = room
       if (clientWidth === current.width && clientHeight === current.height) return
+      if (!falling) {
+        unhang()
+        hang()
+        return
+      }
       current.resize(clientWidth, clientHeight)
       run()
     })
@@ -115,7 +170,12 @@ export function Pile({ stage }: { stage: RefObject<HTMLElement | null> }) {
       event.preventDefault()
       node.setPointerCapture(event.pointerId)
       const { x, y } = point(event)
-      world.current.grab(event.pointerId, world.current.bodies[index], x, y)
+      // Someone who can't wait takes a block out of the row, and the rest come down.
+      const held = world.current.bodies[index]
+      world.current.free(held)
+      queue = queue.filter((body) => body !== held)
+      drop()
+      world.current.grab(event.pointerId, held, x, y)
       presses.set(event.pointerId, { x, y, time: performance.now(), index })
       node.dataset.held = ''
       run()
@@ -145,6 +205,7 @@ export function Pile({ stage }: { stage: RefObject<HTMLElement | null> }) {
 
     return () => {
       gone = true
+      clearTimeout(timer)
       cancelAnimationFrame(frame)
       watch.disconnect()
       size.disconnect()
@@ -187,7 +248,7 @@ export function Pile({ stage }: { stage: RefObject<HTMLElement | null> }) {
         )}
       </div>
       <ul ref={field} className="pile" data-mode="rest" aria-label="Tools">
-        {tools.map(({ name, glyph, tone, shape, small }, i) => (
+        {rows.map(({ name, glyph, tone, shape, small, i }) => (
           <li
             key={name}
             data-block={i}

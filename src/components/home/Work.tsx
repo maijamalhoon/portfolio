@@ -1,7 +1,11 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { HisaabArt } from '@/components/art/Hisaab'
+import { NexrushArt } from '@/components/art/Nexrush'
+import { PayPulseArt } from '@/components/art/PayPulse'
+import { ShopProArt } from '@/components/art/ShopPro'
+import { YaqoobArt } from '@/components/art/Yaqoob'
 import { projects } from '@/data/projects'
 
 type Sheet = {
@@ -12,102 +16,41 @@ type Sheet = {
   art: ReactNode
 }
 
-const wide = '(max-width: 900px) 92vw, 56vw'
-
-function Phone({ src, width, height }: { src: string; width: number; height: number }) {
-  return (
-    <Image
-      className="phone"
-      src={src}
-      width={width}
-      height={height}
-      alt=""
-      sizes="(max-width: 900px) 32vw, 220px"
-    />
-  )
-}
-
 const sheets: Sheet[] = [
   {
     slug: 'paypulse',
     text: 'Attendance goes in, salaries come out. A company runs its whole month on it: leave, lates, loans, raises, payslips and the bank sheet. Employees open their own slip in a phone app I built beside it.',
     tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase', 'Preact'],
     action: { label: 'See the phone app', href: '/work/paypulse-staff' },
-    art: (
-      <>
-        <Image
-          className="window"
-          src="/media/paypulse/dashboard.webp"
-          width={1600}
-          height={552}
-          alt=""
-          sizes={wide}
-        />
-        <Phone src="/media/paypulse-staff/home.webp" width={431} height={911} />
-        <Phone src="/media/paypulse-staff/attendance.webp" width={448} height={949} />
-      </>
-    ),
+    art: <PayPulseArt />,
   },
   {
     slug: 'shop-pro',
     text: 'A cash book a shopkeeper can use in a few taps, with proper double-entry accounts underneath. When the internet drops, entries wait on the device and go up later.',
     tags: ['React', 'TypeScript', 'PostgreSQL', 'IndexedDB', 'ECharts'],
     action: { label: 'Open Shop Pro', href: 'https://shop-pro-launch.vercel.app/' },
-    art: (
-      <Image
-        className="window"
-        src="/media/shop-pro/overview.webp"
-        width={2160}
-        height={1350}
-        alt=""
-        sizes={wide}
-      />
-    ),
+    art: <ShopProArt />,
   },
   {
     slug: 'nexrush',
     text: 'A 3D racing game that runs in the browser. Six cars, four tracks, rivals that race back, and an engine sound made entirely from code.',
     tags: ['Babylon.js', 'WebGL', 'TypeScript', 'Web Audio', 'React'],
     action: { label: 'Play it', href: '/work/nexrush#game' },
-    art: (
-      <Image
-        className="scene"
-        src="/media/nexrush.webp"
-        width={1774}
-        height={887}
-        alt=""
-        sizes="100vw"
-      />
-    ),
+    art: <NexrushArt />,
   },
   {
     slug: 'hisaab',
     text: 'Who owes me, whom do I owe, and what is due next. A private money app for Android that keeps its records on the phone, encrypted.',
     tags: ['Flutter', 'Dart', 'Riverpod', 'SQLite'],
     action: { label: 'Android releases', href: 'https://github.com/maijamalhoon/Hisaab/releases' },
-    art: (
-      <>
-        <Phone src="/media/hisaab/people.png" width={840} height={1840} />
-        <Phone src="/media/hisaab/home.png" width={840} height={1840} />
-        <Phone src="/media/hisaab/home-dark.png" width={840} height={1840} />
-      </>
-    ),
+    art: <HisaabArt />,
   },
   {
     slug: 'yaqoob-enterprises',
     text: 'The website of my own print shop. Customers check the rates, work out the price of a job and send it on WhatsApp. Prices are changed once, in an admin page, and update everywhere.',
     tags: ['Next.js', 'Tailwind CSS', 'Supabase', 'PostgreSQL'],
     action: { label: 'Visit the shop', href: 'https://yaqoob-enterprises.vercel.app/' },
-    art: (
-      <Image
-        className="window"
-        src="/media/yaqoob/home.webp"
-        width={1430}
-        height={813}
-        alt=""
-        sizes={wide}
-      />
-    ),
+    art: <YaqoobArt />,
   },
 ]
 
@@ -120,8 +63,7 @@ export function Work() {
           Work
         </h2>
         <p data-in="rise">
-          Five to start with. The screens are real, with made-up people and amounts. The racing
-          picture is concept art.
+          Five to start with. Open one to see its real screens and how it is built.
         </p>
       </div>
       <ol className="sheets">

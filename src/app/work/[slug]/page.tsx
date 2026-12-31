@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, ArrowUpRight, LockKeyhole } from 'lucide-react'
+import { NexrushArt } from '@/components/art/Nexrush'
 import { Demo } from '@/components/Demo'
 import { Game } from '@/components/Game'
 import { Icon } from '@/components/pile/Icon'
@@ -205,7 +206,7 @@ export default async function ProjectPage({ params }: Props) {
 
       {lead === 'race' ? (
         <div className="case-race">
-          <Game />
+          <Game art={<NexrushArt />} />
         </div>
       ) : (
         <div className={`case-sheet tint-${tint} lead-${lead}`}>

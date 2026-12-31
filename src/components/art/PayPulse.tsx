@@ -17,7 +17,7 @@ const days: { day: number; shades: Shades; word?: string }[] = [
 export function PayPulseArt() {
   return (
     <Drawing name="paypulse">
-      <g transform="translate(520 344) scale(0.93)">
+      <g transform="translate(528 350) scale(0.92)">
         {/* The floor shadow */}
         <Shape
           bare
@@ -78,7 +78,7 @@ export function PayPulseArt() {
           ))}
         </Part>
         {/* The slips that are done */}
-        <Part step={3}>
+        <Part step={3} className="slips">
           <Block at={[204, 26, 0]} size={[176, 158, 8]} shades={paper} />
           <Block at={[216, 20, 8]} size={[176, 158, 8]} shades={paper} />
           <Block at={[208, 28, 16]} size={[176, 158, 8]} shades={paper} />
@@ -162,12 +162,19 @@ function Slip() {
   return (
     <>
       <circle cx="32" cy="34" r="17" fill="#ffc4d6" stroke={ink} strokeWidth="2.5" />
-      <text x="58" y="42" fontSize="24">
+      <text x="56" y="41" fontSize="21">
         Salary slip
       </text>
       <path d="M16 70H78M126 70H160M16 90H64M134 90H160" stroke="#b9b9b3" strokeWidth="8" />
       <rect x="12" y="106" width="152" height="42" rx="7" fill="#2f5a4d" />
-      <text className="art-big" x="88" y="138" fontSize="31" textAnchor="middle" fill="#fff">
+      <text
+        className="art-big"
+        x="88"
+        y="138"
+        fontSize="31"
+        textAnchor="middle"
+        style={{ fill: '#fff' }}
+      >
         98,100
       </text>
     </>
