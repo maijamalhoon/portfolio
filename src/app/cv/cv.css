@@ -89,8 +89,7 @@
 .cv h3 a {
   text-decoration-thickness: 2px;
 }
-.cv h3 span,
-.cv-side li span {
+.cv h3 span {
   font-size: 14px;
   font-weight: 480;
   letter-spacing: -0.008em;
@@ -99,13 +98,19 @@
   list-style: none;
   padding: 0;
 }
-.cv-side li {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-  padding-block: 1.5px;
+.cv-place {
   font-weight: 620;
+}
+.cv ul.cv-points {
+  list-style: disc;
+  padding-left: 1.15em;
+}
+.cv-points li {
+  line-height: 1.42;
+  letter-spacing: -0.008em;
+}
+.cv-points li::marker {
+  color: #b9340f;
 }
 @media (max-width: 680px) {
   .cv-columns {
@@ -165,8 +170,7 @@
   .cv-item + :is(.cv-item, p) {
     margin-top: 6pt;
   }
-  .cv h3 span,
-  .cv-side li span {
+  .cv h3 span {
     font-size: 8.4pt;
   }
   .cv a {

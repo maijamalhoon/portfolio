@@ -69,8 +69,8 @@ export function Header() {
   const menuRef = useRef<HTMLButtonElement>(null)
   const header = useRef<HTMLElement>(null)
   useEffect(() => {
-    // The playground is not in the menu, but no other section may claim its place.
-    const ids = ['home', ...navigation.map(([id]) => id), 'playground', 'contact']
+    // Sections without a place in the menu count too, so that no other one lights up for them.
+    const ids = ['home', ...navigation.map(([id]) => id), 'hire', 'stack', 'contact']
     let frame = 0
     function update() {
       frame = 0
@@ -134,14 +134,14 @@ export function Header() {
         </Link>
         <div className="nav-actions">
           <ThemeButton />
-          <a
+          <Link
             className="btn talk"
-            href="#contact"
-            aria-current={section === 'contact' ? 'location' : undefined}
+            href="/#hire"
+            aria-current={section === 'hire' ? 'location' : undefined}
             onClick={() => setOpen(false)}
           >
             Let’s talk <ArrowUpRight size={18} />
-          </a>
+          </Link>
           <button
             className="menu-button icon-btn"
             ref={menuRef}

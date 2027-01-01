@@ -263,11 +263,17 @@ export const tools: Tool[] = [
     glyph: 'cloud',
     tone: 'white',
     shape: 'pill',
-    slugs: ['shop-pro', 'paypulse', 'yaqoob-enterprises'],
+    slugs: ['shop-pro', 'paypulse'],
   },
   { name: 'Express', glyph: 'server', tone: 'pink', shape: 'pill', slugs: ['veyron'] },
   { name: 'Riverpod', glyph: 'layers', tone: 'yellow', shape: 'pill', slugs: ['hisaab'] },
-  { name: 'Cloudflare', glyph: 'cloud', tone: 'yellow', shape: 'pill', slugs: ['paypulse-staff'] },
+  {
+    name: 'Cloudflare',
+    glyph: 'cloud',
+    tone: 'yellow',
+    shape: 'pill',
+    slugs: ['paypulse-staff', 'yaqoob-enterprises'],
+  },
   { name: 'Zod', glyph: 'lock', tone: 'blue', shape: 'tile', slugs: ['shop-pro', 'veyron'] },
   {
     name: 'TanStack Query',
@@ -285,24 +291,16 @@ export const tools: Tool[] = [
 export const projectName = (slug: string) => projects.find((p) => p.slug === slug)?.name ?? slug
 
 /** Languages with the projects that are written in them, most used first. */
-export const languages: { name: string; slugs: string[]; use: string }[] = [
-  {
-    name: 'TypeScript',
-    slugs: [...web, 'paypulse-staff', 'jalvoro-mobile'],
-    use: 'Web apps, the racing game, phone apps',
-  },
-  { name: 'CSS', slugs: [...web, 'paypulse-staff'], use: 'Design systems, this site included' },
-  {
-    name: 'SQL',
-    slugs: [...postgres, 'hisaab', 'my-shop'],
-    use: 'Tables, access rules and salary functions',
-  },
-  { name: 'JavaScript', slugs: javascript, use: 'An accounting engine, workers, build scripts' },
-  { name: 'Python', slugs: ['photopro'], use: 'Desktop photo studio with AI on the machine' },
-  { name: 'Dart', slugs: ['hisaab'], use: 'Android money tracker' },
-  { name: 'Kotlin', slugs: ['jalvoro'], use: 'Shared code for Android and iOS' },
-  { name: 'Java', slugs: ['jalvoro-os'], use: 'Android launcher and settings' },
-  { name: 'Bash', slugs: ['jalvoro-os'], use: 'Android system builds' },
+export const languages: { name: string; slugs: string[] }[] = [
+  { name: 'TypeScript', slugs: [...web, 'paypulse-staff', 'jalvoro-mobile'] },
+  { name: 'CSS', slugs: [...web, 'paypulse-staff'] },
+  { name: 'SQL', slugs: [...postgres, 'hisaab', 'my-shop'] },
+  { name: 'JavaScript', slugs: javascript },
+  { name: 'Python', slugs: ['photopro'] },
+  { name: 'Dart', slugs: ['hisaab'] },
+  { name: 'Kotlin', slugs: ['jalvoro'] },
+  { name: 'Java', slugs: ['jalvoro-os'] },
+  { name: 'Bash', slugs: ['jalvoro-os'] },
 ]
 
 /** Where a tool leads: its one project, or the list filtered to the projects that use it. */

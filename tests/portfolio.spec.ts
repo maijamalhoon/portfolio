@@ -124,7 +124,9 @@ test('every internal link resolves to a real page and fragment', async ({ page }
     links.push(...snapshot.links.map((link) => ({ from: path, ...link })))
   }
   const broken = links.filter(
-    ({ path, id }) => !anchors.has(path) || (id && !anchors.get(path)?.has(id)),
+    // The PDF of the CV has a test of its own.
+    ({ path, id }) =>
+      !path.endsWith('.pdf') && (!anchors.has(path) || (id && !anchors.get(path)?.has(id))),
   )
   expect(broken).toEqual([])
 })
@@ -352,19 +354,37 @@ test('every demo is on its page and the sliders change the sums', async ({ page 
   await expect(slip.locator('dd').last()).toHaveText('Yes')
 })
 
-test('the three ways to hire each lead to an email, and one to the CV', async ({ page }) => {
+test('a client gets a brief, and a company gets an email and the CV', async ({ page }) => {
   await visit(page, '/')
+  await page.getByRole('link', { name: 'Let’s talk' }).click()
   const hire = page.locator('#hire')
-  for (const name of ['I’m hiring', 'I have a contract']) {
-    await hire.getByRole('button', { name }).click()
-    await expect(hire.locator('a[href^="mailto:"]').first()).toBeVisible()
-  }
-  await hire.getByRole('button', { name: 'I need something built' }).click()
+  await expect(hire).toBeInViewport()
   await expect(hire.getByRole('textbox').first()).toBeVisible()
   await hire.getByRole('button', { name: 'I’m hiring' }).click()
+  await expect(hire.locator('a[href^="mailto:"]').first()).toBeVisible()
   await hire.getByRole('link', { name: /CV/ }).click()
   await expect(page).toHaveURL(/\/cv$/)
-  await expect(page.getByRole('button', { name: /Print or save/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Download CV/ })).toBeVisible()
+})
+
+test('the CV downloads as one sheet of A4 with the jobs on it', async ({ page, request }) => {
+  const file = await request.get('/jamal-yaqoob-cv.pdf')
+  expect(file.headers()['content-type']).toContain('application/pdf')
+  const body = (await file.body()).toString('latin1')
+  expect(body.match(/\/Type\s*\/Page\b/g)).toHaveLength(1)
+  await visit(page, '/cv')
+  for (const { dates } of profile.jobs) {
+    await expect(page.getByText(dates, { exact: true })).toBeVisible()
+  }
+})
+
+test('each service opens a chat about that service', async ({ page }) => {
+  await visit(page, '/')
+  const services = page.locator('#services')
+  const asks = services.locator('a[href^="https://wa.me/"]')
+  await expect(asks).toHaveCount(3)
+  const url = new URL((await asks.first().getAttribute('href'))!)
+  expect(url.searchParams.get('text')).toContain('payroll')
 })
 
 test('the CV is one tap from the top of every page', async ({ page }) => {
@@ -386,7 +406,6 @@ test('the first buttons fit the first screen of a small phone', async ({ page })
 test('a brief survives a look at another answer and goes to WhatsApp', async ({ page }) => {
   await visit(page, '/')
   const hire = page.locator('#hire')
-  await hire.getByRole('button', { name: 'I need something built' }).click()
   await hire.getByRole('radio', { name: 'A business system' }).check()
   await hire.getByLabel('What should it do?').fill('Salaries & leave')
   await hire.getByRole('button', { name: 'I’m hiring' }).click()

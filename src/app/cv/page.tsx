@@ -1,6 +1,5 @@
 import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
-import { PrintButton } from '@/components/PrintButton'
+import { ArrowLeft, Download } from 'lucide-react'
 import { profile } from '@/data/profile'
 import { projects } from '@/data/projects'
 import { siteUrl } from '@/data/site'
@@ -8,7 +7,7 @@ import { languages } from '@/data/stack'
 import './cv.css'
 
 const description =
-  'The CV of Jamal Yaqoob, accountant and full-stack developer in Karachi. One page, ready to print or save as a PDF.'
+  'The CV of Jamal Yaqoob, accountant and full-stack developer in Karachi. One page, with a PDF to download.'
 
 export const metadata = {
   title: 'CV',
@@ -20,33 +19,26 @@ export const metadata = {
 const chosen: [string, string][] = [
   [
     'paypulse',
-    'A company runs its payroll on it: attendance, leave, loans, raises, approvals, payslips and the bank sheet.',
-  ],
-  [
-    'paypulse-staff',
-    'The phone app beside it. Employees open their own slip, attendance and loan. It can only read, never change.',
+    'Payroll for 200 employees, from attendance to payslips and the bank sheet, with a phone app where they open their own slip.',
   ],
   [
     'shop-pro',
-    'A cash book for shops with a double-entry ledger underneath. Entries wait on the device when the internet drops.',
+    'A cash book for shops with a double-entry ledger underneath. Keeps working when the internet drops.',
   ],
-  [
-    'photopro',
-    'A Windows studio for ID photos. It finds the face, removes the background and lays out the print, all offline.',
-  ],
-  [
-    'nexrush',
-    'A 3D racing game in the browser, with physics in fixed steps and an engine sound made from code.',
-  ],
-  ['hisaab', 'A private money tracker for Android, with encrypted storage and backups.'],
+  ['photopro', 'A Windows studio for ID photos. Removes the background offline.'],
+  ['nexrush', 'A 3D racing game in the browser, with physics in fixed steps.'],
 ]
 
 const skills = [
-  ['Front end', 'React, Next.js, Tailwind CSS, Vite, design systems, accessibility checks'],
-  ['Back end', 'PostgreSQL, row-level security, Supabase, Node.js, Express, SQLite'],
-  ['Phone and desktop', 'Flutter, React Native, Expo, Kotlin Multiplatform, Python with Qt'],
-  ['Graphics and AI', 'Babylon.js, WebGL, Web Audio, ECharts, OpenCV, ONNX Runtime'],
+  [
+    'Accounts',
+    'Salary processing, commissions, bank reconciliation, journal entries, ledgers, cash handling, financial reports, POS, ERP and DMS, MS Office',
+  ],
+  ['Front end', 'React, Next.js, Tailwind CSS, Vite, design systems'],
+  ['Back end', 'PostgreSQL, row-level security, Supabase, Node.js, SQLite'],
+  ['Phone and desktop', 'Flutter, React Native, Python with Qt, OpenCV, ONNX Runtime'],
   ['Checks', 'Playwright, Vitest, GitHub Actions'],
+  ['IT', 'IT support, troubleshooting, networking'],
 ]
 
 const short = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
@@ -58,7 +50,9 @@ export default function CvPage() {
         <Link className="text-link" href="/#hire">
           <ArrowLeft size={18} /> Back
         </Link>
-        <PrintButton />
+        <a className="btn" href="/jamal-yaqoob-cv.pdf" download="Jamal Yaqoob CV.pdf">
+          Download CV (PDF) <Download size={18} />
+        </a>
       </div>
       <article className="cv">
         <header>
@@ -66,6 +60,7 @@ export default function CvPage() {
           <p className="cv-role">{profile.role}</p>
           <address>
             <a href={'mailto:' + profile.email}>{profile.email}</a>
+            <a href={'https://wa.me/' + profile.whatsapp}>+92 328 2685435</a>
             <a href={siteUrl.href}>{short(siteUrl.href)}</a>
             <a href={profile.links.GitHub}>{short(profile.links.GitHub)}</a>
             <a href={profile.links.LinkedIn}>{short(profile.links.LinkedIn)}</a>
@@ -77,23 +72,38 @@ export default function CvPage() {
             <section>
               <h2>In short</h2>
               <p>
-                I keep accounts for a living and build the software I wish offices and shops had. I
-                take a project from the first sketch to the database, and I test it before anyone
-                else has to. AI agents write a good part of the code with me. They work to written
-                rules, one small change at a time, and I check the result.
+                Accountant at a Toyota dealership who builds software. Over two years in dealership
+                accounts, from the cash counter to keeping the books. I take software from the first
+                sketch to the database and test it before anyone else has to. AI agents write a good
+                part of the code with me, to written rules, and I check the result.
               </p>
             </section>
             <section>
               <h2>Work</h2>
-              {profile.work.map((job) => (
-                <div className="cv-item" key={job.role}>
+              {profile.jobs.map(({ role, place, dates, points }) => (
+                <div className="cv-item" key={role + place}>
                   <h3>
-                    {job.role}
-                    <span>{job.place}</span>
+                    {role}
+                    <span>{dates}</span>
                   </h3>
-                  <p>{job.description}</p>
+                  <p className="cv-place">{place}</p>
+                  <ul className="cv-points">
+                    {points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
                 </div>
               ))}
+              <div className="cv-item">
+                <h3>Owner</h3>
+                <p className="cv-place">Yaqoob Enterprises, print shop in Karachi</p>
+                <ul className="cv-points">
+                  <li>
+                    Built its website, <a href="https://yaqoobent.com/">yaqoobent.com</a>: rates, a
+                    calculator and WhatsApp orders
+                  </li>
+                </ul>
+              </div>
             </section>
             <section>
               <h2>Projects</h2>
@@ -117,17 +127,14 @@ export default function CvPage() {
           </div>
           <div className="cv-side">
             <section>
-              <h2>Languages I code in</h2>
-              <ul>
-                {languages.map(({ name, slugs }) => (
-                  <li key={name}>
-                    {name}
-                    <span>
-                      {slugs.length} {slugs.length === 1 ? 'project' : 'projects'}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <h2>Education</h2>
+              <p>
+                <strong>{profile.education.what}</strong>
+                <br />
+                {profile.education.where}
+                <br />
+                {profile.education.dates}
+              </p>
             </section>
             {skills.map(([title, list]) => (
               <section key={title}>
@@ -135,6 +142,14 @@ export default function CvPage() {
                 <p>{list}</p>
               </section>
             ))}
+            <section>
+              <h2>Languages I code in</h2>
+              <p>{languages.map(({ name }) => name).join(', ')}</p>
+            </section>
+            <section>
+              <h2>Languages I speak</h2>
+              <p>Urdu and English</p>
+            </section>
           </div>
         </div>
       </article>

@@ -12,17 +12,6 @@ const steps = [
       'Represent money as integer minor units, with checked arithmetic and the shared money helpers.',
   },
   {
-    title: 'Look first, then plan',
-    text: 'The agent reads how things work today and writes a plan I can say no to.',
-    quote:
-      'For multi-step changes, audit the current behavior, document the design and acceptance criteria, and plan the affected files, data transitions, and checks before implementing.',
-  },
-  {
-    title: 'Keep the job small',
-    text: 'One change at a time, so I can read all of it.',
-    quote: 'Deliver the requested outcome with the smallest safe change.',
-  },
-  {
     title: 'Ask for proof',
     text: 'Tests, the real screen on a phone, and a plain list of what was not checked.',
     quote: 'Report what changed, what you verified, and any concrete limitations.',
