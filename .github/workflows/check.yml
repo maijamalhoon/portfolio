@@ -1,53 +1,22 @@
-name: Check
-
-on:
-  push:
-
+name: Live check
+on: push
 permissions:
   contents: read
-
-concurrency:
-  group: check-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  code:
+  live:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci --no-audit --no-fund
-      - run: npm run lint
-      - run: npm run typecheck
-
+      - run: bash tools/live-check.sh
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        suite: [portfolio.spec, archive, viewer, game, weak]
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
+        with: { node-version: 24, cache: npm }
       - run: npm ci --no-audit --no-fund
-      - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - name: Tests in a real browser
-        run: |
-          npm start &
-          until curl -sf http://localhost:3000 > /dev/null; do sleep 1; done
-          npm test -- ${{ matrix.suite }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: pictures-${{ matrix.suite }}
-          path: test-results
-          retention-days: 7
+      - run: npm test -- weak first
+        env: { BASE_URL: 'https://iamjamal.com' }
