@@ -1,7 +1,6 @@
 import { Footer } from '@/components/Footer'
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
-import '@fontsource/caveat/latin-700.css'
 import './globals.css'
 import { Header } from '@/components/Header'
 import { Motion } from '@/components/Motion'
@@ -24,6 +23,15 @@ const sans = localFont({
   variable: '--font-sans',
   weight: '100 1000',
   display: 'swap',
+})
+
+// For two handwritten lines far down the page, so it does not hurry.
+const hand = localFont({
+  src: '../../node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2',
+  variable: '--font-hand',
+  weight: '700',
+  display: 'swap',
+  preload: false,
 })
 
 const title = profile.name + ', accountant and full-stack developer'
@@ -57,7 +65,11 @@ const theme = `(() => {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${display.variable} ${sans.variable} ${hand.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: theme }} />
       </head>
