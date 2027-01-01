@@ -15,6 +15,9 @@ export function Screens({ gallery }: { gallery: GalleryInfo }) {
   const detail = useRef<HTMLDivElement>(null)
   const current = screens[index]
   const multiple = screens.length > 1
+  // The large picture gets its size before it arrives, so it does not grow in front of the visitor.
+  const stageShape = screens[0].width / screens[0].height
+  const share = Math.min(1, current.width / current.height / stageShape)
 
   function select(i: number) {
     const next = (i + screens.length) % screens.length
@@ -83,6 +86,7 @@ export function Screens({ gallery }: { gallery: GalleryInfo }) {
               loading="eager"
               width={current.width}
               height={current.height}
+              style={{ width: `${share * 100}%`, maxWidth: `min(100%, ${current.width}px)` }}
               unoptimized
             />
             <span className="stage-open">
