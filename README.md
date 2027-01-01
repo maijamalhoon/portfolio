@@ -54,4 +54,6 @@ The tests visit every page at widths from 320 to 2560 pixels, follow every inter
 
 ## Deploy it
 
-Vercel builds it from the root of the repository with the Next.js preset. Set `SITE_URL` when the site moves to its own domain. [site.ts](src/data/site.ts) falls back to the production address on Vercel.
+The site lives on Cloudflare at [iamjamal.com](https://iamjamal.com). `npm run build:cloudflare` writes every page and every size of every picture into the folder `out`, and [wrangler.jsonc](wrangler.jsonc) tells Cloudflare to serve that folder. No code runs on a visit. A push to `main` builds it again.
+
+The ordinary `npm run build` still works on Vercel or any Node.js server. Set `SITE_URL` there to the address of the site. [site.ts](src/data/site.ts) falls back to the production address on Vercel.

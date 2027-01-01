@@ -11,4 +11,5 @@ test-results/
 desktop.ini
 Thumbs.db
 .vercel/
+.wrangler/
 .taste-skill/
