@@ -16,6 +16,17 @@ const config: NextConfig = {
   // Files have no server to add headers, so there they go into _headers instead.
   ...(files
     ? { output: 'export' as const }
-    : { headers: async () => [{ source: '/(.*)', headers: securityHeaders }] }),
+    : {
+        headers: async () => [{ source: '/(.*)', headers: securityHeaders }],
+        // Old links and bookmarks carry on to the same page at the site's own address.
+        redirects: async () => [
+          {
+            source: '/:path*',
+            has: [{ type: 'host' as const, value: 'jamal-yaqoob\\.vercel\\.app' }],
+            destination: 'https://iamjamal.com/:path*',
+            permanent: true,
+          },
+        ],
+      }),
 }
 export default config

@@ -7,6 +7,8 @@
   "assets": { "directory": "./out", "not_found_handling": "404-page" },
   "workers_dev": false,
   "preview_urls": false,
+  // Branches get a copy of their own to look at. It needs no settings.
+  "previews": {},
   "routes": [
     { "pattern": "iamjamal.com", "custom_domain": true },
     { "pattern": "www.iamjamal.com", "custom_domain": true },
