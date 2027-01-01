@@ -2,11 +2,16 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test as base, type Page } from '@playwright/test'
 import { profile } from '../src/data/profile'
 import { demos } from '../src/data/demos'
-import { filters, projects } from '../src/data/projects'
+import { filters, projects, thisSite } from '../src/data/projects'
 import { tools } from '../src/data/stack'
 
 const widths = [320, 375, 430, 768, 1024, 1440, 1920, 2560]
-const routes = ['/', '/work', '/cv', ...projects.map((project) => `/work/${project.slug}`)]
+const routes = [
+  '/',
+  '/work',
+  '/cv',
+  ...[...projects, thisSite].map((project) => `/work/${project.slug}`),
+]
 
 // The portfolio is self-contained. Inspect external hrefs without following them.
 const test = base.extend({
@@ -360,6 +365,55 @@ test('the three ways to hire each lead to an email, and one to the CV', async ({
   await hire.getByRole('link', { name: /CV/ }).click()
   await expect(page).toHaveURL(/\/cv$/)
   await expect(page.getByRole('button', { name: /Print or save/ })).toBeVisible()
+})
+
+test('the CV is one tap from the top of every page', async ({ page }) => {
+  await visit(page, '/')
+  await expect(page.getByRole('link', { name: 'Read my CV' })).toBeVisible()
+  await expect(page.locator('#contact').getByRole('link', { name: 'My CV' })).toBeVisible()
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'CV' }).click()
+  await expect(page).toHaveURL(/\/cv$/)
+})
+
+test('the first buttons fit the first screen of a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await visit(page, '/')
+  for (const name of ['See the work', 'Email me', 'Read my CV']) {
+    await expect(page.getByRole('link', { name })).toBeInViewport({ ratio: 1 })
+  }
+})
+
+test('a brief survives a look at another answer and goes to WhatsApp', async ({ page }) => {
+  await visit(page, '/')
+  const hire = page.locator('#hire')
+  await hire.getByRole('button', { name: 'I need something built' }).click()
+  await hire.getByRole('radio', { name: 'A business system' }).check()
+  await hire.getByLabel('What should it do?').fill('Salaries & leave')
+  await hire.getByRole('button', { name: 'I’m hiring' }).click()
+  await hire.getByRole('button', { name: 'I need something built' }).click()
+  await expect(hire.getByLabel('What should it do?')).toHaveValue('Salaries & leave')
+  // Catch the address instead of opening it.
+  await page.evaluate(() => {
+    window.open = (url) => {
+      document.body.dataset.opened = String(url)
+      return null
+    }
+  })
+  await hire.getByRole('button', { name: 'Send on WhatsApp' }).click()
+  const url = new URL((await page.locator('body').getAttribute('data-opened'))!)
+  expect(url.origin + url.pathname).toBe('https://wa.me/' + profile.whatsapp)
+  expect(url.searchParams.get('text')).toBe(
+    'Hi Jamal, I need a business system.\n\nSalaries & leave',
+  )
+})
+
+test('a project page ends with a way to ask for something like it', async ({ page }) => {
+  await visit(page, '/work/shop-pro')
+  const ask = page.getByRole('link', { name: 'Ask on WhatsApp' })
+  const url = new URL((await ask.getAttribute('href'))!)
+  expect(url.searchParams.get('text')).toContain('Shop Pro')
+  await visit(page, '/work/nexora')
+  await expect(page.getByRole('link', { name: 'Ask on WhatsApp' })).toHaveCount(0)
 })
 
 test('without motion the footer lists every tool as an ordinary list', async ({ page }) => {

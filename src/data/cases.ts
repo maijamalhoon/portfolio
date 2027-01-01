@@ -148,10 +148,6 @@ export const cases: Record<string, { tint: Tint; flow: string[] }> = {
       'Ready for review',
     ],
   },
-  'github-profile': {
-    tint: 'pink',
-    flow: ['A short hello', 'What I like to work on', 'Projects to open first'],
-  },
   portfolio: {
     tint: 'yellow',
     flow: [

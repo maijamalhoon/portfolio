@@ -4,7 +4,7 @@ export type Project = {
   category: string
   filters: string[]
   status: string
-  kind: 'product' | 'prototype' | 'concept' | 'support' | 'profile'
+  kind: 'product' | 'prototype' | 'concept' | 'support'
   tagline: string
   overview: string
   problem: string
@@ -29,7 +29,6 @@ export const filters: string[] = [
   'Games',
   'Systems',
   'Research',
-  'Other',
 ]
 
 // Only public destinations belong here. Private work is described at the workflow level.
@@ -464,7 +463,6 @@ export const projects: Project[] = [
       'Append-only reversals with automated accounting tests',
     ],
     stack: ['JavaScript', 'Node.js', 'Modular accounting architecture'],
-    repo: `${personal}/AQVORA-Plus`,
     note: 'The current scope is a demonstration engine for sample data.',
     planned:
       'Future modules cover vehicle sales, workshop jobs, parts, procurement, receivables, payables, bank reconciliation, CRM and reporting.',
@@ -541,7 +539,7 @@ export const projects: Project[] = [
     slug: 'paypulse-db-review',
     name: 'PayPulse Database Engineering & Review',
     category: 'Database testing',
-    filters: ['Systems', 'Research', 'Other'],
+    filters: ['Systems', 'Research'],
     status: 'Private, supports PayPulse',
     kind: 'support',
     tagline: 'An isolated environment for reviewing database changes',
@@ -558,50 +556,30 @@ export const projects: Project[] = [
     ],
     stack: ['PostgreSQL', 'Supabase', 'Continuous integration'],
   },
-  {
-    slug: 'github-profile',
-    name: 'Personal GitHub Profile',
-    category: 'Developer profile',
-    filters: ['Other'],
-    status: 'Live',
-    kind: 'profile',
-    tagline: 'A starting point for exploring my repositories',
-    overview:
-      'My GitHub front page: the kind of problems I like, and which projects to open first.',
-    problem:
-      'A list of repository names gives little context about the person behind them. A short introduction lets visitors choose where to start.',
-    audience: 'Developers, collaborators and hiring teams',
-    architecture:
-      'GitHub renders a Markdown README from the repository that shares my username. HTML elements organize the project links and technology groups.',
-    features: [
-      'A personal introduction and learning interests',
-      'Featured repositories and a guide to the tools I use',
-    ],
-    stack: ['GitHub', 'Markdown', 'HTML'],
-    repo: `${personal}/maijamalhoon`,
-  },
-  {
-    slug: 'portfolio',
-    name: 'Personal Portfolio',
-    category: 'Developer portfolio',
-    filters: ['Web', 'Other'],
-    status: 'You are looking at it',
-    kind: 'product',
-    tagline: 'The site you are on, with things to try',
-    overview:
-      'This site. I wanted you to try a small piece of each project before reading about it: collect a payment, fix a mistake in the books, or test your reaction at the starting line.',
-    problem:
-      'Source code alone can be difficult to assess, especially for private work. A case study can explain what I built and why while keeping sensitive records private.',
-    audience: 'Hiring teams, prospective clients and fellow developers',
-    architecture:
-      'Next.js builds each project page from a shared TypeScript catalog. Interactive React components run in the browser, so demo data and scores stay on your device.',
-    features: [
-      'Search and filters across every project',
-      'Pages that say plainly what is live, what is a prototype and what is only an idea',
-      'Keyboard navigation, light and dark themes and reduced motion support',
-      'Automated browser and accessibility checks with Playwright and axe',
-    ],
-    stack: ['Next.js', 'React', 'TypeScript', 'CSS', 'Playwright', 'axe-core'],
-    repo: `${personal}/portfolio`,
-  },
 ]
+
+/** The page about this site. It is not counted among the projects. */
+export const thisSite: Project = {
+  slug: 'portfolio',
+  name: 'Personal Portfolio',
+  category: 'Developer portfolio',
+  filters: ['Web'],
+  status: 'You are looking at it',
+  kind: 'product',
+  tagline: 'The site you are on, with things to try',
+  overview:
+    'This site. I wanted you to try a small piece of each project before reading about it: collect a payment, fix a mistake in the books, or test your reaction at the starting line.',
+  problem:
+    'Source code alone can be difficult to assess, especially for private work. A case study can explain what I built and why while keeping sensitive records private.',
+  audience: 'Hiring teams, prospective clients and fellow developers',
+  architecture:
+    'Next.js builds each project page from a shared TypeScript catalog. Interactive React components run in the browser, so demo data and scores stay on your device.',
+  features: [
+    'Search and filters across every project',
+    'Pages that say plainly what is live, what is a prototype and what is only an idea',
+    'Keyboard navigation, light and dark themes and reduced motion support',
+    'Automated browser and accessibility checks with Playwright and axe',
+  ],
+  stack: ['Next.js', 'React', 'TypeScript', 'CSS', 'Playwright', 'axe-core'],
+  repo: `${personal}/portfolio`,
+}

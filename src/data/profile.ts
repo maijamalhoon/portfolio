@@ -5,6 +5,8 @@ export const profile = {
   handle: 'maijamalhoon',
   photo: '/media/jamal-yaqoob.jpg',
   email: 'jamalarain186@gmail.com',
+  /** With the country code and no plus sign, the way wa.me wants it. */
+  whatsapp: '923282685435',
   location: 'Karachi, Pakistan',
   timezone: 'Asia/Karachi',
   role: 'Accountant and full-stack developer',
@@ -12,10 +14,13 @@ export const profile = {
   links: {
     GitHub: 'https://github.com/maijamalhoon',
     LinkedIn: 'https://www.linkedin.com/in/jamalyaqoob/',
-    Instagram: 'https://www.instagram.com/maijamalhoon/',
-    Facebook: 'https://www.facebook.com/profile.php?id=100089029899405',
     'Business GitHub': 'https://github.com/yaqoobenterprises',
   },
+  /** Told to search engines, but not shown on the page. */
+  alsoAt: [
+    'https://www.instagram.com/maijamalhoon/',
+    'https://www.facebook.com/profile.php?id=100089029899405',
+  ],
   work: [
     {
       role: 'Independent developer',
@@ -43,5 +48,4 @@ export const navigation = [
   ['stack', 'Stack'],
   ['about', 'About'],
   ['hire', 'Hire me'],
-  ['playground', 'Play'],
 ] as const

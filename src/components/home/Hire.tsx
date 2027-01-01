@@ -1,8 +1,9 @@
 'use client'
 
-import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Mail, MessageCircle } from 'lucide-react'
 import Link from 'next/link'
 import { useId, useState, type FormEvent } from 'react'
+import { mail, whatsapp } from '@/data/contact'
 import { profile } from '@/data/profile'
 
 const paths = ['I’m hiring', 'I have a contract', 'I need something built'] as const
@@ -15,21 +16,29 @@ const kinds = [
   'Not sure yet',
 ]
 
-const mail = (subject: string, body = '') =>
-  `mailto:${profile.email}?subject=${encodeURIComponent(subject)}${body ? '&body=' + encodeURIComponent(body) : ''}`
+type Idea = { kind: string; what: string; when: string }
 
-function Brief() {
-  const [kind, setKind] = useState(kinds[0])
+function Brief({ idea, change }: { idea: Idea; change: (part: Partial<Idea>) => void }) {
+  const [mailed, setMailed] = useState(false)
   const id = useId()
+  const { kind, what, when } = idea
   function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    const what = String(data.get('what') ?? '').trim()
-    const when = String(data.get('when') ?? '').trim()
-    location.href = mail(
-      kind === 'Not sure yet' ? 'I have an idea' : kind + ', from your website',
-      `${what}${when ? `\n\nNeeded by: ${when}` : ''}\n`,
-    )
+    const { submitter } = event.nativeEvent as SubmitEvent
+    const unsure = kind === 'Not sure yet'
+    const lines = [what.trim(), when.trim() && 'Needed by: ' + when.trim()].filter(Boolean)
+    if (submitter?.getAttribute('value') === 'email') {
+      location.href = mail(
+        unsure ? 'I have an idea' : kind + ', from your website',
+        lines.join('\n\n') + '\n',
+      )
+      setMailed(true)
+      return
+    }
+    const hello = unsure
+      ? 'Hi Jamal, I have an idea I want built.'
+      : `Hi Jamal, I need ${kind[0].toLowerCase() + kind.slice(1)}.`
+    window.open(whatsapp([hello, ...lines].join('\n\n')), '_blank', 'noopener')
   }
   return (
     <form onSubmit={send} className="brief">
@@ -43,7 +52,7 @@ function Brief() {
                 name="kind"
                 value={item}
                 checked={item === kind}
-                onChange={() => setKind(item)}
+                onChange={() => change({ kind: item })}
               />
               <span>{item}</span>
             </label>
@@ -56,22 +65,39 @@ function Brief() {
         name="what"
         rows={3}
         required
+        value={what}
+        onChange={(event) => change({ what: event.target.value })}
         placeholder="Track stock in two shops and print a bill"
       />
       <label htmlFor={id + 'when'}>When do you need it?</label>
-      <input id={id + 'when'} name="when" placeholder="By the end of March, or no rush" />
+      <input
+        id={id + 'when'}
+        name="when"
+        value={when}
+        onChange={(event) => change({ when: event.target.value })}
+        placeholder="By the end of March, or no rush"
+      />
       <div className="cta-row">
-        <button className="btn">
-          Write the email <Mail size={18} />
+        <button className="btn" value="whatsapp">
+          Send on WhatsApp <MessageCircle size={19} />
         </button>
-        <p>Opens your own mail app with this filled in. Nothing is sent from here.</p>
+        <button className="btn secondary" value="email">
+          Email it instead <Mail size={18} />
+        </button>
       </div>
+      <p className="brief-note" role="status">
+        {mailed
+          ? `Your mail app should be open now. If nothing happened, send it on WhatsApp or write to ${profile.email}.`
+          : 'It opens with your words filled in, and you press send.'}
+      </p>
     </form>
   )
 }
 
 export function Hire() {
   const [path, setPath] = useState(0)
+  // Kept here, so that looking at another answer does not throw the words away.
+  const [idea, setIdea] = useState<Idea>({ kind: kinds[0], what: '', when: '' })
   const id = useId()
   return (
     <section id="hire" className="wrap hire">
@@ -148,7 +174,13 @@ export function Hire() {
               </li>
             </ol>
             <div className="cta-row">
-              <a className="btn" href={mail('Contract work')}>
+              <a
+                className="btn"
+                href={whatsapp('Hi Jamal, I have a contract I want to talk about. ')}
+              >
+                Talk on WhatsApp <MessageCircle size={19} />
+              </a>
+              <a className="text-link" href={mail('Contract work')}>
                 Email about a contract <Mail size={18} />
               </a>
               <Link className="text-link" href="/work/paypulse">
@@ -157,7 +189,9 @@ export function Hire() {
             </div>
           </>
         )}
-        {path === 2 && <Brief />}
+        {path === 2 && (
+          <Brief idea={idea} change={(part) => setIdea((now) => ({ ...now, ...part }))} />
+        )}
       </div>
     </section>
   )

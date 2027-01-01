@@ -1,4 +1,5 @@
-import { ArrowDown, Mail } from 'lucide-react'
+import { ArrowDown, ArrowRight, Mail } from 'lucide-react'
+import Link from 'next/link'
 import { profile } from '@/data/profile'
 import { LocalTime } from '../LocalTime'
 import { Face } from './Face'
@@ -18,7 +19,6 @@ export function Hero() {
             racing game.
           </p>
         </div>
-        <Face />
         <div className="hero-side">
           <div className="cta-row">
             <a className="btn" href="#work">
@@ -27,6 +27,9 @@ export function Hero() {
             <a className="btn secondary" href={'mailto:' + profile.email}>
               Email me <Mail size={18} />
             </a>
+            <Link className="text-link" href="/cv">
+              Read my CV <ArrowRight size={18} />
+            </Link>
           </div>
           <p className="hero-place">
             <a href="#hire">Available for work</a>
@@ -36,6 +39,7 @@ export function Hero() {
             </span>
           </p>
         </div>
+        <Face />
       </div>
     </section>
   )
