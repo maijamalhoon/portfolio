@@ -580,6 +580,6 @@ export const thisSite: Project = {
     'Keyboard navigation, light and dark themes and reduced motion support',
     'Automated browser and accessibility checks with Playwright and axe',
   ],
-  stack: ['Next.js', 'React', 'TypeScript', 'CSS', 'Playwright', 'axe-core', 'Cloudflare'],
+  stack: ['Next.js', 'React', 'TypeScript', 'CSS', 'Playwright', 'axe-core', 'Vercel'],
   repo: `${personal}/portfolio`,
 }

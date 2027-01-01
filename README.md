@@ -54,6 +54,6 @@ The tests visit every page at widths from 320 to 2560 pixels, follow every inter
 
 ## Deploy it
 
-The site lives on Cloudflare at [iamjamal.com](https://iamjamal.com). `npm run build:cloudflare` writes every page and every size of every picture into the folder `out`, and [wrangler.jsonc](wrangler.jsonc) tells Cloudflare to serve that folder. No code runs on a visit. A push to `main` builds it again.
+The site lives on Vercel at [iamjamal.com](https://iamjamal.com). A push to `main` builds it again. `SITE_URL` there is the address of the site, and [site.ts](src/data/site.ts) falls back to the production address. The name itself is looked after at Cloudflare, which only points to Vercel: both records stay on "DNS only".
 
-The ordinary `npm run build` still works on Vercel or any Node.js server. Set `SITE_URL` there to the address of the site. [site.ts](src/data/site.ts) falls back to the production address on Vercel.
+It left Cloudflare in January 2027, because it often did not open on mobile data in Pakistan. `npm run build:cloudflare` still writes every page and every size of every picture into the folder `out` as plain files, for any host that serves a folder, and [wrangler.jsonc](wrangler.jsonc) keeps a spare copy there without an address.

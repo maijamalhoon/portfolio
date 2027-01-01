@@ -9,8 +9,6 @@
   "preview_urls": false,
   // Branches get a copy of their own to look at. It needs no settings.
   "previews": {},
-  "routes": [
-    { "pattern": "iamjamal.com", "custom_domain": true },
-    { "pattern": "www.iamjamal.com", "custom_domain": true },
-  ],
+  // No routes: iamjamal.com is on Vercel now, because on mobile data in Pakistan it often did not
+  // open from here. A route would take the address back on the next push.
 }
