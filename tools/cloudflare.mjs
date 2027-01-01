@@ -51,6 +51,8 @@ await writeFile(
 ${lines([...securityHeaders, { key: 'Strict-Transport-Security', value: 'max-age=31536000' }])}
 /_next/static/*
 ${lines(year)}
+/sw.js
+  Cache-Control: no-cache
 /sized/*
 ${lines(day)}
 /media/*

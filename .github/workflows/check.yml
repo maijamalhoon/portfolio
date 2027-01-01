@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [portfolio, archive, viewer, game]
+        suite: [portfolio.spec, archive, viewer, game, weak]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

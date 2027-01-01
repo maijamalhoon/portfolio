@@ -5,6 +5,7 @@ import '@fontsource/caveat/latin-700.css'
 import './globals.css'
 import { Header } from '@/components/Header'
 import { Motion } from '@/components/Motion'
+import { SteadyConnection } from '@/components/SteadyConnection'
 import { profile } from '@/data/profile'
 import { siteUrl } from '@/data/site'
 
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <Motion />
+        <SteadyConnection origin={siteUrl.origin} />
       </body>
     </html>
   )
