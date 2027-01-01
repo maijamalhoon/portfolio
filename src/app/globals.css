@@ -19,7 +19,7 @@
   --surface: #e7e7e3;
   --accent: #ff4b1f;
   --accent-text: #b9340f;
-  --hand: Caveat, cursive;
+  --hand: var(--font-hand), cursive;
   --display: var(--font-display), 'Anybody stand-in', 'Arial Black', sans-serif;
   --blue: #2438e0;
   --sky: #cfd8ff;
