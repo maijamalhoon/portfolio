@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Gamepad2, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
 import { navigation } from '@/data/profile'
 import { Signature } from './Signature'
 
@@ -54,6 +54,14 @@ function ThemeButton() {
   )
 }
 
+function Underline() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 80 8" preserveAspectRatio="none">
+      <path fill="currentColor" d="M0 6Q28-2 80 3L78 6Q41 4 3 8Z" />
+    </svg>
+  )
+}
+
 export function Header() {
   const path = usePathname()
   const [open, setOpen] = useState(false)
@@ -61,7 +69,8 @@ export function Header() {
   const menuRef = useRef<HTMLButtonElement>(null)
   const header = useRef<HTMLElement>(null)
   useEffect(() => {
-    const ids = ['home', ...navigation.map(([id]) => id), 'contact']
+    // The playground is not in the menu, but no other section may claim its place.
+    const ids = ['home', ...navigation.map(([id]) => id), 'playground', 'contact']
     let frame = 0
     function update() {
       frame = 0
@@ -158,13 +167,18 @@ export function Header() {
               }
               onClick={() => setOpen(false)}
             >
-              {id === 'playground' && <Gamepad2 size={18} />}
               {title}
-              <svg aria-hidden="true" viewBox="0 0 80 8" preserveAspectRatio="none">
-                <path fill="currentColor" d="M0 6Q28-2 80 3L78 6Q41 4 3 8Z" />
-              </svg>
+              <Underline />
             </Link>
           ))}
+          <Link
+            href="/cv"
+            aria-current={path === '/cv' && section !== 'contact' ? 'page' : undefined}
+            onClick={() => setOpen(false)}
+          >
+            CV
+            <Underline />
+          </Link>
         </nav>
       </div>
     </header>

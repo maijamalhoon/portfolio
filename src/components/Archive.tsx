@@ -4,7 +4,6 @@ import { useRef, useSyncExternalStore } from 'react'
 import {
   Activity,
   ArrowUpRight,
-  BookUser,
   Calculator,
   Camera,
   CodeXml,
@@ -52,8 +51,6 @@ const marks: Record<string, LucideIcon> = {
   'jalvoro-mobile': TabletSmartphone,
   nexora: NotebookPen,
   'paypulse-db-review': DatabaseZap,
-  'github-profile': BookUser,
-  portfolio: CodeXml,
 }
 
 const labels = ['All', ...filters]

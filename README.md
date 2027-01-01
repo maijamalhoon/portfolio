@@ -8,9 +8,9 @@ My portfolio: payroll, shop accounts, phone apps, computer vision and a 3D racin
 
 - Move the pointer around the portrait on the front page, then press it.
 - Pick up a block at the bottom of any page and throw it.
-- Collect part of a payment in [Shop Pro](https://jamal-yaqoob.vercel.app/work/shop-pro), fix a mistake in the books in AQVORA Plus, or add a job to a CV in Precision Studio.
+- Collect part of a payment in [Shop Pro](https://iamjamal.com/work/shop-pro), fix a mistake in the books in AQVORA Plus, or add a job to a CV in Precision Studio.
 - Search all projects by name, tool or category. A search such as `/work?category=Mobile&q=Flutter` can be shared as a link.
-- Print the [CV](https://jamal-yaqoob.vercel.app/cv). It fits on one sheet of A4.
+- Print the [CV](https://iamjamal.com/cv). It fits on one sheet of A4.
 
 ## Run it
 

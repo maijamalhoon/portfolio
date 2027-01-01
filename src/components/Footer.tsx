@@ -1,7 +1,9 @@
 'use client'
 
-import { ArrowUpRight, Check, Copy } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, Copy, MessageCircle } from 'lucide-react'
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
+import { whatsapp } from '@/data/contact'
 import { profile } from '@/data/profile'
 import { Pile } from './pile/Pile'
 import './footer.css'
@@ -42,6 +44,9 @@ export function Footer() {
         <h2 data-in="press">Let’s talk</h2>
         <div className="contact-side">
           <p>A job, a contract or something you want built. Write to me and tell me about it.</p>
+          <a className="btn" href={whatsapp('Hi Jamal, I found you on your website. ')}>
+            Message me on WhatsApp <MessageCircle size={19} />
+          </a>
           <div className="email-line">
             <a id="email-address" href={'mailto:' + profile.email}>
               {profile.email}
@@ -49,6 +54,9 @@ export function Footer() {
             <CopyEmail />
           </div>
           <nav aria-label="Elsewhere" className="socials">
+            <Link href="/cv">
+              My CV <ArrowRight size={16} />
+            </Link>
             {Object.entries(profile.links).map(([label, url]) => (
               <a href={url} key={url}>
                 {label} <ArrowUpRight size={16} />
@@ -61,7 +69,10 @@ export function Footer() {
         <span>
           © {new Date().getFullYear()} {profile.name}, {profile.location}
         </span>
-        <a href="#home">Back to top</a>
+        <span>
+          <Link href="/work/portfolio">How this site is made</Link>
+          <a href="#home">Back to top</a>
+        </span>
       </div>
       <div className="wrap pile-area">
         <Pile stage={stage} />

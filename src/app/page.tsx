@@ -20,12 +20,7 @@ const person = {
   alternateName: [profile.fullName, profile.nickname, profile.handle],
   description: profile.role,
   jobTitle: ['Accountant', 'Full-stack developer'],
-  sameAs: [
-    profile.links.GitHub,
-    profile.links.LinkedIn,
-    profile.links.Instagram,
-    profile.links.Facebook,
-  ],
+  sameAs: [profile.links.GitHub, profile.links.LinkedIn, ...profile.alsoAt],
   homeLocation: { '@type': 'Place', name: profile.location },
 }
 

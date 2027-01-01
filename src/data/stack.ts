@@ -56,17 +56,8 @@ const web = [
   'typenow',
   'yaqoob-enterprises',
   'my-shop',
-  'portfolio',
 ]
-const next = [
-  'paypulse',
-  'jalvoro',
-  'precision-studio',
-  'typenow',
-  'yaqoob-enterprises',
-  'my-shop',
-  'portfolio',
-]
+const next = ['paypulse', 'jalvoro', 'precision-studio', 'typenow', 'yaqoob-enterprises', 'my-shop']
 /** Projects with their own PostgreSQL tables and functions. */
 const postgres = [
   'shop-pro',
@@ -171,7 +162,7 @@ export const tools: Tool[] = [
     glyph: 'bug',
     tone: 'white',
     shape: 'pill',
-    slugs: ['shop-pro', 'veyron', 'typenow', 'jalvoro', 'precision-studio', 'nexrush', 'portfolio'],
+    slugs: ['shop-pro', 'veyron', 'typenow', 'jalvoro', 'precision-studio', 'nexrush'],
     small: true,
   },
   {
@@ -272,7 +263,7 @@ export const tools: Tool[] = [
     glyph: 'cloud',
     tone: 'white',
     shape: 'pill',
-    slugs: ['shop-pro', 'paypulse', 'yaqoob-enterprises', 'portfolio'],
+    slugs: ['shop-pro', 'paypulse', 'yaqoob-enterprises'],
   },
   { name: 'Express', glyph: 'server', tone: 'pink', shape: 'pill', slugs: ['veyron'] },
   { name: 'Riverpod', glyph: 'layers', tone: 'yellow', shape: 'pill', slugs: ['hisaab'] },
@@ -380,19 +371,4 @@ export const depth: { what: string; how: string; slug: string }[] = [
     how: 'Launcher, settings and control center, packaged for the Android system build.',
     slug: 'jalvoro-os',
   },
-]
-
-/** Listed on Jamal’s own GitHub profile, without a project here that shows them. */
-export const alsoUses = [
-  'C#',
-  '.NET',
-  'C++',
-  'MongoDB',
-  'MySQL',
-  'Firebase',
-  'Docker',
-  'Linux',
-  'PowerShell',
-  'Figma',
-  'Postman',
 ]

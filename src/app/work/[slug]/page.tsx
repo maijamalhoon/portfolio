@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, ArrowUpRight, LockKeyhole } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, LockKeyhole, Mail, MessageCircle } from 'lucide-react'
 import { NexrushArt } from '@/components/art/Nexrush'
 import { Demo } from '@/components/Demo'
 import { Game } from '@/components/Game'
@@ -8,21 +8,24 @@ import { Icon } from '@/components/pile/Icon'
 import { TypingChallenge } from '@/components/Playground'
 import { Screens } from '@/components/Screens'
 import { cases } from '@/data/cases'
+import { mail, whatsapp } from '@/data/contact'
 import { demos } from '@/data/demos'
 import { presentations } from '@/data/previews'
-import { projects, type Project } from '@/data/projects'
+import { projects, thisSite, type Project } from '@/data/projects'
 import { depth, toolHref, tools } from '@/data/stack'
 import '@/components/pile/pile.css'
 import './case.css'
 
 type Props = { params: Promise<{ slug: string }> }
 
+const pages = [...projects, thisSite]
+
 export function generateStaticParams() {
-  return projects.map(({ slug }) => ({ slug }))
+  return pages.map(({ slug }) => ({ slug }))
 }
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params
-  const p = projects.find((p) => p.slug === slug)
+  const p = pages.find((p) => p.slug === slug)
   if (!p) return {}
   return {
     title: p.name,
@@ -159,10 +162,10 @@ function Blocks({ project }: { project: Project }) {
 
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params
-  const index = projects.findIndex((p) => p.slug === slug)
+  const index = pages.findIndex((p) => p.slug === slug)
   if (index === -1) notFound()
-  const p = projects[index]
-  const next = projects[(index + 1) % projects.length]
+  const p = pages[index]
+  const next = projects[index + 1] ?? projects[0]
   const { tint, flow } = cases[slug]
   const concept = p.kind === 'concept'
   const gallery = presentations[slug]
@@ -283,6 +286,30 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         )}
       </section>
+
+      {(p.kind === 'product' || p.kind === 'prototype') && (
+        <section className="wrap case-ask">
+          <h2 className="display" data-in="press">
+            Need something like this?
+          </h2>
+          <div data-in="rise">
+            <p>Tell me what you have in mind. A few lines are enough.</p>
+            <div className="cta-row">
+              <a
+                className="btn"
+                href={whatsapp(
+                  `Hi Jamal, I saw ${p.name} on your website and need something like it. `,
+                )}
+              >
+                Ask on WhatsApp <MessageCircle size={19} />
+              </a>
+              <a className="text-link" href={mail(`Something like ${p.name}`)}>
+                Write an email <Mail size={18} />
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
 
       <Link
         className={`case-sheet case-next tint-${cases[next.slug].tint}`}

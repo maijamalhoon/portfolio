@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { alsoUses, depth, languages, projectName, toolHref } from '@/data/stack'
+import { depth, languages, projectName, toolHref } from '@/data/stack'
 
 /** The width of each word on the font's own axis, from the number of projects behind it. */
 const most = Math.max(...languages.map(({ slugs }) => slugs.length))
@@ -50,9 +50,6 @@ export function Stack() {
             </li>
           ))}
         </ul>
-        <p className="also" data-in="rise">
-          Also in my toolbox: {alsoUses.slice(0, -1).join(', ')} and {alsoUses.at(-1)}.
-        </p>
       </div>
     </section>
   )

@@ -80,6 +80,6 @@ export const presentations: Record<string, GalleryInfo> = {
   'yaqoob-enterprises': {
     kind: 'wide',
     caption: 'The live website of my print shop.',
-    screens: set('yaqoob', 1430, 813, [['home.webp', 'The front page of Yaqoob Enterprises']]),
+    screens: set('yaqoob', 1432, 731, [['home.webp', 'The front page of Yaqoob Enterprises']]),
   },
 }
