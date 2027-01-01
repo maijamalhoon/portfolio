@@ -19,7 +19,7 @@ type Sheet = {
 const sheets: Sheet[] = [
   {
     slug: 'paypulse',
-    text: 'Attendance goes in, salaries come out. A company runs its whole month on it: leave, lates, loans, raises, payslips and the bank sheet. Employees open their own slip in a phone app I built beside it.',
+    text: 'Attendance goes in, salaries come out. It makes the salaries of 200 employees: leave, lates, loans, raises, payslips and the bank sheet. They open their own slip in a phone app I built beside it.',
     tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase', 'Preact'],
     action: { label: 'See the phone app', href: '/work/paypulse-staff' },
     art: <PayPulseArt />,

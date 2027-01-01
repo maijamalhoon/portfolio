@@ -12,29 +12,6 @@ export function Stack() {
       <div className="wrap">
         <div className="stack-head">
           <h2 className="display" data-in="press">
-            Languages
-          </h2>
-          <p data-in="rise">
-            The wider the word, the more of my projects are written in it. The number is how many.
-          </p>
-        </div>
-        <ul className="languages">
-          {languages.map(({ name, slugs, use }) => (
-            <li
-              key={name}
-              data-in="press"
-              style={{ '--stretch': stretch(slugs.length) + '%' } as object}
-            >
-              <Link href={toolHref({ name, slugs })}>
-                <strong>{name}</strong>
-                <span className="count">{slugs.length}</span>
-                <span className="use">{use}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <div className="stack-head">
-          <h2 className="display" data-in="press">
             The hard parts
           </h2>
           <p data-in="rise">Where the interesting work is, and the project that shows it.</p>
@@ -50,6 +27,26 @@ export function Stack() {
             </li>
           ))}
         </ul>
+        <div className="languages">
+          <h3>Written in</h3>
+          <ul>
+            {languages.map(({ name, slugs }) => (
+              <li
+                key={name}
+                data-in="press"
+                style={{ '--stretch': stretch(slugs.length) + '%' } as object}
+              >
+                <Link href={toolHref({ name, slugs })}>
+                  <strong>{name}</strong>
+                  <span>
+                    {slugs.length} <span className="sr-only">projects</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p>The wider the word, the more of my projects use it. The number is how many.</p>
+        </div>
       </div>
     </section>
   )

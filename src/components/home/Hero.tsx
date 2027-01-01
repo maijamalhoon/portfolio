@@ -15,7 +15,7 @@ export function Hero() {
         <div className="hero-copy">
           <p className="hero-line">I’m an accountant who builds software.</p>
           <p>
-            Payroll for a whole company, books for small shops, a money app for Android and a 3D
+            Payroll for 200 employees, books for small shops, a money app for Android and a 3D
             racing game.
           </p>
         </div>

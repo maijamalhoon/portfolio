@@ -10,7 +10,7 @@ My portfolio: payroll, shop accounts, phone apps, computer vision and a 3D racin
 - Pick up a block at the bottom of any page and throw it.
 - Collect part of a payment in [Shop Pro](https://iamjamal.com/work/shop-pro), fix a mistake in the books in AQVORA Plus, or add a job to a CV in Precision Studio.
 - Search all projects by name, tool or category. A search such as `/work?category=Mobile&q=Flutter` can be shared as a link.
-- Print the [CV](https://iamjamal.com/cv). It fits on one sheet of A4.
+- Download the [CV](https://iamjamal.com/cv). It fits on one sheet of A4.
 
 ## Run it
 
@@ -43,7 +43,7 @@ The tests visit every page at widths from 320 to 2560 pixels, follow every inter
 
 ## Change it
 
-- [profile.ts](src/data/profile.ts): name, work history and contact links.
+- [profile.ts](src/data/profile.ts): name, work history and contact links. After a change to the CV, run `npm run build:cloudflare` and `npm run cv` to make its PDF again.
 - [projects.ts](src/data/projects.ts): every project. It feeds the list, the pages and the sitemap.
 - [cases.ts](src/data/cases.ts): the colour of each project and the steps in "How it works".
 - [previews.ts](src/data/previews.ts): the screens. [MEDIA.md](MEDIA.md) says where they come from.

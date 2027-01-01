@@ -77,11 +77,11 @@ export const projects: Project[] = [
     name: 'PayPulse',
     category: 'Company payroll',
     filters: ['Business', 'Finance', 'Web'],
-    status: 'In use at a company',
+    status: 'In use, for 200 employees',
     kind: 'product',
     tagline: 'From attendance sheets to monthly payroll',
     overview:
-      'PayPulse brings attendance, salary calculations, approvals and payslips into one monthly process that a whole company runs on.',
+      'PayPulse brings attendance, salary calculations, approvals and payslips into one monthly process. It makes the salaries of a company with 200 employees.',
     problem:
       'A half day, a salary increase and a loan repayment can all affect the same payslip. The payroll team needs to trace each adjustment before approving a bank payment.',
     audience: 'Payroll staff, HR teams and managers',
@@ -411,7 +411,7 @@ export const projects: Project[] = [
       'Supabase',
       'PostgreSQL',
       'Supabase Storage',
-      'Vercel',
+      'Cloudflare',
     ],
     repo: `${business}/Yaqoob-Enterprises`,
     live: 'https://yaqoobent.com/',
@@ -580,6 +580,6 @@ export const thisSite: Project = {
     'Keyboard navigation, light and dark themes and reduced motion support',
     'Automated browser and accessibility checks with Playwright and axe',
   ],
-  stack: ['Next.js', 'React', 'TypeScript', 'CSS', 'Playwright', 'axe-core'],
+  stack: ['Next.js', 'React', 'TypeScript', 'CSS', 'Playwright', 'axe-core', 'Cloudflare'],
   repo: `${personal}/portfolio`,
 }

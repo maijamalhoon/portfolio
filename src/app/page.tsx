@@ -2,6 +2,7 @@ import { About } from '@/components/home/About'
 import { Agents } from '@/components/home/Agents'
 import { Hero } from '@/components/home/Hero'
 import { Hire } from '@/components/home/Hire'
+import { Services } from '@/components/home/Services'
 import { Stack } from '@/components/home/Stack'
 import { Work } from '@/components/home/Work'
 import Playground from '@/components/Playground'
@@ -33,10 +34,11 @@ export default function Home() {
       />
       <Hero />
       <Work />
-      <Stack />
-      <Agents />
+      <Services />
       <About />
       <Hire />
+      <Stack />
+      <Agents />
       <Playground />
     </>
   )

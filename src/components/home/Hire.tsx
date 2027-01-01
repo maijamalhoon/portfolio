@@ -6,7 +6,7 @@ import { useId, useState, type FormEvent } from 'react'
 import { mail, whatsapp } from '@/data/contact'
 import { profile } from '@/data/profile'
 
-const paths = ['I’m hiring', 'I have a contract', 'I need something built'] as const
+const paths = ['I need something built', 'I’m hiring'] as const
 const kinds = [
   'A website',
   'A business system',
@@ -120,10 +120,40 @@ export function Hire() {
       <div id={id} className="path" key={path}>
         {path === 0 && (
           <>
+            <p className="path-lead">It’s free right now. Tell me what you need.</p>
+            <div className="build">
+              <Brief idea={idea} change={(part) => setIdea((now) => ({ ...now, ...part }))} />
+              <div>
+                <h3>How we’d work</h3>
+                <ol className="facts">
+                  <li>
+                    <strong>We agree on it in writing</strong>What it has to do, what it doesn’t,
+                    and how we’ll both know it’s finished.
+                  </li>
+                  <li>
+                    <strong>You try it while I build</strong>A working copy with made-up data, on
+                    your own phone and computer.
+                  </li>
+                  <li>
+                    <strong>It goes live when you say so</strong>Your real records stay untouched
+                    until then.
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </>
+        )}
+        {path === 1 && (
+          <>
             <p className="path-lead">
-              You get a full-stack developer who already knows what a trial balance is.
+              You get an accountant who can build the software too, or a full-stack developer who
+              knows what a trial balance is.
             </p>
             <ul className="facts">
+              <li>
+                <strong>Accounts</strong>Salaries, commissions, bank reconciliation, ledgers,
+                journal vouchers, ERP and DMS
+              </li>
               <li>
                 <strong>Front end</strong>React, Next.js, TypeScript, Tailwind CSS, design systems,
                 accessibility checks
@@ -137,6 +167,10 @@ export function Hire() {
                 3D with Babylon.js
               </li>
               <li>
+                <strong>IT support</strong>Office computers, networks and whatever stopped working
+                this morning
+              </li>
+              <li>
                 <strong>Where</strong>Karachi, Pakistan (UTC+5)
               </li>
             </ul>
@@ -144,53 +178,20 @@ export function Hire() {
               <a className="btn" href={mail('Job opportunity')}>
                 Email about a role <Mail size={18} />
               </a>
+              <a
+                className="btn secondary"
+                href={whatsapp('Hi Jamal, I’m hiring and want to talk about a role. ')}
+              >
+                WhatsApp <MessageCircle size={19} />
+              </a>
               <Link className="text-link" href="/cv">
-                Read or print my CV <ArrowRight size={18} />
+                See my CV <ArrowRight size={18} />
               </Link>
               <a className="text-link" href={profile.links.LinkedIn}>
                 LinkedIn <ArrowUpRight size={18} />
               </a>
-              <a className="text-link" href={profile.links.GitHub}>
-                GitHub <ArrowUpRight size={18} />
-              </a>
             </div>
           </>
-        )}
-        {path === 1 && (
-          <>
-            <p className="path-lead">Payroll, accounts, stock, approvals. This is how we’d work.</p>
-            <ol className="facts">
-              <li>
-                <strong>We agree on it in writing</strong>What it has to do, what it doesn’t, and
-                how we’ll both know it’s finished.
-              </li>
-              <li>
-                <strong>You try it while I build</strong>A working copy with made-up data, on your
-                own phone and computer.
-              </li>
-              <li>
-                <strong>It goes live when you say so</strong>Your real records stay untouched until
-                then.
-              </li>
-            </ol>
-            <div className="cta-row">
-              <a
-                className="btn"
-                href={whatsapp('Hi Jamal, I have a contract I want to talk about. ')}
-              >
-                Talk on WhatsApp <MessageCircle size={19} />
-              </a>
-              <a className="text-link" href={mail('Contract work')}>
-                Email about a contract <Mail size={18} />
-              </a>
-              <Link className="text-link" href="/work/paypulse">
-                See PayPulse <ArrowUpRight size={18} />
-              </Link>
-            </div>
-          </>
-        )}
-        {path === 2 && (
-          <Brief idea={idea} change={(part) => setIdea((now) => ({ ...now, ...part }))} />
         )}
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
 import { profile } from '@/data/profile'
 
@@ -27,7 +28,7 @@ export function About() {
           </p>
           <p data-in="rise">
             Most of what I build starts in one of those two places. The racing game has no such
-            excuse.
+            excuse. I’m also studying Computer Science at Allama Iqbal Open University.
           </p>
           <p className="motto" data-in="rise">
             “{profile.philosophy}”
@@ -40,6 +41,11 @@ export function About() {
               <h4>{job.role}</h4>
               <div>{job.place}</div>
               <p>{job.description}</p>
+              {job.link && (
+                <a className="text-link" href={job.link.href}>
+                  {job.link.label} <ArrowUpRight size={17} />
+                </a>
+              )}
             </article>
           ))}
         </div>
