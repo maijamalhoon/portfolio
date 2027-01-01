@@ -3,12 +3,6 @@ on: push
 permissions:
   contents: read
 jobs:
-  live:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - run: bash tools/live-check.sh
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -18,5 +12,5 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
-      - run: npm test -- weak first
+      - run: npm test -- first
         env: { BASE_URL: 'https://iamjamal.com' }

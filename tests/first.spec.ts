@@ -39,7 +39,7 @@ for (const path of ['/', '/work', '/cv', '/work/shop-pro'])
           return { size: parseFloat(getComputedStyle(h).fontSize), left: box.left, skipHidden: !skip || skip.getBoundingClientRect().bottom <= 0 || getComputedStyle(skip).opacity === '0', wide: document.documentElement.scrollWidth - innerWidth }
         })
         await page.waitForTimeout(how === 'late' ? 4500 : 1500)
-        const { shift, moves } = await page.evaluate(() => window as unknown as { shift: number; moves: string[] })
+        const { shift, moves } = await page.evaluate(() => { const w = window as unknown as { shift: number; moves: string[] }; return { shift: w.shift, moves: w.moves } })
         console.log(JSON.stringify({ path, kind, how, held, look, shift: +shift.toFixed(3), moves }))
         expect(look.size, 'heading has its own size').toBeGreaterThan(30)
         expect(shift, 'nothing jumps').toBeLessThan(0.1)
